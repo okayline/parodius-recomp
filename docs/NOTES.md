@@ -524,3 +524,20 @@ Japanese text's own palette times the screen brightness.
 
 **Placement.** At the bottom by default; lines whose Japanese sits at the
 bottom ("Ow!", the Mr. Glory lines) go to the top, into the black border.
+
+## The continue screen (Nov 30)
+
+After a game over: CREDITS 08 (already English, on BG3), the question
+つづけてやるかい？ ("wanna keep going?") and the choices やるよ～ん / やだも～ん, all
+on BG1 as pictures in the menu style; the nervous penguin and the "1" of
+"P1" are sprites. The selection is not drawn by changing tiles: BG1 uses
+palette 2 for the first choice and palette 4 for the second, and the game
+swaps those two palettes' colours between pink (chosen) and grey.
+
+Being a menu, it gets English beside the Japanese rather than a subtitle
+box: the question's English in the empty strip under it, each choice's
+English to its right, pink or grey like the choice it belongs to
+(`ContinueScreen` in `src/subtitles.c`, recognised by a fingerprint of BG1
+tile rows 4-5). Sheet rows: continue.question, continue.yes, continue.no.
+The subtitle loader now keeps every sheet line, so further screens only need
+a recogniser and a layout.

@@ -133,20 +133,31 @@ static int LoadFont(const char *path)
 
 /* ---- script -------------------------------------------------------------- */
 
-static char *s_english[N_LINES];
-/* The scribble joke: intro.19's bracketed word ("Will [mankind] ...") is
+/* Every line of the sheet that has English: id, English (sheet "\n" turned
+ * into line breaks, [brackets] removed and remembered as the mark). */
+typedef struct { char *id, *en; int mark_from, mark_to; } Entry;
+static Entry s_entries[1024];
+static int s_nentries;
+
+static const Entry *Find(const char *id)
+{
+    for (int i = 0; i < s_nentries; i++)
+        if (!strcmp(s_entries[i].id, id)) return &s_entries[i];
+    return NULL;
+}
+
+/* The scribble joke: intro.19's bracketed part ("Will [man]kind ...") is
  * struck out and intro.20's English is written over it. */
 #define SCRIBBLE_LINE "intro.19"
 #define SCRIBBLE_WORD "intro.20"
-static int s_mark_from[N_LINES], s_mark_to[N_LINES];   /* byte offsets, -1 none */
-static char *s_scribble_word;
 
 static int LoadScript(const char *path)
 {
     FILE *f = fopen(path, "rb");
     if (!f) return 0;
     static char line[8192];
-    int found = 0;
+    for (int i = 0; i < s_nentries; i++) { free(s_entries[i].id); free(s_entries[i].en); }
+    s_nentries = 0;
     while (fgets(line, sizeof line, f)) {
         line[strcspn(line, "\r\n")] = 0;
         /* id, scene, kind, japanese, english, ... */
@@ -157,30 +168,23 @@ static int LoadScript(const char *path)
         if (n < 5) continue;
         char *tab = strchr(col[4], '\t');
         if (tab) *tab = 0;
-        if (!strcmp(col[0], SCRIBBLE_WORD) && col[4][0]) {
-            free(s_scribble_word);
-            s_scribble_word = strdup(col[4]);
+        if (!col[4][0] || s_nentries >= (int)(sizeof s_entries / sizeof s_entries[0])) continue;
+        Entry *en = &s_entries[s_nentries++];
+        char *e = malloc(strlen(col[4]) + 1), *o = e;
+        en->mark_from = en->mark_to = -1;
+        for (const char *p = col[4]; *p; p++) {
+            if (p[0] == '\\' && p[1] == 'n') { *o++ = '\n'; p++; }
+            else if (*p == '[' && en->mark_from < 0) en->mark_from = (int)(o - e);
+            else if (*p == ']' && en->mark_from >= 0 && en->mark_to < 0) en->mark_to = (int)(o - e);
+            else *o++ = *p;
         }
-        for (size_t i = 0; i < N_LINES; i++) {
-            if (strcmp(col[0], kLines[i].id) || !col[4][0]) continue;
-            /* The sheet export writes line breaks as a literal "\n". */
-            char *e = malloc(strlen(col[4]) + 1), *o = e;
-            s_mark_from[i] = s_mark_to[i] = -1;
-            for (const char *p = col[4]; *p; p++) {
-                if (p[0] == '\\' && p[1] == 'n') { *o++ = '\n'; p++; }
-                else if (*p == '[' && s_mark_from[i] < 0) s_mark_from[i] = (int)(o - e);
-                else if (*p == ']' && s_mark_from[i] >= 0 && s_mark_to[i] < 0) s_mark_to[i] = (int)(o - e);
-                else *o++ = *p;
-            }
-            if (s_mark_to[i] < 0) s_mark_from[i] = -1;
-            *o = 0;
-            free(s_english[i]);
-            s_english[i] = e;
-            found++;
-        }
+        if (en->mark_to < 0) en->mark_from = -1;
+        *o = 0;
+        en->id = strdup(col[0]);
+        en->en = e;
     }
     fclose(f);
-    return found;
+    return s_nentries;
 }
 
 /* ---- drawing ------------------------------------------------------------- */
@@ -442,6 +446,75 @@ static unsigned TextLevel(int src)
     return level * (unsigned)PPU_brightness(g_ppu) / 15u;
 }
 
+/* ---- menu screens: English beside the Japanese -------------------------- */
+
+/* What BG1 shows in tile rows [row0, row1): map entries and 4bpp tile data. */
+static uint64_t Bg1RowsFingerprint(int row0, int row1)
+{
+    const uint16_t *map = g_ppu->vram + (PPU_bgTilemapAdr(g_ppu, 0) & 0x7FFFu);
+    const uint16_t *chr = g_ppu->vram + (PPU_bgTileAdr(g_ppu, 0) & 0x7FFFu);
+    uint64_t h = 1469598103934665603ull;
+    for (int i = row0 * 32; i < row1 * 32; i++) {
+        const uint16_t e = map[i], *t = chr + (((e & 0x3FFu) * 16u) & 0x7FFFu);
+        if (!(e & 0x3FF)) continue;
+        h ^= (uint64_t)i; h *= 1099511628211ull;
+        h ^= e; h *= 1099511628211ull;
+        for (int r = 0; r < 16; r++) { h ^= t[r]; h *= 1099511628211ull; }
+    }
+    return h;
+}
+
+/* A label on the full-field canvas: text centred on cx (or starting at x when
+ * cx < 0), top at y, on a translucent box like the subtitles. */
+static void Label(const char *text, int cx, int x, int y, uint32_t ink, uint32_t shadow, unsigned k)
+{
+    const char *end = text + strlen(text);
+    const int tw = RunWidth(text, end);
+    if (cx >= 0) x = cx - tw / 2;
+    const uint32_t box = (uint32_t)(150u * k / 255u) << 24;
+    for (int yy = y - 1; yy < y + GLYPH_ROWS; yy++)
+        for (int xx = x - 2; xx < x + tw + 3; xx++)
+            if (xx >= 0 && xx < FIELD_W && yy >= 0 && yy < FIELD_H) s_img[yy * FIELD_W + xx] = box;
+    DrawRun(FIELD_W, x, y, text, end, ink, shadow);
+}
+
+/* The continue screen (after a game over): BG1 holds the question
+ * つづけてやるかい？ in tile rows 4-5 and the choices やるよ～ん / やだも～ん in rows
+ * 19-20 and 22-23. The chosen one is shown by swapping palettes 2 and 4
+ * between pink and grey. */
+#define CONTINUE_FP 0xd4dabdeba80b812full
+static int ContinueScreen(void)
+{
+    const int layers = g_ppu->screenEnabled[0] | g_ppu->screenEnabled[1];
+    if (!(layers & 1) || PPU_forcedBlank(g_ppu) || !PPU_brightness(g_ppu)) return 0;
+    const uint64_t fp = Bg1RowsFingerprint(4, 6);
+    static uint64_t last;
+    if (getenv("PARODIUS_TEXT_TRACE") && fp != last) {
+        extern int snes_frame_counter;
+        fprintf(stderr, "[subtitles] f=%d bg1q=%016llx\n", snes_frame_counter, (unsigned long long)fp);
+    }
+    last = fp;
+    if (fp != CONTINUE_FP) return 0;
+    const Entry *q = Find("continue.question"), *yes = Find("continue.yes"), *no = Find("continue.no");
+    /* Which palette is pink: red full, green low. */
+    const uint16_t c2 = g_ppu->cgram[2 * 16 + 1];
+    const int yes_selected = (c2 & 31) > 20 && (c2 >> 5 & 31) < 10;
+    const unsigned k = (unsigned)PPU_brightness(g_ppu) * 255u / 15u;
+    static int s_state = -1;
+    const int state = (int)k << 1 | yes_selected;
+    if (state == s_state && s_shown == -2) return 1;
+    s_state = state;
+    s_shown = -2;
+    memset(s_img, 0, sizeof s_img);
+    const uint32_t white = Scaled(0xFFFFFF, k), shadow = Scaled(0x313131, k);
+    const uint32_t pink = Scaled(0xFF6BAA, k), grey = Scaled(0xA0A0A0, k);
+    if (q) Label(q->en, FIELD_W / 2, 0, 49, white, shadow, k);
+    if (yes) Label(yes->en, -1, 172, 153, yes_selected ? pink : grey, shadow, k);
+    if (no) Label(no->en, -1, 172, 177, yes_selected ? grey : pink, shadow, k);
+    snes_osd_set_caption(s_img, FIELD_W, FIELD_H, 0, 0);
+    return 1;
+}
+
 void SubtitlesAfterFrame(void)
 {
     if (!s_loaded || !g_ppu) return;
@@ -449,6 +522,8 @@ void SubtitlesAfterFrame(void)
         if (s_shown >= 0) { snes_osd_set_caption(NULL, 0, 0, 0, 0); s_shown = -1; }
         return;
     }
+    if (ContinueScreen()) return;
+    if (s_shown == -2) { snes_osd_set_caption(NULL, 0, 0, 0, 0); s_shown = -1; }
     int line = -1;
     unsigned level = 0;
     if (!PPU_forcedBlank(g_ppu) && PPU_brightness(g_ppu)) {
@@ -464,7 +539,7 @@ void SubtitlesAfterFrame(void)
         last_bg3 = fp_bg3; last_obj = fp_obj;
         for (size_t i = 0; i < N_LINES; i++) {
             const uint64_t fp = kLines[i].src == SRC_BG3 ? fp_bg3 : fp_obj;
-            if (fp && kLines[i].fp == fp && s_english[i]) { line = (int)i; break; }
+            if (fp && kLines[i].fp == fp && Find(kLines[i].id)) { line = (int)i; break; }
         }
         if (line >= 0) level = TextLevel(kLines[line].src);
     }
@@ -489,8 +564,9 @@ void SubtitlesAfterFrame(void)
     s_shown_level = shown;
     s_shown_scribble = scribble;
     if (line < 0 || !shown) { snes_osd_set_caption(NULL, 0, 0, 0, 0); return; }
-    const char *t = s_english[line];
-    Scribble sc = { NULL, NULL, s_scribble_word, scribble };
-    if (s_mark_from[line] >= 0) { sc.mark_from = t + s_mark_from[line]; sc.mark_to = t + s_mark_to[line]; }
+    const Entry *en = Find(kLines[line].id), *word = Find(SCRIBBLE_WORD);
+    const char *t = en->en;
+    Scribble sc = { NULL, NULL, word ? word->en : NULL, scribble };
+    if (en->mark_from >= 0) { sc.mark_from = t + en->mark_from; sc.mark_to = t + en->mark_to; }
     Draw(t, shown, kLines[line].top, &sc);
 }
