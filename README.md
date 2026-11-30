@@ -3,7 +3,7 @@
 A native recompilation of **Jikkyou Oshaberi Parodius** (JPN), built on
 [snesrecomp](https://github.com/RetroPortingToolKit/snesrecomp).
 
-_Add a short description here._
+Konami's 1995 Parodius for the Super Famicom, with live ("jikkyou") commentary, ported to run natively, with an English translation planned.
 
 
 
@@ -13,10 +13,10 @@ _Add a short description here._
 
 ## Status
 
-Scaffolded on 2026-11-30 — **not yet a working port.** The layout, build,
-regeneration pipeline, CI, and packaging are wired up; the game does not run
-until the host work in `src/game_rtl.c` is done. See
-[Porting from here](#porting-from-here).
+Early bring-up. **Boots to the Konami logo and plays the opening story with
+music** (Nov 29, 2026), everything still in the interpreter; not yet tested
+past the intro. What we have learned: [docs/NOTES.md](docs/NOTES.md). English
+translation: [translation/](translation/).
 
 ## ROM identity
 

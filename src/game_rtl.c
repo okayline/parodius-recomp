@@ -35,6 +35,25 @@
 #include "game_rtl.h"
 
 #include "beam_frame_driver.h"
+#include "common_rtl.h"
+
+/* The sound CPU runs on the master-clock APU timeline.
+ *
+ * On the framework's default (relative catch-up) APU pacing the SPC700 is
+ * never clocked during this game's boot: the S-CPU sits at $80:F5CF polling
+ * $2140 for the IPL ROM's $BBAA, the SPC stays at its reset PC $FFC0 with 0
+ * cycles run, and the game never leaves forced blank (black screen, no sound).
+ * On the master-clock timeline every CPU read of an APU port runs the SPC up
+ * to that access, so the handshake completes and the game boots to the Konami
+ * logo and its intro (checked Nov 29, 2026, 1200 headless frames).
+ * Not yet known: why the default pacing never advances here (the boot runs
+ * entirely in the interpreter, behind the SA-1 setup), and whether audio
+ * output is right on this timeline. Lead 0 = the access at the instruction's
+ * start, as with SNESRECOMP_APU_MASTER_CLOCK=1. */
+static void GameInitialize(void)
+{
+    RtlApuUseMasterClock(true, 0);
+}
 
 void GameRunOneFrame(void)
 {
@@ -57,7 +76,7 @@ void GameSessionReset(void)
 
 const RtlGameInfo kGameInfo = {
     .title = "jikkyouoshaberiparodius",
-    .initialize = NULL,
+    .initialize = &GameInitialize,
     .run_frame = &GameRunOneFrame,
     .draw_ppu_frame = &GameDrawPpuFrame,
     .save_name_prefix = "save",
