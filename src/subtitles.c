@@ -969,5 +969,9 @@ void SubtitlesAfterFrame(void)
         sc.mark_from = text + en->mark_from;
         sc.mark_to = text + en->mark_to;
     }
+    /* Story subtitles use the 13-pixel cut (kura: the 16-pixel one covered
+     * too much of the pictures). */
+    s_font = &s_fonts[1];
     Draw(text, kLines[target].top, &sc, split, a_old, a_new, pending);
+    s_font = &s_fonts[0];
 }
