@@ -269,3 +269,42 @@ code always runs in the interpreter).
 A second, independent drift showed up during bisection (around frame 691,
 from a different half of the functions); with region pacing it is gone too,
 but it was not pinned to one function.
+
+## Speed (Nov 29, 2026)
+
+Measured with `perf` (sudo; `linux-perf`) on the boot-to-stage-1 route
+(12000 frames, headless, as fast as possible). Before: 193 frames/s.
+
+Where the time went: about 30% SA-1 (`sa1_sync`, `sa1_bus_read/write`,
+`sa1_cpu_memory_ptr`, its interpreter), about 20% main-CPU interpreter, 10%
+sound chip (`dsp_clock`, `apu_*`, `spc_*`), 6% drawing the picture, and
+**7.4% `crc32_compute`**: the rewind feature saves a 1.25 MB snapshot every
+6 frames and seals each with a CRC-32.
+
+Two framework build options, both "same results, faster" by design, set in
+`CMakeLists.txt`:
+
+| change | frames/s | pictures vs interpreter reference |
+|---|---|---|
+| before | 193 | identical |
+| `SNESRECOMP_SA1_TIMER_IMPL=NATIVE` (SA-1 timer computed, not stepped one master clock at a time) | 201–203 | identical |
+| + `SNESRECOMP_CRC32_IMPL=SLICE8` (same CRC-32, 8 bytes at a time) | **213** | identical |
+
+Rewind itself costs about 9% (`SNESRECOMP_REWIND=0`: 211 vs 193 before the
+CRC change); kept on, it's a feature.
+
+**Tried and dropped: fast-forwarding the SA-1's idle loop.** The SA-1
+spends 98% of its instructions in `80:84E5 INC $602E / BRA`. A version of
+`sa1_sync` that applies whole measured laps at once (exactly, with the
+counter, flags, clock and timer) was written and gave identical pictures,
+but never fired: the main CPU syncs the SA-1 about 11,500 times a frame
+(34.6 M times in 3000 frames), on average every 20 master clocks, which is
+shorter than one lap. That fine lockstep is how the framework models the two
+CPUs fighting over the ROM bus (`cpu_bus_owns_rom`), so making the syncs
+coarser would change timing. Removed again.
+
+What's left would need deeper framework work: a cheaper SA-1 lockstep (e.g.
+syncing only when the main CPU touches something the SA-1 can see, while
+still accounting for ROM contention exactly), or more of the main CPU in
+translated code. For playing it doesn't matter: at 60 frames/s the game
+uses about 28% of one core.

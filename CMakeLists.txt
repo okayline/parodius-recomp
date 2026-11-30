@@ -34,6 +34,14 @@ endif()
 # Must precede the include: runner.cmake reads it to add the loader sources.
 set(SNESRECOMP_ENABLE_MODS ON CACHE BOOL
     "Mod package loader + trusted plugins (required for every title)" FORCE)
+# SA-1 timer: the framework's arithmetic implementation instead of the
+# one-master-clock-at-a-time reference (snesrecomp
+# docs/SA1_TIMER_IMPLEMENTATIONS.md; same state and results, tested against
+# the reference). The reference loop was a large share of host time here.
+set(SNESRECOMP_SA1_TIMER_IMPL "NATIVE" CACHE STRING "SA-1 timer advancement (REFERENCE or NATIVE)")
+# Rewind snapshots are sealed with an IEEE CRC-32 every 6 frames (1.25 MB);
+# slicing-by-8 computes the same CRC several times faster than byte-at-a-time.
+set(SNESRECOMP_CRC32_IMPL "SLICE8" CACHE STRING "IEEE CRC implementation (BYTE or SLICE8)")
 include(${SNESRECOMP_ROOT}/runner/runner.cmake)
 
 add_executable(JikkyouOshaberiParodiusSNESRecomp
