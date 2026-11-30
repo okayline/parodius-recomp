@@ -319,7 +319,9 @@ static void Draw(const char *text, int top, const Scribble *sc, const char *spli
     const int w = maxw + 2 * PAD + 1, h = rows * LINE_H + 2 * PAD - 2 + extra;
     /* Full colours; fading is done with opacity below. */
     const unsigned k = 255u;
-    int y_split = h;   /* rows from here down belong to the newest part */
+    /* Rows from y_split down belong to the newest part of the sentence (all
+     * of it when the sentence has one part). */
+    int y_split = split ? h : 0;
     int y_pend = h;    /* and from here down to the part still to come */
     const uint32_t box = (uint32_t)(150u * k / 255u) << 24;
     const uint32_t white = Scaled(0xFFFFFF, k), shadow = Scaled(0x313131, k);
