@@ -211,7 +211,6 @@ static int LoadScript(const char *path)
 
 static uint32_t s_img[FIELD_W * FIELD_H];
 static int s_shown = -1;
-static unsigned s_shown_level;
 
 static int WordWidth(const char *p, const char **end)
 {
@@ -303,7 +302,7 @@ static uint32_t Scaled(uint32_t rgb, unsigned k)
  * it in yellow, as the game does to 人 with タコ. */
 typedef struct { const char *mark_from, *mark_to, *above; int scribble; } Scribble;
 
-static void Draw(const char *text, unsigned level, int top, const Scribble *sc)
+static void Draw(const char *text, unsigned level, int top, const Scribble *sc, unsigned fade)
 {
     const char *starts[MAX_ROWS], *ends[MAX_ROWS];
     int widths[MAX_ROWS];
@@ -344,6 +343,11 @@ static void Draw(const char *text, unsigned level, int top, const Scribble *sc)
                     Scaled(0xF8D800, k), Scaled(0x704000, k));
         }
     }
+    /* Our own fade in/out: scale every pixel's opacity, so the caption turns
+     * see-through rather than dark over a picture. */
+    if (fade < 255)
+        for (int i = 0; i < w * h; i++)
+            s_img[i] = (s_img[i] & 0xFFFFFFu) | ((s_img[i] >> 24) * fade / 255u) << 24;
     snes_osd_set_caption(s_img, w, h, (FIELD_W - w) / 2,
                          top ? TOP_MARGIN : FIELD_H - BOTTOM_MARGIN - h);
 }
@@ -532,6 +536,12 @@ static int ContinueScreen(void)
     return 1;
 }
 
+/* Intro line on screen (index into kLines, -1 none) and its fade, 0-255. */
+#define FADE_FRAMES 10
+#define FADE_STEP (255u / FADE_FRAMES + 1u)
+static int s_cur = -1, s_cur_scribble;
+static unsigned s_fade, s_cur_level;
+
 void SubtitlesAfterFrame(void)
 {
     if (!s_loaded || !g_ppu) return;
@@ -539,7 +549,7 @@ void SubtitlesAfterFrame(void)
         if (s_shown >= 0) { snes_osd_set_caption(NULL, 0, 0, 0, 0); s_shown = -1; }
         return;
     }
-    if (ContinueScreen()) return;
+    if (ContinueScreen()) { s_cur = -1; s_fade = 0; return; }
     if (s_shown == -2) { snes_osd_set_caption(NULL, 0, 0, 0, 0); s_shown = -1; }
     int line = -1;
     unsigned level = 0;
@@ -560,12 +570,13 @@ void SubtitlesAfterFrame(void)
         }
         if (line >= 0) level = TextLevel(kLines[line].src);
     }
-    /* The intro's text is white at full brightness, so its level is ours. */
-    const unsigned shown = level;
+    /* The intro's text is white at full brightness, so its level is ours. A
+     * line whose Japanese is fully faded counts as gone. */
+    const int target = line >= 0 && level ? line : -1;
     /* The scribble is drawn with sprites over intro.19, stroke by stroke: the
      * red X first, then タコ (5 sprites in all). */
-    int scribble = 0;
-    if (line >= 0 && !strcmp(kLines[line].id, SCRIBBLE_LINE)) {
+    int scribble = s_cur_scribble;
+    if (target >= 0 && !strcmp(kLines[target].id, SCRIBBLE_LINE)) {
         int n = 0;
         for (int i = 0; i < 128; i++) {
             const int y = g_ppu->oam[i * 2] >> 8;
@@ -574,16 +585,35 @@ void SubtitlesAfterFrame(void)
         }
         scribble = n >= 4 ? 2 : n >= 1 ? 1 : 0;
     }
-    static int s_shown_scribble;
-    if (line == s_shown && (line < 0 || (shown == s_shown_level && scribble == s_shown_scribble)))
+    /* A quick fade (FADE_FRAMES) when a line appears and when it goes; a new
+     * line waits for the old one to fade out first. */
+    if (target == s_cur) {
+        if (s_cur >= 0) {
+            s_fade = s_fade + FADE_STEP > 255u ? 255u : s_fade + FADE_STEP;
+            s_cur_level = level;
+            s_cur_scribble = scribble;
+        }
+    } else if (s_cur >= 0 && s_fade > 0) {
+        s_fade = s_fade > FADE_STEP ? s_fade - FADE_STEP : 0;
+    } else {
+        s_cur = target;
+        s_fade = 0;
+        s_cur_level = level;
+        s_cur_scribble = target >= 0 ? scribble : 0;
+    }
+    static int last_line = -1, last_scribble = -1;
+    static unsigned last_fade, last_level;
+    const int visible = s_cur >= 0 && s_fade > 0;
+    if ((visible ? s_cur : -1) == last_line && (!visible || (s_fade == last_fade &&
+        s_cur_level == last_level && s_cur_scribble == last_scribble)))
         return;
-    s_shown = line;
-    s_shown_level = shown;
-    s_shown_scribble = scribble;
-    if (line < 0 || !shown) { snes_osd_set_caption(NULL, 0, 0, 0, 0); return; }
-    const Entry *en = Find(kLines[line].id), *word = Find(SCRIBBLE_WORD);
+    last_line = visible ? s_cur : -1;
+    last_fade = s_fade; last_level = s_cur_level; last_scribble = s_cur_scribble;
+    s_shown = last_line;
+    if (!visible) { snes_osd_set_caption(NULL, 0, 0, 0, 0); return; }
+    const Entry *en = Find(kLines[s_cur].id), *word = Find(SCRIBBLE_WORD);
     const char *t = en->en;
-    Scribble sc = { NULL, NULL, word ? word->en : NULL, scribble };
+    Scribble sc = { NULL, NULL, word ? word->en : NULL, s_cur_scribble };
     if (en->mark_from >= 0) { sc.mark_from = t + en->mark_from; sc.mark_to = t + en->mark_to; }
-    Draw(t, shown, kLines[line].top, &sc);
+    Draw(t, s_cur_level, kLines[s_cur].top, &sc, s_fade);
 }
