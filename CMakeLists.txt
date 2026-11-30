@@ -50,6 +50,7 @@ add_executable(JikkyouOshaberiParodiusSNESRecomp
     src/host_contract.c
     src/game_rtl.c
     src/debug_cmds.c
+    src/intro_text.c
     src/gen_stubs.c
 )
 

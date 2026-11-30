@@ -37,6 +37,7 @@
 #include "beam_frame_driver.h"
 #include "common_rtl.h"
 #include "debug_cmds.h"
+#include "intro_text.h"
 #include "snes_text_xlate.h"
 
 #include <stdio.h>
@@ -65,6 +66,7 @@ static void GameInitialize(void)
 {
     RtlApuUseMasterClock(true, 0);
     ParodiusDebugCommandsInit();
+    IntroTextInit();
     const char *table = getenv("PARODIUS_XLATE_TABLE");
     if (table && table[0] && !s_xlate_on) {
         const char *lang = getenv("PARODIUS_XLATE_LANG");
@@ -82,6 +84,7 @@ void GameRunOneFrame(void)
 {
     if (s_xlate_on) snes_text_xlate_on_frame_c();
     snes_beam_frame_driver_run_frame();
+    IntroTextAfterFrame();
 }
 
 void GameDrawPpuFrame(void)
