@@ -3,6 +3,13 @@
 A native recompilation of **Jikkyou Oshaberi Parodius** (JPN), built on
 [snesrecomp](https://github.com/RetroPortingToolKit/snesrecomp).
 
+| | |
+|---|---|
+| ![Title screen](docs/screenshots/title.png) | ![Opening story with English subtitles](docs/screenshots/opening-subtitles.png) |
+| ![Character select](docs/screenshots/character-select.png) | ![Stage 1](docs/screenshots/stage1.png) |
+
+With the default Crisp picture filter; English subtitles on (Mods → Translation).
+
 Konami's 1995 Parodius for the Super Famicom, with live ("jikkyou")
 commentary, ported to run natively, with an English translation planned.
 
@@ -27,15 +34,6 @@ your copy of the game the first time. Windows may warn about an unknown
 publisher (the build isn't signed): choose **More info → Run anyway**. What we have
 learned: [docs/NOTES.md](docs/NOTES.md). English translation:
 [translation/](translation/).
-
-## Screenshots
-
-With the default Crisp picture filter; English subtitles on (Mods → Translation).
-
-| | |
-|---|---|
-| ![Title screen](docs/screenshots/title.png) | ![Opening story with English subtitles](docs/screenshots/opening-subtitles.png) |
-| ![Character select](docs/screenshots/character-select.png) | ![Stage 1](docs/screenshots/stage1.png) |
 
 ## Supported version
 
