@@ -1,2 +1,9 @@
 schema = 1
 identity_file = "rom_identity.txt"
+
+# Interpreter coverage recordings (SNESRECOMP_TIER2_CAPTURE): where the game
+# really runs, used as analysis seeds. Keep old ones when adding new ones.
+profiles = [
+  "profiles/2026-11-29-boot-to-stage1.json",
+  "profiles/2026-11-29-boot-to-stage1.jsonl",
+]

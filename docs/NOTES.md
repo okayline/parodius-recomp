@@ -169,3 +169,48 @@ and moving up and down:
 
 Only checked on the first ~45 s of stage 1 with few enemies; busier parts
 (bosses, later stages) still to measure.
+
+## Translating code to C: first attempt (Nov 29, 2026)
+
+**Bank mapping fixed in the analyzer.** Our snesrecomp copy
+(`patches/snesrecomp-sa1-mmc-analysis.patch`) lets both the Rust analyzer
+and the Python emitter use the game's Super MMC setting instead of the
+power-on one, through `SNESRECOMP_SA1_MMC=80,82,80,81` (set by
+`tools/regen.sh`). Without it the analyzer would read bank `$80` from the
+third megabyte; the runtime's per-instruction guard
+(`cpu_aot_rom_mapping_matches`) would then reject every translated
+instruction there and fall back to the interpreter, so it was safe, just
+useless.
+
+**Coverage recording as seeds.** `recomp/profiles/2026-11-29-boot-to-stage1.*`
+is an interpreter coverage recording (`SNESRECOMP_TIER2_CAPTURE=1`) of boot,
+intro, menus and about 45 s of stage 1 (fire held, moving). It is listed in
+`recomp/generate.toml`, so every regen uses it. Analysis went from 4 roots to
+444 roots, 452 translated (AOT) function variants and 102 interpreter-only.
+
+**What it bought:** little, yet. Over the same 12000-frame route:
+
+| | before | after |
+|---|---|---|
+| SA-1 idle loop (`80:84E5`) | 252.6 M instr. | 250.4 M |
+| SA-1 real work | 3.1 M | 3.1 M (SA-1 code always runs in the interpreter) |
+| main CPU idle loop (`80:813C`) | 97.4 M | 97.0 M |
+| main CPU real work | 57.4 M | 50.6 M (−12%) |
+
+98% of the SA-1's instructions, and most of the main CPU's, are idle loops.
+The whole game already runs about 190 frames/s headless in the
+interpreter (3× real time), so speed is not a problem for playing it.
+
+**Not identical yet.** The translated build is deterministic and plays the
+same route (same scenes, stage 1 reached, same inputs, same outcome), but its
+timing drifts by about an animation step: 17 of 40 compared pictures differ,
+from 16 pixels (stage 1) to most of the screen during the intro (a palette
+cycle one step off). The interpreter-only build gives identical pictures run
+after run. Likely cause: translated code charges cycles slightly differently,
+so a vblank lands on a different instruction. Until that is understood, the
+interpreter-only build is the faithful one.
+
+**Ideas for later:** take the idle loops out of the picture (the framework
+has an idle-poll mechanism, `docs/IDLE_POLL.md`, which would make both CPUs
+cheap while waiting), find the timing drift, record more coverage (later
+stages, bosses).
