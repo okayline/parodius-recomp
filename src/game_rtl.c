@@ -187,6 +187,11 @@ static void TestCheats(void)
                 g_ram[0xAC], g_sram ? g_sram[0x1706] : -1, g_ppu->hScroll[0], g_ppu->hScroll[1],
                 g_ppu->hScroll[2], g_ppu->vScroll[0], g_ppu->vScroll[1], g_ppu->vScroll[2]);
     TestRamDump();
+    static int last_mode = -1;
+    if (s_test_trace && g_ppu && PPU_mode(g_ppu) != last_mode) {
+        fprintf(stderr, "[trace] f=%d bgmode=%d\n", snes_frame_counter, PPU_mode(g_ppu));
+        last_mode = PPU_mode(g_ppu);
+    }
     if (s_test_lives < 0) s_test_lives = getenv("PARODIUS_TEST_INFINITE_LIVES") != NULL;
     if (!s_test_lives && !s_cheat_lives) return;
     if (g_ram[0xAC] < 2) g_ram[0xAC] = 2;
