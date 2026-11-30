@@ -42,6 +42,7 @@
 #include "snes/cart.h"
 #include "snes/snes.h"
 #include "snes/ppu.h"
+#include "snes/sa1.h"
 #include "snes_text_xlate.h"
 
 #include <stdio.h>
@@ -102,6 +103,39 @@ static void GameInitialize(void)
 /* Test switch PARODIUS_TEST_INFINITE_LIVES=1: keep the lives ("REST")
  * at 2 or more: WRAM $00AC (main CPU) and BW-RAM $1706 (SA-1 side). */
 static int s_test_lives = -1, s_test_trace = -1;
+/* PARODIUS_TEST_RAMDUMP=<dir> (with optional _FROM/_EVERY/_TO frame numbers):
+ * writes wram/bwram/iram snapshots as <dir>/<frame>.{wram,bwram,iram}, for
+ * finding where the game keeps a value by diffing snapshots. */
+static void TestRamDump(void)
+{
+    static const char *dir; static int init, from, every = 60, to = 1 << 30;
+    if (!init) {
+        init = 1; dir = getenv("PARODIUS_TEST_RAMDUMP");
+        const char *e;
+        if ((e = getenv("PARODIUS_TEST_RAMDUMP_FROM"))) from = atoi(e);
+        if ((e = getenv("PARODIUS_TEST_RAMDUMP_EVERY"))) every = atoi(e);
+        if ((e = getenv("PARODIUS_TEST_RAMDUMP_TO"))) to = atoi(e);
+        if (every < 1) every = 1;
+    }
+    int f = snes_frame_counter;
+    if (!dir || f < from || f > to || (f - from) % every) return;
+    char path[512]; FILE *fp;
+    snprintf(path, sizeof path, "%s/%06d.wram", dir, f);
+    if ((fp = fopen(path, "wb"))) { fwrite(g_ram, 1, 0x20000, fp); fclose(fp); }
+    if (g_sram && g_sram_size > 0) {
+        snprintf(path, sizeof path, "%s/%06d.bwram", dir, f);
+        if ((fp = fopen(path, "wb"))) { fwrite(g_sram, 1, g_sram_size, fp); fclose(fp); }
+    }
+    Sa1 *sa1 = (g_snes && g_snes->cart) ? g_snes->cart->sa1 : NULL;
+    if (sa1) {
+        Sa1DebugView v; sa1_debug_view(sa1, &v);
+        if (v.iram) {
+            snprintf(path, sizeof path, "%s/%06d.iram", dir, f);
+            if ((fp = fopen(path, "wb"))) { fwrite(v.iram, 1, 0x800, fp); fclose(fp); }
+        }
+    }
+}
+
 static void TestCheats(void)
 {
     if (s_test_trace < 0) s_test_trace = getenv("PARODIUS_TEST_TRACE") != NULL;
@@ -109,6 +143,7 @@ static void TestCheats(void)
         fprintf(stderr, "[trace] f=%d lives=%d/%d hs=%d,%d,%d vs=%d,%d,%d\n", snes_frame_counter,
                 g_ram[0xAC], g_sram ? g_sram[0x1706] : -1, g_ppu->hScroll[0], g_ppu->hScroll[1],
                 g_ppu->hScroll[2], g_ppu->vScroll[0], g_ppu->vScroll[1], g_ppu->vScroll[2]);
+    TestRamDump();
     if (s_test_lives < 0) s_test_lives = getenv("PARODIUS_TEST_INFINITE_LIVES") != NULL;
     if (!s_test_lives) return;
     if (g_ram[0xAC] < 2) g_ram[0xAC] = 2;
