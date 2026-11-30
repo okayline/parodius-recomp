@@ -8,8 +8,9 @@ the game yet. That comes once the port boots (see "Later" below).
 kura edits the **"Parodius translation" Google Sheet** (tab `script`):
 https://docs.google.com/spreadsheets/d/1X5RY5JroV1LUiT2Ch5QvqPYiOe26MW3QsUkM55u293w/edit
 
-`script.tsv` here is the repo copy. To update it, ask Claude to "sync the
-translation": it reads the sheet and runs `tools/sheet_to_tsv.py`. New lines
+`script.tsv` here is the repo copy, kept in step by the sheet itself (see
+"Automatic sync" below); Claude can also "sync the translation" by hand
+with `tools/sheet_to_tsv.py`. New lines
 Claude finds in the game go into the sheet first, then get synced. Don't edit
 `script.tsv` by hand while the sheet is the working copy, or the next sync
 overwrites it.
@@ -46,3 +47,30 @@ changed. Steps, once the port boots:
 2. Decide per surface: byte text, tilemap, or text drawn as graphics (logos, big menu words).
 3. Fit the English into the space (or move text where needed), add an English font if the game only has kana/kanji glyphs.
 4. A script turns `script.tsv` into the runtime table; English becomes a launcher option next to the original Japanese.
+
+## Automatic sync (sheet -> GitHub)
+
+`tools/sheet-sync/Code.gs` is a Google Apps Script that lives in the sheet.
+Every 5 minutes (and from the sheet's **Parodius > Sync to GitHub now**
+menu) it writes the `script` tab to `translation/script.tsv` and commits it,
+only when something changed. The sheet is the master copy.
+
+Setup, once:
+
+1. **GitHub token.** github.com > Settings > Developer settings > Personal
+   access tokens > Fine-grained tokens > Generate new token. Repository
+   access: *Only select repositories* > `okayline/parodius-recomp`.
+   Permissions: *Contents: Read and write* (nothing else). Pick an
+   expiry date; copy the token.
+2. **Script.** In the sheet: Extensions > Apps Script. Replace the editor's
+   contents with `tools/sheet-sync/Code.gs`, save.
+3. **Token into the script.** In the Apps Script editor: Project Settings
+   (gear) > Script properties > Add script property: name `GITHUB_TOKEN`,
+   value the token. Save.
+4. **Start it.** Back in the editor, pick `installTrigger` in the function
+   list and click Run; allow the access Google asks for (the sheet and
+   external requests). Then run `syncNow` once to check: it should say
+   "Synced: ..." or "Already up to date.".
+
+The token only reaches this one repository. If it expires, make a new one
+and replace the script property.
