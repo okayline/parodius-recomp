@@ -123,3 +123,28 @@ live in BW-RAM at `$6000–$60FF`, which both CPUs can see.
   instruction count. They need `patches/snesrecomp-sa1-debug-view.patch`
   applied to the `snesrecomp` submodule (`git -C snesrecomp apply
   ../patches/snesrecomp-sa1-debug-view.patch`).
+
+## Why it hangs in some emulators (experiment, Nov 29, 2026)
+
+kura: the new ZSNES "would get to the first stage background and music and
+hang there", with every character; older emulators played the stage but very
+slowly.
+
+The first time the game calls the SA-1 at all is at the start of stage 1:
+the intro, menus and character select run on the main CPU alone (the SA-1
+sits in its idle loop with `$2200` bit 7 never set until then). So an
+emulator whose SA-1 support is weak looks fine up to stage 1 and then waits
+forever in the call stub (`xx:8000`) for `$6024`.
+
+Experiment: making `$2301` bit 7 ("the main CPU interrupted you") always
+read 0 in our copy (temporary, reverted) makes the SA-1's IRQ handler return
+without doing the work. Result: exactly kura's ZSNES picture: stage 1
+background and HUD drawn, no ship, music playing, nothing moves. This shows
+one way to get that hang, not which bug ZSNES has: anything that breaks the
+SA-1 call (the IRQ not delivered, `$2301`, the `$220B` acknowledge, BW-RAM
+sharing at `$6024`) ends the same way.
+
+Slowness in other emulators fits the same picture: the game puts its heavy
+work on the SA-1 (about 10.7 MHz, 3× the main CPU), so an emulator that runs
+the SA-1 slower than real hardware makes every frame late, and the game's
+lag path (`$3A`) skips frames.
