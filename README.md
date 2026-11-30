@@ -24,7 +24,8 @@ commentary, ported to run natively, with an English translation planned.
 Early, but **playable from start to the ending** (Nov 30, 2026): all eight
 stages, every boss, the ending and credits, and the second loop, with no
 crashes or freezes in testing, and the Windows build has been played with
-perfect sound and no slowdown. Not yet tested: continues, 2 players.
+perfect sound and no slowdown. Two-player mode works. Not yet tested:
+continuing after a game over.
 
 ## Download
 
@@ -86,7 +87,9 @@ settings.
 
 ## Multiplayer
 
-Single player for now (the game supports two players).
+Two players, taking turns as in the original Super Famicom version: when one
+player loses a life, the other plays. Set up both controllers in the
+launcher (Player 1 / Player 2).
 
 ## Subtitle font
 

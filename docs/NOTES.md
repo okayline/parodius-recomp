@@ -645,3 +645,16 @@ player). While the translation is on, those 10 codes become "ANNOUNCER." in
 the loaded ROM image, so the game itself draws it, highlight included; they
 are put back when it is off. (COMMENTARY was tried first: the value is
 drawn right after the 10 codes, so it read "COMMENTARYOFF".)
+
+## Two players (Nov 30)
+
+Tested with the autopilot driving both pads (input-script lines like
+`9000 2:START`): main menu ふたりであそぶ, then both players through
+character select and setup. The Super Famicom version's 2-player mode takes
+turns: one ship on screen, and when a player loses a life the other plays.
+The HUD keeps a 1P and a 2P score and the power-up gauge shows the current
+player's (Vic Viper's MISSILE/DOUBLE/F.FIELD, then Lord British's
+T.H.WIND/RIPPLE/M.SHIELD). It ran through to the continue screen with no
+problems. The framework always routes two pads into the game; the game's
+`num_players` only decides what the launcher shows, so it is now 2 (Player 1
+/ Player 2 tabs).
