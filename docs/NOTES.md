@@ -402,3 +402,15 @@ completed; the Action Replay change moves "clear" to X. Stages: 01 SOUL,
   boss; everything rendered correctly. All 10 debug stages run without
   crashes or freezes (50 s each). Stages start in a starfield, which is why
   short runs of stages 2-8 looked empty.
+- **All stages with invincibility (Nov 30, 3.5 min each, stage select +
+  pause code):** 01 SOUL to the mirror-ball boss; 02 SCHOOL (school, classroom,
+  pencils, library); 03 NOHARA (sky, waterfall cave, sunset blimp boss);
+  04 EDOO (Mt Fuji, castle interior); 05 CANDY (candy cave); 06 HIWAY (highway,
+  beach, kabuki boss); 08 MATURI (night festival, shrine). All render cleanly,
+  no crashes or freezes. 07 BOSS and 10 TEST ended on the continue screen (the
+  pause code probably didn't take there). 09 OMAKE plays the attract mode.
+- Test harness note: several copies started at once in the same build folder
+  can race on the mod state file ("cannot publish mod state"); give each its
+  own folder or start them a moment apart.
+- Not tested yet: beating a boss and the move to the next stage, continue,
+  2 players, the ending, other characters, sound.
