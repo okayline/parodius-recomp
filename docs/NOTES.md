@@ -467,3 +467,5 @@ continue screen), then kura played stage 1 on a real Windows PC:
 
 This is the first check of the sound by ear: every earlier run was silent
 and headless.
+
+kura then tried the other characters: everyone works so far, no problems.

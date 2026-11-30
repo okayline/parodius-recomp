@@ -7,16 +7,23 @@ Konami's 1995 Parodius for the Super Famicom, with live ("jikkyou")
 commentary, ported to run natively, with an English translation planned.
 
 > **This project does not include any game assets. Please provide your own
-> copy of the game.** Nothing from the game is distributed here, in the
-> repository or in any release; the recompiled code is generated locally from
-> your copy and is never committed.
+> copy of the game.** No graphics, music, sound or other game data are
+> distributed here or in releases; the game reads them from your copy when it
+> runs.
 
 ## Status
 
 Early, but **playable from start to the ending** (Nov 30, 2026): all eight
 stages, every boss, the ending and credits, and the second loop, with no
-crashes or freezes in testing. Not yet tested: continues, 2 players, every
-character. What we have
+crashes or freezes in testing, and the Windows build has been played with
+perfect sound and no slowdown. Not yet tested: continues, 2 players.
+
+## Download
+
+Windows builds are on the [Releases](https://github.com/okayline/parodius-recomp/releases)
+page. Unzip, run `JikkyouOshaberiParodiusSNESRecomp.exe` and point it to
+your copy of the game the first time. Windows may warn about an unknown
+publisher (the build isn't signed): choose **More info → Run anyway**. What we have
 learned: [docs/NOTES.md](docs/NOTES.md). English translation:
 [translation/](translation/).
 
