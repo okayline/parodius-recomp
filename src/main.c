@@ -73,6 +73,9 @@ static const SnesDesktopHostGame kGameHost = {
      * (the framework's own default) or Ctrl+L. The game freezes while it is
      * open. (Home/Guide was tried first, but Steam takes that button.) */
     .in_game_launcher    = 1,
+    /* Launcher Settings offers the smoothing shaders in assets/shaders
+     * (Gentle (OmniScale), Smooth (xBR)); the default is none, sharp pixels. */
+    .shader_supported    = 1,
 #if defined(RECOMP_LAUNCHER)
     .configure_launcher  = ConfigureLauncher,
 #endif

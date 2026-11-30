@@ -541,3 +541,20 @@ English to its right, pink or grey like the choice it belongs to
 tile rows 4-5). Sheet rows: continue.question, continue.yes, continue.no.
 The subtitle loader now keeps every sheet line, so further screens only need
 a recogniser and a layout.
+
+## Smoothing shaders (Nov 30)
+
+The SNES draws 256×224 pixels; a screen enlarges that about 5×. The
+framework's OpenGL presenter can run libretro-style GLSL shaders on the way
+(the loader is borrowed from the Super Mario World port), and the launcher
+lists every `.glslp` preset in `assets/shaders` (folders starting with `_`
+are hidden). The game opts in with `shader_supported`.
+
+Compared on real screens (character select, title logo, intro art):
+linear filtering only blurs; xBR rounds stair-steps into curves with crisp
+outlines; xBRZ is similar and rounder; Super-xBR looks painted (kura: weird);
+OmniScale is gentle; ScaleFX renders garbage in our presenter. Shipped:
+**Smooth (xBR)** and **Gentle (OmniScale)**, both MIT; default none. xBRZ
+was left out because the shader carries Zenju's GPL-3.0 xBRZ code. Headless
+captures go through the shader, so comparisons can be made without a
+window: set `Shader =` in the build's config.ini for the run.

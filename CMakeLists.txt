@@ -92,6 +92,10 @@ snesrecomp_target_mod_catalog(JikkyouOshaberiParodiusSNESRecomp ${CMAKE_SOURCE_D
 # from other people's patches and must never be staged or shipped.
 snesrecomp_target_stage_dir(JikkyouOshaberiParodiusSNESRecomp
     ${CMAKE_SOURCE_DIR}/translation/font translation/font)
+# Smoothing shaders for the launcher's shader menu (third-party, MIT; see
+# assets/shaders/_passes/README.md).
+snesrecomp_target_stage_dir(JikkyouOshaberiParodiusSNESRecomp
+    ${CMAKE_SOURCE_DIR}/assets/shaders assets/shaders)
 # Box art for the launcher, when artwork/boxart.png exists locally (git-ignored:
 # it is Konami's artwork, so it is not part of the repository).
 if(EXISTS "${CMAKE_SOURCE_DIR}/artwork/boxart.png")

@@ -80,6 +80,14 @@ settings.
 
 Single player for now (the game supports two players).
 
+## Smoothing shaders
+
+Launcher → Settings → Shader offers two optional pixel-art smoothing
+shaders; the default is none (sharp pixels). They are third-party files from
+the [libretro GLSL shader collection](https://github.com/libretro/glsl-shaders),
+under the MIT license: **Smooth (xBR)** by Hyllian and **Gentle (OmniScale)**
+by Lior Halphon. Details in `assets/shaders/_passes/README.md`.
+
 ## License
 
 This project's own source is under the license in `LICENSE`. The framework
