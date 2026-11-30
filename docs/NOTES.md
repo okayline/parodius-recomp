@@ -352,5 +352,17 @@ So each intro line is a pre-drawn, compressed image of the Japanese text
 replaces these entries with a new command `03` + a pointer to English text
 (e.g. `$98:F2D0`) drawn by its own renderer at `80:F7D0`; in the original,
 command `03` just returns (`80:EF03`). The big rounded menu words are most
-likely pictures too. The character decoder at `80:EF4B` (2-byte codes) is
-real text, used somewhere else in the game: to find.
+likely pictures too. 
+
+**Correction: `80:EF0C` is the graphics decompressor, not a text decoder.**
+(The instruction is at `80:EF4C`, `LDA [$0A],y`; `80:EF4B` was mid-way into
+it.) It runs all through the game (about 100,000 times on the boot-to-stage-1
+route, pointers into graphics banks `$91`, `$8C`, `$96`, ...) and its byte
+codes are an LZSS variant with a 1 KB window: below `$80` = copy from the
+window (length from the top bits + 2, position = 10 bits − `$3DF`, the
+classic 1024 − 33 start), `$80–$9F` = literal bytes, `$A0–$BF` / `$C0–$DF` =
+runs, `$E0–$FF` = zero fills. It writes its output in 1 KB pieces, one per
+frame (the `7E:2000` uploads), keeping its state in between.
+
+So no character-coded Japanese text has been found anywhere: the intro, the
+menus and (as far as seen) everything else shows text as pictures.
