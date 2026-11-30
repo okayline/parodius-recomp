@@ -207,6 +207,13 @@ static int LoadScript(const char *path)
         *o = 0;
         en->id = strdup(col[0]);
         en->en = e;
+        /* Lines whose number the game draws itself: drop a trailing number
+         * from the English ("Ranking: 2" -> "Ranking:"). */
+        if (!strcmp(en->id, "name.rank")) {
+            size_t n = strlen(e);
+            while (n && (e[n - 1] == ' ' || (e[n - 1] >= '0' && e[n - 1] <= '9'))) n--;
+            e[n] = 0;
+        }
     }
     fclose(f);
     return s_nentries;
@@ -581,6 +588,10 @@ static int ScreenVisible(void)
  * is WRAM $0792 (0 auto, 1 manual). The free strip is under the boxes. */
 #define SETUP_FP 0x63d7ba140d9ca268ull
 #define RANKMENU_FP 0xd04c2709b90e9348ull
+/* Name entry (after a game over with a high score): なまえをとーろくしてね!!
+ * (rows 1-2); on the right ぷれいやー☆１, the name and らんきんぐ：N (y 80-95,
+ * x 104-200); the name boxes at x 48-80, y 104-120; the letter grid below. */
+#define NAMEENTRY_FP 0x5779e1b33af71683ull
 #define RANKTABLE_FP 0x74072cef2aa99149ull
 #define RECORDLIST_FP 0xf64b1dbb03051057ull
 /* A character's report card: the title row also shows the character, so it
@@ -594,6 +605,16 @@ static int TitleScreens(uint64_t fp_title)
         /* In the strip between the title (rows 1-2) and the gauge (row 4). */
         const MenuLabel l[] = { { "select.title", FIELD_W / 2, 0, 28 - s_fonts[2].rows / 2, 2, WHITE } };
         ShowMenu(-4, 0, l, 1);
+        return 1;
+    }
+    if (fp_title == NAMEENTRY_FP) {
+        const MenuLabel l[] = {
+            { "name.title", FIELD_W / 2, 0, 28 - s_fonts[2].rows / 2, 2, WHITE },
+            /* "Ranking: 2": the game shows the real number beside the
+             * Japanese, so only the words are drawn (see DropNumber). */
+            { "name.rank", 136, 0, 97, 2, WHITE },
+        };
+        ShowMenu(-11, 0, l, 2);
         return 1;
     }
     /* Rankings menu (じゅんいをみちゃおー): title rows 1-2, choices in rows 9-10,
