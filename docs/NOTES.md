@@ -406,11 +406,49 @@ completed; the Action Replay change moves "clear" to X. Stages: 01 SOUL,
   pause code):** 01 SOUL to the mirror-ball boss; 02 SCHOOL (school, classroom,
   pencils, library); 03 NOHARA (sky, waterfall cave, sunset blimp boss);
   04 EDOO (Mt Fuji, castle interior); 05 CANDY (candy cave); 06 HIWAY (highway,
-  beach, kabuki boss); 08 MATURI (night festival, shrine). All render cleanly,
+  beach; the kabuki head is really EDOO's boss, see below); 08 MATURI (night festival, shrine). All render cleanly,
   no crashes or freezes. 07 BOSS and 10 TEST ended on the continue screen (the
   pause code probably didn't take there). 09 OMAKE plays the attract mode.
 - Test harness note: several copies started at once in the same build folder
   can race on the mod state file ("cannot publish mod state"); give each its
   own folder or start them a moment apart.
-- Not tested yet: beating a boss and the move to the next stage, continue,
-  2 players, the ending, other characters, sound.
+- Not tested yet (at that point): beating a boss and the move to the next
+  stage, continue, 2 players, the ending, other characters, sound.
+
+## The whole game, start to ending (Nov 30)
+
+No boss-health hack was needed: with invincibility on, the simple autopilot
+(hold fire, drift up and down, nudge left and right) wears every boss down
+by itself. Two long headless runs (stage select → stage 1 for 100,000
+frames, then stage 4 for 160,000 frames; about 8 and 13 minutes on Rumi)
+played the game in its real order, with every stage change done by the game
+itself:
+
+| Stage | Boss(es) beaten |
+|---|---|
+| 1 SOUL | mirror ball, which opens into the singing panda |
+| 2 SCHOOL | the giant schoolgirl (Hikaru Akane statue) |
+| 3 NOHARA | the pink blimp, then the pig-faced ship |
+| 4 EDOO | the kabuki head |
+| 5 CANDY | the UFO in the candy cave |
+| 6 HIWAY | the geisha with the falling face-block puzzle |
+| 7 BOSS | a boss rush: space core, ghost lady, winged pig and more |
+| 8 MATURI | the festival dancer, then the giant octopus (final boss) |
+
+After the octopus: the ending (penguin over the clouds), the staff credits,
+"KONAMI ©1995 ... WE LOVE SHOOTING GAMES !", and then the game starts the
+second, harder loop by itself at stage 1; that run beat the panda again and
+went on into SCHOOL. Each stage begins with a short starfield stretch; that
+is the stage intro, not a missing background.
+
+No crashes, freezes or broken graphics anywhere in about 4.5 hours of game
+time. Lives went up from extends along the way (infinite lives only kept
+them from going below 2).
+
+New test switch for later digging: `PARODIUS_TEST_RAMDUMP=<dir>` (with
+`_FROM`, `_EVERY`, `_TO` frame numbers) writes WRAM, BW-RAM and SA-1 I-RAM
+snapshots, for finding where the game keeps a value by comparing them.
+
+Still not tested: continue after game over, 2 players, the other
+characters' weapons, sound in every stage, the normal start (without the
+stage select).

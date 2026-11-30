@@ -13,9 +13,10 @@ commentary, ported to run natively, with an English translation planned.
 
 ## Status
 
-Early bring-up. **Boots, plays the intro with music, and stage 1 is playable**
-(Nov 29, 2026: menus, character select, shooting, scoring, dying and
-respawning); not tested past the first minute of stage 1. What we have
+Early, but **playable from start to the ending** (Nov 30, 2026): all eight
+stages, every boss, the ending and credits, and the second loop, with no
+crashes or freezes in testing. Not yet tested: continues, 2 players, every
+character. What we have
 learned: [docs/NOTES.md](docs/NOTES.md). English translation:
 [translation/](translation/).
 
