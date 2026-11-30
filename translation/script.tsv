@@ -44,6 +44,6 @@ records.used	report card	menu	つかったかいすう	Times used		Literal: "Tim
 records.best	report card	menu	さいこうとくてん	Best score		Literal: "Best score" (最高得点).	todo
 records.stage	report card	menu	さいこうとうたつすてーじ	Furthest stage reached		Literal: "Furthest stage reached" (最高到達ステージ).	todo
 records.stage_value	report card	menu	〇しゅうめ　〇すてーじまで			Literal: "Loop ○, up to stage ○" (しゅうめ = which time through the game). ○ are numbers filled in by the game.	todo
-continue.question	continue screen	menu	つづけてやるかい？			Literal: "Wanna keep going?" (やる = do/play, casual; かい = friendly question). Shown under CREDITS 08 after a game over, above the nervous penguin.	todo
-continue.yes	continue screen	menu	やるよ～ん			Literal: "I'll do it~!" (playful drawn-out ending ～ん). Choosing it continues. The selected choice is pink, the other grey; the English follows that.	todo
-continue.no	continue screen	menu	やだも～ん			Literal: "Nooo, don't wanna~!" (やだ = no way, も～ん = childish pouting ending). Choosing it ends the game.	todo
+continue.question	continue screen	menu	つづけてやるかい？	Gonna keep going?		Literal: "Wanna keep going?" (やる = do/play, casual; かい = friendly question). Shown under CREDITS 08 after a game over, above the nervous penguin.	todo
+continue.yes	continue screen	menu	やるよ～ん	Yeah~!		Literal: "I'll do it~!" (playful drawn-out ending ～ん). Choosing it continues. The selected choice is pink, the other grey; the English follows that.	todo
+continue.no	continue screen	menu	やだも～ん	Nooo~		Literal: "Nooo, don't wanna~!" (やだ = no way, も～ん = childish pouting ending). Choosing it ends the game.	todo
