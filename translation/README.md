@@ -3,6 +3,17 @@
 kura translates; this folder is the source for it. Nothing here is wired into
 the game yet. That comes once the port boots (see "Later" below).
 
+## Where to edit: the Google Sheet
+
+kura edits the **"Parodius translation" Google Sheet** (tab `script`):
+https://docs.google.com/spreadsheets/d/1X5RY5JroV1LUiT2Ch5QvqPYiOe26MW3QsUkM55u293w/edit
+
+`script.tsv` here is the repo copy. To update it, ask Claude to "sync the
+translation": it reads the sheet and runs `tools/sheet_to_tsv.py`. New lines
+Claude finds in the game go into the sheet first, then get synced. Don't edit
+`script.tsv` by hand while the sheet is the working copy, or the next sync
+overwrites it.
+
 ## script.tsv
 
 One line per piece of text, tab-separated, so it opens cleanly in a
@@ -16,7 +27,7 @@ and diffs well in git.
 | `kind` | `menu` (menu/UI text), `comment` (the on-screen announcer text during play), `voice` (a spoken line; text here is a transcript, the audio itself is a separate, later job), `story`, `credits`, `other`. |
 | `japanese` | The text exactly as the game shows it, line breaks written as `\n`. |
 | `english` | The translation. Leave empty until done. |
-| `max` | The space it has, if known (characters per line × lines). Left empty for now; filled in once the text is found in the ROM. |
+| `max` | Room on screen, filled in by Claude once the line is found in the ROM, e.g. `16x2` = 16 characters per line, 2 lines. The game draws text from a fixed-size box of tiles, so a translation longer than that won't fit unless the code is changed. Empty = not known yet. |
 | `notes` | Puns, references, who is speaking, "keep the joke", questions. |
 | `status` | `todo`, `draft`, `done`, or `check` (needs a second look in game). |
 
