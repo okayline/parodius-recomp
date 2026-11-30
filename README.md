@@ -27,6 +27,15 @@ publisher (the build isn't signed): choose **More info → Run anyway**. What we
 learned: [docs/NOTES.md](docs/NOTES.md). English translation:
 [translation/](translation/).
 
+## Screenshots
+
+With the default Crisp picture filter; English subtitles on (Mods → Translation).
+
+| | |
+|---|---|
+| ![Title screen](docs/screenshots/title.png) | ![Opening story with English subtitles](docs/screenshots/opening-subtitles.png) |
+| ![Character select](docs/screenshots/character-select.png) | ![Stage 1](docs/screenshots/stage1.png) |
+
 ## Supported version
 
 | | |
