@@ -39,8 +39,8 @@ ranking.mode	rankings menu	menu	のーまる　げーむもーど	Normal Game Mo
 ranking.level	rankings menu	menu	れべる☆４	Level☆4		Literal: "Level☆4" (difficulty level; the number changes).	todo
 ranking.cancel	rankings menu	menu	やっぱ　や～めた	Nah, never mind~		Literal: "Nah, never mind!" (back out of the screen). The last character is hard to read in the capture; check in game.	check
 ranking.table	ranking table	menu	のーまるげーむのらんきんぐだ!!	It's the Normal Game Ranking!!		Literal: "It's the normal-game ranking!!" Header of the score table (RANK / SCORE / NAME are already English).	todo
-records.title	report card	menu	せいせきひょう	Report Card		Literal: "Report card" (成績表). Header on each character's stats page, followed by a small flower/heart symbol and the character's name. The character list page uses せいせきひょうだよ (menu.records).	todo
-records.used	report card	menu	つかったかいすう	Times Used		Literal: "Times used" (how often you played this character).	todo
-records.best	report card	menu	さいこうとくてん	Best Score		Literal: "Best score" (最高得点).	todo
-records.stage	report card	menu	さいこうとうたつすてーじ	Furthest Stage Reached		Literal: "Furthest stage reached" (最高到達ステージ).	todo
+records.title	report card	menu	せいせきひょう	Report card		Literal: "Report card" (成績表). Header on each character's stats page, followed by a small flower/heart symbol and the character's name. The character list page uses せいせきひょうだよ (menu.records).	todo
+records.used	report card	menu	つかったかいすう	Times used		Literal: "Times used" (how often you played this character).	todo
+records.best	report card	menu	さいこうとくてん	Best score		Literal: "Best score" (最高得点).	todo
+records.stage	report card	menu	さいこうとうたつすてーじ	Furthest stage reached		Literal: "Furthest stage reached" (最高到達ステージ).	todo
 records.stage_value	report card	menu	〇しゅうめ　〇すてーじまで			Literal: "Loop ○, up to stage ○" (しゅうめ = which time through the game). ○ are numbers filled in by the game.	todo
