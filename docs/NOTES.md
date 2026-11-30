@@ -308,3 +308,28 @@ syncing only when the main CPU touches something the SA-1 can see, while
 still accounting for ROM contention exactly), or more of the main CPU in
 translated code. For playing it doesn't matter: at 60 frames/s the game
 uses about 28% of one core.
+
+## Text: what the English patch revealed (Nov 29, 2026)
+
+An existing English fan patch (IPS, not in this repository) changes 93 areas
+of the game. Loaded through the runtime translation layer
+(`PARODIUS_XLATE_TABLE`, `tools/ips_to_xlate.py`) it works in this port, and
+leaving out one area at a time shows what each holds. For the intro:
+
+- `0077D0` (new code at `80:F7D0`): the translator's variable-width font
+  renderer. It draws into `7E:2000` and builds the tilemap at `7E:3600` (the
+  buffers uploaded at frame 920), reads glyphs from `$97:942F` and widths
+  from `$97:A22F` (area `0B942F`, the English font).
+- Its hook is at `80:E8E4`: originally `JMP $EF03`, now `JMP $F7D0`.
+
+The original text system:
+
+- **Script interpreter at `80:E8C1`**: sets the data bank to `$83` and reads
+  command bytes from `$83:xxxx` (ROM `$18000` on): 0 = end, negative =
+  `80:EE12`, 1 = `80:E9AC`, ... Area `018013` of the patch rewrites part of
+  this script. The script holds 24-bit pointers to strings (e.g. `$8C:8FAB`).
+- **Character decoder at `80:EF4B`** reads the string through `[$0A],y` and
+  sorts each byte: below `$80` → `80:EF93`, `$80–$9F` → `80:EFB0`,
+  `$A0–$BF` → `80:EFBA`, `$C0–$DF` → `80:EF82`, `$E0–$FE` → a control
+  (low 5 bits + 2 into `$28`), `$FF` → the next byte + 2 into `$28`.
+- The kanji font is compressed somewhere; glyphs are drawn into `7E:2000`.
