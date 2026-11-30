@@ -8,13 +8,16 @@ that the text file is the font: letters can be edited there by hand; this
 refuses to overwrite without --force.
 
 usage: tools/font/make_subtitle_glyphs.py PATH/DotGothic16-Regular.ttf [--force]
+       [--size N --out NAME]   (e.g. --size 13 --out subtitle-font-small.txt,
+                                the smaller labels such as the continue question)
 """
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
 CHARS = ("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
          "!?.,'\"-:;~&()/+*%#…")
-SIZE = 16
-out = os.path.join(os.path.dirname(__file__), '..', '..', 'translation', 'font', 'subtitle-font.txt')
+SIZE = int(sys.argv[sys.argv.index('--size') + 1]) if '--size' in sys.argv else 16
+name = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else 'subtitle-font.txt'
+out = os.path.join(os.path.dirname(__file__), '..', '..', 'translation', 'font', name)
 if os.path.exists(out) and '--force' not in sys.argv:
     sys.exit(f'{out} exists (hand edits?); use --force to overwrite')
 font = ImageFont.truetype(sys.argv[1], SIZE)
@@ -30,7 +33,7 @@ ys = [y for ch in CHARS for y in range(SIZE * 2)
       if any(bitmap(ch).getpixel((x, y)) for x in range(SIZE * 2))]
 top, bottom = min(ys), max(ys) + 1
 lines = ['# Parodius recomp subtitle font: DotGothic16 by Fontworks (SIL Open Font',
-         '# License 1.1, LICENSE-OFL-DotGothic16.txt), 16 px, no antialiasing.',
+         f'# License 1.1, LICENSE-OFL-DotGothic16.txt), {SIZE} px, no antialiasing.',
          '# One block per character: "char: X", then one row per line ("#" = pixel).',
          '# Width = row length. Letters can be edited by hand.',
          '# style: outline', '']

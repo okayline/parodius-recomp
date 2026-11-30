@@ -82,11 +82,18 @@ static const struct { uint64_t fp; const char *id; uint8_t src, top; const char 
 #define MAX_GLYPH_W 31
 #define GLYPH_ROWS s_font_rows
 typedef struct { uint32_t cp; int w; uint32_t rows[MAX_GLYPH_ROWS]; } Glyph;
-static int s_font_rows = 13;
-/* Letter edge: 0 = drop shadow (down-right), 1 = dark outline all round. */
-static int s_outline;
-static Glyph s_glyphs[160];
-static int s_nglyphs;
+/* Two fonts: [0] the subtitles, [1] smaller labels (the continue question).
+ * s_font is the one in use; the names below all refer to it. */
+typedef struct {
+    Glyph glyphs[160];
+    int n, rows, outline;   /* outline: 0 drop shadow, 1 dark outline all round */
+} Font;
+static Font s_fonts[2] = { { .rows = 13 }, { .rows = 13 } };
+static Font *s_font = &s_fonts[0];
+#define s_glyphs s_font->glyphs
+#define s_nglyphs s_font->n
+#define s_font_rows s_font->rows
+#define s_outline s_font->outline
 
 static uint32_t Utf8Next(const char **p)
 {
@@ -414,6 +421,10 @@ void SubtitlesInit(void)
         fprintf(stderr, "[subtitles] font not found; subtitles off\n");
         return;
     }
+    s_font = &s_fonts[1];
+    if (!TryLoad(LoadFont, "PARODIUS_SUBTITLE_FONT_SMALL", "translation/font/subtitle-font-small.txt"))
+        s_fonts[1] = s_fonts[0];
+    s_font = &s_fonts[0];
     if (!TryLoad(LoadScript, "PARODIUS_SUBTITLE_FILE", "translation/script.tsv")) {
         fprintf(stderr, "[subtitles] translation/script.tsv not found; subtitles off\n");
         return;
@@ -544,7 +555,13 @@ static int ContinueScreen(void)
     memset(s_img, 0, sizeof s_img);
     const uint32_t white = Scaled(0xFFFFFF, k), shadow = Scaled(0x313131, k);
     const uint32_t pink = Scaled(0xFF6BAA, k), grey = Scaled(0xA0A0A0, k);
-    if (q) Label(q->en, FIELD_W / 2, 0, 49, white, shadow, k);
+    /* The question, in the small font, in the strip between CREDITS (BG3)
+     * and the Japanese question (BG1 rows 4-5, from y 32). */
+    if (q) {
+        s_font = &s_fonts[1];
+        Label(q->en, FIELD_W / 2, 0, 31 - GLYPH_ROWS, white, shadow, k);
+        s_font = &s_fonts[0];
+    }
     if (yes) Label(yes->en, -1, 172, 153, yes_selected ? pink : grey, shadow, k);
     if (no) Label(no->en, -1, 172, 177, yes_selected ? grey : pink, shadow, k);
     snes_osd_set_caption(s_img, FIELD_W, FIELD_H, 0, 0);
