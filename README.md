@@ -24,8 +24,7 @@ commentary, ported to run natively, with an English translation planned.
 Early, but **playable from start to the ending** (Nov 30, 2026): all eight
 stages, every boss, the ending and credits, and the second loop, with no
 crashes or freezes in testing, and the Windows build has been played with
-perfect sound and no slowdown. Two-player mode works. Not yet tested:
-continuing after a game over.
+perfect sound and no slowdown. Two-player mode and continues work.
 
 ## Download
 

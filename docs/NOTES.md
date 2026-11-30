@@ -658,3 +658,13 @@ T.H.WIND/RIPPLE/M.SHIELD). It ran through to the continue screen with no
 problems. The framework always routes two pads into the game; the game's
 `num_players` only decides what the launcher shows, so it is now 2 (Player 1
 / Player 2 tabs).
+
+## Continues (Nov 30)
+
+Choosing やるよ～ん on the continue screen uses a credit (CREDITS 08 → 07)
+and goes back to character select (you can switch characters), the setup
+screen and いきまーす!!; the stage starts over from its beginning with the
+score reset and the high score kept. Losing all lives again brings the
+continue screen back. Choosing やだも～ん ends the game and, with a high
+score, opens name entry (なまえをとーろくしてね!!, らんきんぐ：N and a letter grid):
+two new sheet rows, name.title and name.rank.
