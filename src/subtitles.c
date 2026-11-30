@@ -82,13 +82,14 @@ static const struct { uint64_t fp; const char *id; uint8_t src, top; const char 
 #define MAX_GLYPH_W 31
 #define GLYPH_ROWS s_font_rows
 typedef struct { uint32_t cp; int w; uint32_t rows[MAX_GLYPH_ROWS]; } Glyph;
-/* Two fonts: [0] the subtitles, [1] smaller labels (the continue question).
+/* Three fonts: [0] the subtitles, [1] smaller labels (the continue question),
+ * [2] tiny labels for the thin strips under menu titles.
  * s_font is the one in use; the names below all refer to it. */
 typedef struct {
     Glyph glyphs[160];
     int n, rows, outline;   /* outline: 0 drop shadow, 1 dark outline all round */
 } Font;
-static Font s_fonts[2] = { { .rows = 13 }, { .rows = 13 } };
+static Font s_fonts[3] = { { .rows = 13 }, { .rows = 13 }, { .rows = 13 } };
 static Font *s_font = &s_fonts[0];
 #define s_glyphs s_font->glyphs
 #define s_nglyphs s_font->n
@@ -424,6 +425,9 @@ void SubtitlesInit(void)
     s_font = &s_fonts[1];
     if (!TryLoad(LoadFont, "PARODIUS_SUBTITLE_FONT_SMALL", "translation/font/subtitle-font-small.txt"))
         s_fonts[1] = s_fonts[0];
+    s_font = &s_fonts[2];
+    if (!TryLoad(LoadFont, "PARODIUS_SUBTITLE_FONT_TINY", "translation/font/subtitle-font-tiny.txt"))
+        s_fonts[2] = s_fonts[1];
     s_font = &s_fonts[0];
     if (!TryLoad(LoadScript, "PARODIUS_SUBTITLE_FILE", "translation/script.tsv")) {
         fprintf(stderr, "[subtitles] translation/script.tsv not found; subtitles off\n");
@@ -530,7 +534,7 @@ static void Label(const char *text, int cx, int x, int y, uint32_t ink, uint32_t
 typedef struct {
     const char *id;     /* sheet id; skipped while its English is empty */
     int cx, x, y;       /* centred on cx, or from x when cx < 0; top at y */
-    int small;          /* 1: the small font */
+    int small;          /* font: 0 subtitles, 1 small, 2 tiny */
     uint32_t rgb;       /* ink */
 } MenuLabel;
 
@@ -552,7 +556,7 @@ static void ShowMenu(int screen, int key, const MenuLabel *labels, int n)
     for (int i = 0; i < n; i++) {
         const Entry *e = Find(labels[i].id);
         if (!e) continue;
-        s_font = &s_fonts[labels[i].small ? 1 : 0];
+        s_font = &s_fonts[labels[i].small];
         Label(e->en, labels[i].cx, labels[i].x, labels[i].y, Scaled(labels[i].rgb, k),
               Scaled(0x313131, k), k);
     }
@@ -566,8 +570,7 @@ static int ScreenVisible(void)
 }
 
 /* Character select: BG1 (map $5000 here) shows だれにしようかな？ in rows 1-2;
- * the rest of the screen is the power-up gauge and the portraits, so the
- * English goes in the small font at the bottom. */
+ * the English goes in the tiny font in the thin strip under it. */
 #define CHARSELECT_FP 0x707b9e21ba13ba6eull
 /* Play setup: どっちでやろうかな？ (rows 1-2), the player, the button layout
  * and the two power-up modes らくちんオート / やるぜマニュアル; the mode chosen
@@ -577,14 +580,15 @@ static int ScreenVisible(void)
 static int TitleScreens(uint64_t fp_title)
 {
     if (fp_title == CHARSELECT_FP) {
-        static const MenuLabel l[] = { { "select.title", FIELD_W / 2, 0, 206, 1, WHITE } };
+        /* In the strip between the title (rows 1-2) and the gauge (row 4). */
+        const MenuLabel l[] = { { "select.title", FIELD_W / 2, 0, 28 - s_fonts[2].rows / 2, 2, WHITE } };
         ShowMenu(-4, 0, l, 1);
         return 1;
     }
     if (fp_title == SETUP_FP) {
         const int manual = g_ram[0x792] == 1;
         const MenuLabel l[] = {
-            { "setup.title", FIELD_W / 2, 0, 194, 1, WHITE },
+            { "setup.title", FIELD_W / 2, 0, 28 - s_fonts[2].rows / 2, 2, WHITE },
             { "setup.auto", -1, 16, 209, 1, manual ? GREY : PINK },
             { "setup.manual", -1, 112, 209, 1, manual ? PINK : GREY },
         };
