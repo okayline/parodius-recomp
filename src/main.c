@@ -59,6 +59,11 @@ static const SnesDesktopHostGame kGameHost = {
     /* Battery-backed SRAM shows the launcher's SAVES panel. Leave NULL for a
      * title without one. The path is exe-relative. */
     .sram_path           = "saves/save.srm",
+    /* The launcher's settings during play: the controller's Home/Guide
+     * button (kura's pick: Back stays the SNES Select button) or Ctrl+L.
+     * The game freezes while it is open. */
+    .in_game_launcher    = 1,
+    .launcher_gesture    = "Guide",
 };
 
 #ifndef __ANDROID__

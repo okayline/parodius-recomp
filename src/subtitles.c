@@ -4,7 +4,7 @@
  * Instead of redrawing the game's Japanese text pictures, we recognise which
  * line is on screen and draw kura's English underneath it, as a caption the
  * host composites over the picture (snes_osd_set_caption, our framework
- * patch patches/snesrecomp-caption.patch). The game itself is untouched.
+ * patch patches/snesrecomp-caption-and-launcher.patch). The game itself is untouched.
  *
  * Recognising a line: the intro draws each line into BG3 in one go and leaves
  * it there while the screen fades in and out. IntroTextFingerprint() hashes
