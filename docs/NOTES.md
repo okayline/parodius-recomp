@@ -608,3 +608,13 @@ The clips are decoded to WAV (kept private, beside the builds) and listed in
 the sheet as voice.001-voice.229 for kura to transcribe; tools in
 `tools/voices/`. Next: find which clip plays when (the game's call that
 uploads a clip), so subtitles can show the line.
+
+**Which clip plays when.** `src/voices.c` checks the voice buffer at sound
+RAM `$D700` each frame against the start of every clip (ROM offsets in
+`src/voice_clips.h`); `PARODIUS_VOICE_TRACE=1` logs `[voice] f=… clip=…`.
+One run through the intro, menus and stage 1 heard 46 different clips: the
+announcer narrates the whole opening story (about two clips per story line),
+calls the title (030, 199), comments on character select (021) and the
+setup menus (077, 169, 222), and in stage 1 repeats a handful (161, 164,
+085, 061, 185, ...) as the player dies and respawns. The sheet's notes now
+say where each was heard.

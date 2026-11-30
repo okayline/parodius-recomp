@@ -52,6 +52,7 @@ add_executable(JikkyouOshaberiParodiusSNESRecomp
     src/debug_cmds.c
     src/intro_text.c
     src/subtitles.c
+    src/voices.c
     src/gen_stubs.c
 )
 

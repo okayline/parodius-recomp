@@ -39,6 +39,7 @@
 #include "debug_cmds.h"
 #include "intro_text.h"
 #include "subtitles.h"
+#include "voices.h"
 #include "mod_runtime.h"
 #include "common_cpu_infra.h"
 #include "snes/cart.h"
@@ -216,6 +217,7 @@ void GameRunOneFrame(void)
     snes_beam_frame_driver_run_frame();
     IntroTextAfterFrame();
     SubtitlesAfterFrame();
+    VoicesAfterFrame();
 }
 
 void GameDrawPpuFrame(void)
