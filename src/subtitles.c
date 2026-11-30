@@ -576,6 +576,13 @@ static int ScreenVisible(void)
  * and the two power-up modes らくちんオート / やるぜマニュアル; the mode chosen
  * is WRAM $0792 (0 auto, 1 manual). The free strip is under the boxes. */
 #define SETUP_FP 0x63d7ba140d9ca268ull
+#define RANKMENU_FP 0xd04c2709b90e9348ull
+#define RANKTABLE_FP 0x74072cef2aa99149ull
+#define RECORDLIST_FP 0xf64b1dbb03051057ull
+/* A character's report card: the title row also shows the character, so it
+ * is recognised by its first stats line instead (BG1 rows 10-11,
+ * つかったかいすう). Lines in rows 10-11, 16-17, 22-23; English under each. */
+#define RECORDPAGE_FP 0xf1feaf656f3f69b4ull
 
 static int TitleScreens(uint64_t fp_title)
 {
@@ -583,6 +590,35 @@ static int TitleScreens(uint64_t fp_title)
         /* In the strip between the title (rows 1-2) and the gauge (row 4). */
         const MenuLabel l[] = { { "select.title", FIELD_W / 2, 0, 28 - s_fonts[2].rows / 2, 2, WHITE } };
         ShowMenu(-4, 0, l, 1);
+        return 1;
+    }
+    /* Rankings menu (じゅんいをみちゃおー): title rows 1-2, choices in rows 9-10,
+     * 12-13 and 22-23, each with a free row under it. */
+    if (fp_title == RANKMENU_FP) {
+        const int t = s_fonts[2].rows;
+        const MenuLabel l[] = {
+            { "menu.ranking", FIELD_W / 2, 0, 28 - t / 2, 2, WHITE },
+            { "ranking.mode", FIELD_W / 2, 0, 88, 2, WHITE },
+            { "ranking.level", FIELD_W / 2, 0, 112, 2, WHITE },
+            { "ranking.cancel", FIELD_W / 2, 0, 192, 2, WHITE },
+        };
+        ShowMenu(-7, 0, l, 4);
+        return 1;
+    }
+    /* Ranking table: title rows 1-2, れべる☆N rows 4-5, then RANK SCORE NAME. */
+    if (fp_title == RANKTABLE_FP) {
+        const int t = s_fonts[2].rows;
+        const MenuLabel l[] = {
+            { "ranking.table", FIELD_W / 2, 0, 28 - t / 2, 2, WHITE },
+            { "ranking.level", FIELD_W / 2, 0, 49, 2, WHITE },
+        };
+        ShowMenu(-8, 0, l, 2);
+        return 1;
+    }
+    /* Report card list (せいせきひょうだよ): like character select. */
+    if (fp_title == RECORDLIST_FP) {
+        const MenuLabel l[] = { { "menu.records", FIELD_W / 2, 0, 28 - s_fonts[2].rows / 2, 2, WHITE } };
+        ShowMenu(-9, 0, l, 1);
         return 1;
     }
     if (fp_title == SETUP_FP) {
@@ -596,6 +632,25 @@ static int TitleScreens(uint64_t fp_title)
         return 1;
     }
     return 0;
+}
+
+static int RecordPage(uint64_t fp)
+{
+    static uint64_t last;
+    if (getenv("PARODIUS_TEXT_TRACE") && fp != last) {
+        extern int snes_frame_counter;
+        fprintf(stderr, "[subtitles] f=%d bg1rows10=%016llx\n", snes_frame_counter, (unsigned long long)fp);
+    }
+    last = fp;
+    if (fp != RECORDPAGE_FP) return 0;
+    const MenuLabel l[] = {
+        { "records.title", 168, 0, 28 - s_fonts[2].rows / 2, 2, WHITE },
+        { "records.used", -1, 16, 97, 2, WHITE },
+        { "records.best", -1, 16, 145, 2, WHITE },
+        { "records.stage", -1, 16, 193, 2, WHITE },
+    };
+    ShowMenu(-10, 0, l, 4);
+    return 1;
 }
 
 /* Stage start: CREDITS, the character's portrait, and on the right three
@@ -724,6 +779,7 @@ void SubtitlesAfterFrame(void)
     const int layers = g_ppu->screenEnabled[0] | g_ppu->screenEnabled[1];
     if (ContinueScreen() || MainMenuScreen(layers) ||
         (ScreenVisible() && (layers & 1) && TitleScreens(Bg1RowsFingerprint(1, 3))) ||
+        (ScreenVisible() && (layers & 1) && RecordPage(Bg1RowsFingerprint(10, 12))) ||
         (ScreenVisible() && (layers & 0x10) && StageStartScreen())) {
         s_ngroup = 0;
         return;

@@ -618,3 +618,21 @@ calls the title (030, 199), comments on character select (021) and the
 setup menus (077, 169, 222), and in stage 1 repeats a handful (161, 164,
 085, 061, 185, ...) as the player dies and respawns. The sheet's notes now
 say where each was heard.
+
+## Menu subtitles (Nov 30)
+
+Menus get English beside or under the Japanese, never over it, drawn from a
+list of labels per screen (`ShowMenu` in `src/subtitles.c`). Most menus keep
+their text on BG1 over a wallpaper on BG2, so a fingerprint of BG1 tile rows
+1-2 (the title) identifies the screen; a character's report card shows the
+character in its title row and is recognised by its first stats line
+instead. Selection state, where shown: the main menu's cursor is the little
+penguin sprite (tile $010) left of the choices, 24 lines per choice; the
+play-setup power-up mode is WRAM $0792 (0 auto, 1 manual); the continue
+screen swaps palettes 2 and 4. The stage-start screen (いきまーす!!) is all
+sprites and is recognised by two of them. Titles use a tiny 10-pixel cut of
+DotGothic16 in the thin strip under the Japanese (kura's request); the
+setup's mode choice, the main menu's choice and the report card lines use
+the small or tiny cut. Screens done: main menu, character select, play
+setup, stage start, continue, rankings menu and table, report card list
+and page.

@@ -14,7 +14,7 @@ usage: tools/font/make_subtitle_glyphs.py PATH/DotGothic16-Regular.ttf [--force]
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
 CHARS = ("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
-         "!?.,'\"-:;~&()/+*%#…")
+         "!?.,'\"-:;~&()/+*%#…☆")
 SIZE = int(sys.argv[sys.argv.index('--size') + 1]) if '--size' in sys.argv else 16
 name = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else 'subtitle-font.txt'
 out = os.path.join(os.path.dirname(__file__), '..', '..', 'translation', 'font', name)
