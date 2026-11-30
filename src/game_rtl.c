@@ -38,6 +38,7 @@
 #include "common_rtl.h"
 #include "debug_cmds.h"
 #include "intro_text.h"
+#include "subtitles.h"
 #include "common_cpu_infra.h"
 #include "snes/cart.h"
 #include "snes/snes.h"
@@ -87,6 +88,7 @@ static void GameInitialize(void)
         fprintf(stderr, "[parodius] test: stage select enabled\n");
     }
     IntroTextInit();
+    SubtitlesInit();
     const char *table = getenv("PARODIUS_XLATE_TABLE");
     if (table && table[0] && !s_xlate_on) {
         const char *lang = getenv("PARODIUS_XLATE_LANG");
@@ -156,6 +158,7 @@ void GameRunOneFrame(void)
     if (s_xlate_on) snes_text_xlate_on_frame_c();
     snes_beam_frame_driver_run_frame();
     IntroTextAfterFrame();
+    SubtitlesAfterFrame();
 }
 
 void GameDrawPpuFrame(void)

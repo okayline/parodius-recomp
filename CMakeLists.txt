@@ -51,6 +51,7 @@ add_executable(JikkyouOshaberiParodiusSNESRecomp
     src/game_rtl.c
     src/debug_cmds.c
     src/intro_text.c
+    src/subtitles.c
     src/gen_stubs.c
 )
 
@@ -86,6 +87,16 @@ snesrecomp_target_generated_code(JikkyouOshaberiParodiusSNESRecomp ${CMAKE_SOURC
 snesrecomp_target_mod_catalog(JikkyouOshaberiParodiusSNESRecomp ${CMAKE_SOURCE_DIR}/mods/preloaded)
 # Any other directory the game reads exe-relative (a translations/ table, ...)
 # is staged with snesrecomp_target_stage_dir, never with a separate ALL target.
+# Subtitles (src/subtitles.c) read the English script and our intro font
+# beside the executable. Only these two: translation/local/ holds tables made
+# from other people's patches and must never be staged or shipped.
+snesrecomp_target_stage_dir(JikkyouOshaberiParodiusSNESRecomp
+    ${CMAKE_SOURCE_DIR}/translation/font translation/font)
+add_custom_command(TARGET JikkyouOshaberiParodiusSNESRecomp POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_SOURCE_DIR}/translation/script.tsv"
+        "$<TARGET_FILE_DIR:JikkyouOshaberiParodiusSNESRecomp>/translation/script.tsv"
+    VERBATIM)
 
 target_include_directories(JikkyouOshaberiParodiusSNESRecomp PRIVATE
     ${SNESRECOMP_RUNNER_INCLUDE_DIRS}
@@ -101,6 +112,10 @@ target_compile_definitions(JikkyouOshaberiParodiusSNESRecomp PRIVATE
     SNES_GAME_TITLE="Jikkyou Oshaberi Parodius"
 )
 snesrecomp_target_sdl(JikkyouOshaberiParodiusSNESRecomp)
+# Windows: a normal windowed program, no console box behind the game.
+if(WIN32)
+    set_target_properties(JikkyouOshaberiParodiusSNESRecomp PROPERTIES WIN32_EXECUTABLE TRUE)
+endif()
 
 # The desktop host: launcher flow, ROM resolution, config.ini + [KeyMap],
 # window + SDL/OpenGL presenters, audio, gamepads, the save-state browser and

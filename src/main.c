@@ -27,6 +27,9 @@
 
 #include "host_main.h"
 #include "game_rtl.h"
+#if defined(RECOMP_LAUNCHER)
+#include "recomp_launcher.h"
+#endif
 #include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
 
 #ifndef __ANDROID__
@@ -63,5 +66,21 @@ static const SnesDesktopHostGame kGameHost = {
 #endif
 int main(int argc, char **argv)
 {
+#if defined(RECOMP_LAUNCHER) && !defined(__ANDROID__)
+    /* The launcher always opens when the game is started on its own
+     * (double-click): no "skip the launcher" checkbox, and an old
+     * SkipLauncher=1 in config.ini is ignored. Starting with arguments
+     * (a ROM path, --no-launcher, the test harness) behaves as before. */
+    static RecompLauncherCHostControls controls = { .hide_skip_launcher = 1 };
+    recomp_launcher_set_host_controls(&controls);
+    if (argc == 1) {
+        static char *forced[3];
+        forced[0] = argv[0];
+        forced[1] = "--launcher";
+        forced[2] = NULL;
+        argv = forced;
+        argc = 2;
+    }
+#endif
     return snesrecomp_desktop_main(&kGameHost, argc, argv);
 }
