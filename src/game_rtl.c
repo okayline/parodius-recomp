@@ -41,6 +41,7 @@
 #include "common_cpu_infra.h"
 #include "snes/cart.h"
 #include "snes/snes.h"
+#include "snes/ppu.h"
 #include "snes_text_xlate.h"
 
 #include <stdio.h>
@@ -74,9 +75,11 @@ static void GameInitialize(void)
      * Up, Up, Select, Select, R, L, R, L). $80:CDC8 is BIT #$0020 before the
      * call to $82:CA86; the code makes it test bit $40. In memory only. Not
      * in translated code (checked); if a regen ever compiles it, this needs
-     * the interpreter for that instruction. NOT WORKING YET (Nov 30): the
-     * code (table at $81:C9D3) entered on character select, then X, did not
-     * open it; next: find when 80:CDA0 runs. */
+     * the interpreter for that instruction. Works (Nov 30): the code (table
+     * at $81:C9D3) on character select sets $0860 = 1; starting the game then
+     * opens PLAYER SELECT / STAGE SELECT MODE (VER 6.0). In the original, L
+     * clears the button history ($82:CA86) and the code contains L, so it can
+     * never be completed; the change moves that to X. */
     if (getenv("PARODIUS_TEST_STAGE_SELECT") && g_snes && g_snes->cart && g_snes->cart->rom &&
         g_snes->cart->rom[0x4DC9] == 0x20) {
         g_snes->cart->rom[0x4DC9] = 0x40;
@@ -96,8 +99,25 @@ static void GameInitialize(void)
     }
 }
 
+/* Test switch PARODIUS_TEST_INFINITE_LIVES=1: keep the lives ("REST")
+ * at 2 or more: WRAM $00AC (main CPU) and BW-RAM $1706 (SA-1 side). */
+static int s_test_lives = -1, s_test_trace = -1;
+static void TestCheats(void)
+{
+    if (s_test_trace < 0) s_test_trace = getenv("PARODIUS_TEST_TRACE") != NULL;
+    if (s_test_trace && g_ppu && snes_frame_counter % 60 == 0)
+        fprintf(stderr, "[trace] f=%d lives=%d/%d hs=%d,%d,%d vs=%d,%d,%d\n", snes_frame_counter,
+                g_ram[0xAC], g_sram ? g_sram[0x1706] : -1, g_ppu->hScroll[0], g_ppu->hScroll[1],
+                g_ppu->hScroll[2], g_ppu->vScroll[0], g_ppu->vScroll[1], g_ppu->vScroll[2]);
+    if (s_test_lives < 0) s_test_lives = getenv("PARODIUS_TEST_INFINITE_LIVES") != NULL;
+    if (!s_test_lives) return;
+    if (g_ram[0xAC] < 2) g_ram[0xAC] = 2;
+    if (g_sram && g_sram_size > 0x1706 && g_sram[0x1706] < 2) g_sram[0x1706] = 2;
+}
+
 void GameRunOneFrame(void)
 {
+    TestCheats();
     if (s_xlate_on) snes_text_xlate_on_frame_c();
     snes_beam_frame_driver_run_frame();
     IntroTextAfterFrame();

@@ -381,3 +381,24 @@ menus and (as far as seen) everything else shows text as pictures.
   change. `PARODIUS_TEST_STAGE_SELECT=1` applies it in memory, but scripted
   input (code on character select, then X) has not opened it yet: still to
   find when `80:CDA0` runs and what `$24` is.
+
+**Stage select works (Nov 30):** with `PARODIUS_TEST_STAGE_SELECT=1`, enter
+the code on character select, then start normally: the game opens PLAYER
+SELECT and **STAGE SELECT MODE** (VER 6.0). In the original, L clears the
+button history (`$82:CA86`) and the code contains L, so it can never be
+completed; the Action Replay change moves "clear" to X. Stages: 01 SOUL,
+02 SCHOOL, 03 NOHARA, 04 EDOO, 05 CANDY, 06 HIWAY, 07 BOSS, 08 MATURI,
+09 OMAKE (plays the intro), 10 TEST (a green test map).
+
+## Testing deeper (Nov 30)
+
+- `PARODIUS_TEST_INFINITE_LIVES=1` keeps both lives counters at 2.
+  `PARODIUS_TEST_TRACE=1` prints frame, lives and BG scroll every second.
+- Dying sends you back to the start of the stage (BG1 scroll back to 0), so
+  infinite lives alone never gets far with scripted play.
+- **Invincibility:** pause (Start), A, Y, A, Y, A, R, L, R, L, R, X, B, X,
+  B, X, unpause (community code, works). Stage 1 then scrolls through all
+  its scenery (starfield, golden hall, disco, arches) to the mirror-ball
+  boss; everything rendered correctly. All 10 debug stages run without
+  crashes or freezes (50 s each). Stages start in a starfield, which is why
+  short runs of stages 2-8 looked empty.
