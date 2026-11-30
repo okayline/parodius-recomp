@@ -38,6 +38,9 @@
 #include "common_rtl.h"
 #include "intro_text.h"
 #include "snes/ppu.h"
+#include "snes/cart.h"
+#include "snes/snes.h"
+#include "common_cpu_infra.h"
 #include "snes_osd.h"
 #include "mod_runtime.h"
 
@@ -653,6 +656,29 @@ static int RecordPage(uint64_t fp)
     return 1;
 }
 
+/* Option 1 is already in English, except the announcer switch OSHABERI. The
+ * screen's text is a table in the ROM: screen position, letter codes (A =
+ * $1A ..., '.' = $0A), $FF. "OSHABERI.." for the two players is at file
+ * offsets $4F752 and $4F75F (each after its line's 2-byte position), 10 codes,
+ * the same length as "COMMENTARY"; the game then draws ".ON" or "OFF" after
+ * it. Swapped in the loaded ROM image while the translation is on (so the
+ * game draws it, highlight included), put back when it is off. */
+static void OptionsCommentary(int on)
+{
+    if (!g_snes || !g_snes->cart || !g_snes->cart->rom || g_snes->cart->romSize < 0x50000) return;
+    static const uint8_t kOld[10] = { 0x28, 0x2c, 0x21, 0x1a, 0x1b, 0x1e, 0x2b, 0x22, 0x0a, 0x0a };
+    static const char kNew[] = "COMMENTARY";
+    static const uint32_t kAt[2] = { 0x4f752, 0x4f75f };
+    for (int k = 0; k < 2; k++) {
+        uint8_t *p = g_snes->cart->rom + kAt[k];
+        uint8_t now[10];
+        /* Letter codes A = $1A ...; Y is $03 (the game's Y tile is elsewhere). */
+        for (int i = 0; i < 10; i++) now[i] = kNew[i] == 'Y' ? 0x03 : (uint8_t)(0x1a + (kNew[i] - 'A'));
+        if (on && !memcmp(p, kOld, 10)) memcpy(p, now, 10);
+        else if (!on && !memcmp(p, now, 10)) memcpy(p, kOld, 10);
+    }
+}
+
 /* Stage start: CREDITS, the character's portrait, and on the right three
  * rows of sprites: ぷれいやー☆１ (y 80), the name (y 104) and いきまーす!!
  * (y 128, tiles $002 $004 at x 104, 120). */
@@ -772,6 +798,7 @@ static int s_group[4], s_ngroup, s_peaked;
 void SubtitlesAfterFrame(void)
 {
     if (!s_loaded || !g_ppu) return;
+    OptionsCommentary(s_force >= 0 ? s_force : s_mod_on);
     if (!(s_force >= 0 ? s_force : s_mod_on)) {
         if (s_shown >= 0) { snes_osd_set_caption(NULL, 0, 0, 0, 0); s_shown = -1; }
         return;
