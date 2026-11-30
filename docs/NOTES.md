@@ -486,7 +486,9 @@ pull request:
 | `feat/game-caption-overlay-20261130` | `snes_osd_set_caption`: a picture the game draws over the field (our subtitles), included in captures and the HD presenter |
 | `feat/launcher-guide-gesture-20261130` | The in-game launcher can open on the controller's Home/Guide button |
 
-Each comes with tests that fail without the change. The SA-1 debug view
+Each comes with tests that fail without the change. Opened Nov 30 as
+RetroPortingToolKit/snesrecomp #345 (probe), #346 (Super MMC), #347
+(caption) and #348 (Guide button). The SA-1 debug view
 stays on our branch only: nothing upstream would use it yet.
 
 Moving the Super MMC setting from the environment variable into the recipe
