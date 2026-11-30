@@ -45,6 +45,16 @@
 #define SNES_GAME_VERSION "dev"
 #endif
 
+#if defined(RECOMP_LAUNCHER)
+/* Box art: the launcher shows assets/img/boxart.png beside the executable
+ * when there is one (staged from artwork/boxart.png, which is kept out of
+ * the repository: it is Konami's artwork). Without it, the placeholder. */
+static void ConfigureLauncher(struct RecompLauncherCGameInfo *info)
+{
+    info->boxart_path = "assets/img/boxart.png";
+}
+#endif
+
 static const SnesDesktopHostGame kGameHost = {
     .display_name        = "Jikkyou Oshaberi Parodius",
     .window_title        = "Jikkyou Oshaberi Parodius",
@@ -64,6 +74,9 @@ static const SnesDesktopHostGame kGameHost = {
      * The game freezes while it is open. */
     .in_game_launcher    = 1,
     .launcher_gesture    = "Guide",
+#if defined(RECOMP_LAUNCHER)
+    .configure_launcher  = ConfigureLauncher,
+#endif
 };
 
 #ifndef __ANDROID__

@@ -28,3 +28,6 @@
 
 # Local translation tables (e.g. made from other people's patches): never committed.
 /translation/local/
+
+# Box art (Konami's artwork): local only, staged into the build if present.
+/artwork/

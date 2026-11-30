@@ -92,6 +92,15 @@ snesrecomp_target_mod_catalog(JikkyouOshaberiParodiusSNESRecomp ${CMAKE_SOURCE_D
 # from other people's patches and must never be staged or shipped.
 snesrecomp_target_stage_dir(JikkyouOshaberiParodiusSNESRecomp
     ${CMAKE_SOURCE_DIR}/translation/font translation/font)
+# Box art for the launcher, when artwork/boxart.png exists locally (git-ignored:
+# it is Konami's artwork, so it is not part of the repository).
+if(EXISTS "${CMAKE_SOURCE_DIR}/artwork/boxart.png")
+    add_custom_command(TARGET JikkyouOshaberiParodiusSNESRecomp POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_SOURCE_DIR}/artwork/boxart.png"
+            "$<TARGET_FILE_DIR:JikkyouOshaberiParodiusSNESRecomp>/assets/img/boxart.png"
+        VERBATIM)
+endif()
 add_custom_command(TARGET JikkyouOshaberiParodiusSNESRecomp POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_SOURCE_DIR}/translation/script.tsv"
