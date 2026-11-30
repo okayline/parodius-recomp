@@ -7,6 +7,7 @@ yellow #FFFF42 outline all round. Letters sit 1 px apart; outlines merge.
 
 As a module: render(text) -> (width, height, pixels as {(x,y): (r,g,b)}).
 As a script: render_text.py "TEXT" OUT.png [--scale N] [--bg R,G,B]
+                                    [--outline corners|thin|none]
 """
 import os, sys
 FONT = os.path.join(os.path.dirname(__file__), '..', '..', 'translation', 'font', 'menu-font.txt')
@@ -25,7 +26,9 @@ def load(path=FONT):
             glyphs[cur].append(line)
     return glyphs
 
-def render(text, glyphs=None, spacing=1):
+def render(text, glyphs=None, spacing=1, outline='thin'):
+    """outline: 'thin' (default: only the 4 straight neighbours, kura's pick), 'corners' (all
+    8 neighbours, bolder), or 'none'."""
     glyphs = glyphs or load()
     ink, x = set(), 1
     for ch in text:
@@ -39,11 +42,12 @@ def render(text, glyphs=None, spacing=1):
     for (a, b) in ink:
         edge = (a, b - 1) not in ink or (a - 1, b) not in ink
         px[(a, b)] = LIGHT if edge else STROKE
+    steps = {'corners': [(dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)],
+             'thin': [(-1, 0), (1, 0), (0, -1), (0, 1)], 'none': []}[outline]
     for (a, b) in ink:
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                q = (a + dx, b + dy)
-                if q not in ink: px[q] = OUTLINE
+        for dx, dy in steps:
+            q = (a + dx, b + dy)
+            if q not in ink: px[q] = OUTLINE
     return w, h, px
 
 if __name__ == '__main__':
@@ -51,7 +55,8 @@ if __name__ == '__main__':
     text, out = sys.argv[1], sys.argv[2]
     scale = int(sys.argv[sys.argv.index('--scale') + 1]) if '--scale' in sys.argv else 1
     bg = tuple(int(v) for v in sys.argv[sys.argv.index('--bg') + 1].split(',')) if '--bg' in sys.argv else (0xBD, 0x94, 0x94)
-    w, h, px = render(text)
+    style = sys.argv[sys.argv.index('--outline') + 1] if '--outline' in sys.argv else 'thin'
+    w, h, px = render(text, outline=style)
     img = Image.new('RGB', (w, h), bg)
     for (x, y), c in px.items():
         if 0 <= x < w and 0 <= y < h: img.putpixel((x, y), c)
