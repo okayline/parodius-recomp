@@ -1,8 +1,9 @@
-The menu font in this folder (menu-font.txt) is a bitmap font made for this
-project. Its starting shapes were rendered from M PLUS Rounded 1c ExtraBold
+The fonts in this folder (menu-font.txt, intro-font.txt) are bitmap fonts made
+for this project. Their starting shapes were rendered from M PLUS Rounded 1c
+ExtraBold and Regular
 (Copyright 2016 The Rounded M+ Project Authors; based on M+ FONTS,
-Copyright 2021 The M+ FONTS Project Authors), then edited by hand. As a
-modified version of that font it is licensed under the SIL Open Font
+Copyright 2021 The M+ FONTS Project Authors), then edited by hand. As
+modified versions of that font, they are licensed under the SIL Open Font
 License 1.1, reproduced below.
 
 Copyright 2021 The M+ FONTS Project Authors (https://github.com/coz-m/MPLUS_FONTS)
