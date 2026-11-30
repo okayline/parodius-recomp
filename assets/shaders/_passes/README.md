@@ -11,6 +11,8 @@ notice:
 |---|---|---|
 | xbr-lv2.glsl | Hyllian | MIT |
 | omniscale.glsl | Lior Halphon | MIT |
+| sharp-bilinear.glsl | Themaister | Public domain |
+| adaptive-sharpen.glsl | bacondither | BSD 2-clause (notice in the file) |
 
 xBRZ (xbrz-freescale.glsl) was considered and left out: besides Hyllian's
 MIT code it contains Zenju's xBRZ code under the GPL-3.0, which does not mix

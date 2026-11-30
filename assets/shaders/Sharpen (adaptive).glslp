@@ -1,0 +1,4 @@
+shaders = 1
+
+shader0 = _passes/adaptive-sharpen.glsl
+filter_linear0 = false

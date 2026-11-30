@@ -88,11 +88,12 @@ English subtitles use **DotGothic16** by Fontworks (SIL Open Font License,
 
 ## Smoothing shaders
 
-Launcher → Settings → Shader offers two optional pixel-art smoothing
-shaders; the default is none (sharp pixels). They are third-party files from
-the [libretro GLSL shader collection](https://github.com/libretro/glsl-shaders),
-under the MIT license: **Smooth (xBR)** by Hyllian and **Gentle (OmniScale)**
-by Lior Halphon. Details in `assets/shaders/_passes/README.md`.
+Launcher → Settings → Shader offers optional shaders; the default is none
+(sharp pixels). They are third-party files from the
+[libretro GLSL shader collection](https://github.com/libretro/glsl-shaders):
+**Smooth (xBR)** by Hyllian and **Gentle (OmniScale)** by Lior Halphon (MIT),
+**Crisp (sharp bilinear)** by Themaister (public domain) and **Sharpen
+(adaptive)** by bacondither (BSD 2-clause). Details in `assets/shaders/_passes/README.md`.
 
 ## License
 
