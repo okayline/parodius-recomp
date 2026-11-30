@@ -547,12 +547,12 @@ typedef struct {
 
 /* Draws the labels as the caption when `key` (screen and state) changes;
  * screen ids are negative s_shown values, so leaving the screen clears it. */
-static void ShowMenu(int screen, int key, const MenuLabel *labels, int n)
+static int ShowMenu(int screen, int key, const MenuLabel *labels, int n)
 {
     const unsigned k = (unsigned)PPU_brightness(g_ppu) * 255u / 15u;
     static int s_key = -1;
     const int full = key << 8 | (int)k;
-    if (s_shown == screen && full == s_key) return;
+    if (s_shown == screen && full == s_key) return 0;
     s_key = full;
     s_shown = screen;
     memset(s_img, 0, sizeof s_img);
@@ -565,6 +565,7 @@ static void ShowMenu(int screen, int key, const MenuLabel *labels, int n)
     }
     s_font = &s_fonts[0];
     snes_osd_set_caption(s_img, FIELD_W, FIELD_H, 0, 0);
+    return 1;   /* redrawn: a caller may add more to s_img */
 }
 
 static int ScreenVisible(void)
@@ -652,7 +653,34 @@ static int RecordPage(uint64_t fp)
         { "records.best", -1, 16, 145, 2, WHITE },
         { "records.stage", -1, 16, 193, 2, WHITE },
     };
-    ShowMenu(-10, 0, l, 4);
+    const int redrawn = ShowMenu(-10, 0, l, 4);
+    /* The last line, 〇しゅうめ　〇すてーじまで: the game draws the two numbers
+     * as sprites (x 32 and 128) before しゅうめ (x 48-111) and すてーじまで
+     * (x 144-239). kura's English "Playthrough ○ stage ○" is split at the ○:
+     * each word goes under its number and Japanese word, so the game's own
+     * numbers stand with them. Drawn onto the caption ShowMenu just made. */
+    const Entry *v = Find("records.stage_value");
+    if (v && redrawn) {
+        char part[2][64] = { "", "" };
+        const char *p = v->en;
+        for (int k = 0; k < 2; k++) {
+            const char *q = strstr(p, "\xe2\x97\x8b");   /* ○ */
+            size_t n = q ? (size_t)(q - p) : strlen(p);
+            while (n && p[0] == ' ') p++, n--;
+            while (n && p[n - 1] == ' ') n--;
+            if (n >= sizeof part[k]) n = sizeof part[k] - 1;
+            memcpy(part[k], p, n);
+            part[k][n] = 0;
+            if (!q) break;
+            p = q + 3;
+        }
+        const unsigned k = (unsigned)PPU_brightness(g_ppu) * 255u / 15u;
+        s_font = &s_fonts[2];
+        if (part[0][0]) Label(part[0], 72, 0, 214, Scaled(0xFFFFFF, k), Scaled(0x313131, k), k);
+        if (part[1][0]) Label(part[1], 184, 0, 214, Scaled(0xFFFFFF, k), Scaled(0x313131, k), k);
+        s_font = &s_fonts[0];
+        snes_osd_set_caption(s_img, FIELD_W, FIELD_H, 0, 0);
+    }
     return 1;
 }
 
