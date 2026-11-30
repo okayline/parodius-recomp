@@ -1,6 +1,15 @@
 schema = 1
 identity_file = "rom_identity.txt"
 
+# Region-paced emission (snesrecomp docs/REGION_PACED_TIMING.md): each
+# instruction is charged fetch by fetch as it happens, and instructions that
+# touch hardware registers (the sound ports included) fall back to the
+# interpreter. Without it translated code charged a whole instruction before
+# its access, so sound-port writes reached the SPC700 a few clocks late and
+# the game drifted by about a frame from the interpreter (docs/NOTES.md).
+instruction_blocks = true
+region_paced = true
+
 # Interpreter coverage recordings (SNESRECOMP_TIER2_CAPTURE): where the game
 # really runs, used as analysis seeds. Keep old ones when adding new ones.
 profiles = [

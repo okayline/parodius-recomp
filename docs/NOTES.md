@@ -224,3 +224,48 @@ with dakuten (゛) as separate codes, compressed, or (the big rounded menu
 font) stored as ready-made tilemaps. Next: watch the game draw a known line
 (VRAM writes and the DMA source of the glyph tiles) to find the font and the
 code that reads the string.
+
+## The timing drift: found and fixed (Nov 29, 2026)
+
+**Finding it.** `tools/compare_run.sh` runs a build headless on a fixed route
+and saves a picture every N frames; `tools/compare_frames.sh` compares two
+such runs. The interpreter-only build is identical run after run, so any
+difference is real. The translated build first differed at frame 151.
+- With `SNESRECOMP_LLE_BOUNCE=0` (the interpreter never enters translated
+  code) the same binary was identical: the translated functions cause it.
+- Bisecting with `SNESRECOMP_LLE_INTERP_TARGET_FILE` (a list of functions
+  forced back to the interpreter; 9 rounds over 442 functions) found one
+  function that causes it alone: **`80:F6A0`**, the sound upload loop:
+
+```
+80:F6A0  STA $2140      send a byte to the sound CPU
+80:F6A3  CMP $2140      has it echoed it back?
+80:F6A6  BNE $F6A0      not yet: send again
+```
+
+**Why.** With the master-clock APU timeline (see "The sound handshake"),
+the sound CPU sees each port access at "instruction start + lead". The
+interpreter knows each access's exact place in its instruction (master
+clocks of the bus cycles before it, + 2: 20 for `STA $2140` from FastROM).
+Default translated code adds the whole instruction's cycles first and then
+does the access with the fallback lead (0), so the sound CPU saw the access
+at the end of the instruction instead: a few clocks late. That changes how
+many times this loop goes round, and everything after it shifts by about an
+animation step. (In this framework checkout no title turns on the
+master-clock APU, so there was no existing example of the combination;
+ports kept in their own repositories were not checked.)
+
+**Fix.** The framework's own region-paced emission (`recomp/generate.toml`:
+`instruction_blocks = true`, `region_paced = true`; snesrecomp
+docs/REGION_PACED_TIMING.md): fetches are charged as they happen, and
+instructions that touch hardware registers fall back to the interpreter.
+
+**Result:** identical to the interpreter-only build on the whole
+boot-to-stage-1 route (40 of 40 pictures, and 80 of 80 in the first 2400
+frames). The translated code still takes about 9% of the main CPU's real
+work (57.4 M → 52.0 M interpreted instructions); the SA-1 is unchanged (its
+code always runs in the interpreter).
+
+A second, independent drift showed up during bisection (around frame 691,
+from a different half of the functions); with region pacing it is gone too,
+but it was not pinned to one function.
