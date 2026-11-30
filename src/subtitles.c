@@ -659,21 +659,23 @@ static int RecordPage(uint64_t fp)
 /* Option 1 is already in English, except the announcer switch OSHABERI. The
  * screen's text is a table in the ROM: screen position, letter codes (A =
  * $1A ..., '.' = $0A), $FF. "OSHABERI.." for the two players is at file
- * offsets $4F752 and $4F75F (each after its line's 2-byte position), 10 codes,
- * the same length as "COMMENTARY"; the game then draws ".ON" or "OFF" after
- * it. Swapped in the loaded ROM image while the translation is on (so the
+ * offsets $4F752 and $4F75F (each after its line's 2-byte position), 10 codes;
+ * they become "ANNOUNCER." (kura first chose COMMENTARY, but with OFF, which
+ * the game draws one letter wider than ".ON", it ran into the value). Swapped in the loaded ROM image while the translation is on (so the
  * game draws it, highlight included), put back when it is off. */
 static void OptionsCommentary(int on)
 {
     if (!g_snes || !g_snes->cart || !g_snes->cart->rom || g_snes->cart->romSize < 0x50000) return;
     static const uint8_t kOld[10] = { 0x28, 0x2c, 0x21, 0x1a, 0x1b, 0x1e, 0x2b, 0x22, 0x0a, 0x0a };
-    static const char kNew[] = "COMMENTARY";
+    static const char kNew[] = "ANNOUNCER.";   /* kura's pick: always leaves a gap */
     static const uint32_t kAt[2] = { 0x4f752, 0x4f75f };
     for (int k = 0; k < 2; k++) {
         uint8_t *p = g_snes->cart->rom + kAt[k];
         uint8_t now[10];
-        /* Letter codes A = $1A ...; Y is $03 (the game's Y tile is elsewhere). */
-        for (int i = 0; i < 10; i++) now[i] = kNew[i] == 'Y' ? 0x03 : (uint8_t)(0x1a + (kNew[i] - 'A'));
+        /* Letter codes A = $1A ...; Y is $03 (the game's Y tile is elsewhere),
+         * '.' is $0A. */
+        for (int i = 0; i < 10; i++)
+            now[i] = kNew[i] == '.' ? 0x0a : kNew[i] == 'Y' ? 0x03 : (uint8_t)(0x1a + (kNew[i] - 'A'));
         if (on && !memcmp(p, kOld, 10)) memcpy(p, now, 10);
         else if (!on && !memcmp(p, now, 10)) memcpy(p, kOld, 10);
     }

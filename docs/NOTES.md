@@ -641,7 +641,7 @@ and page.
 The one Japanese word, OSHABERI (the announcer switch), comes from a text
 table in the ROM (screen position, letter codes A = $1A ..., Y = $03, '.' =
 $0A, end $FF; "OSHABERI.." at file offsets $4F752 and $4F75F, one per
-player). While the translation is on, those 10 codes become COMMENTARY in
+player). While the translation is on, those 10 codes become "ANNOUNCER." in
 the loaded ROM image, so the game itself draws it, highlight included; they
-are put back when it is off. The value is drawn after it: "COMMENTARY.ON",
-but "COMMENTARYOFF" (OFF is a letter wider).
+are put back when it is off. (COMMENTARY was tried first: the value is
+drawn right after the 10 codes, so it read "COMMENTARYOFF".)
