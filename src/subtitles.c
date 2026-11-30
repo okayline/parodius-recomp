@@ -525,6 +525,94 @@ static void Label(const char *text, int cx, int x, int y, uint32_t ink, uint32_t
     DrawRun(FIELD_W, x, y, text, end, ink, shadow);
 }
 
+/* ---- menu screens drawn from a list of labels ---------------------------- */
+
+typedef struct {
+    const char *id;     /* sheet id; skipped while its English is empty */
+    int cx, x, y;       /* centred on cx, or from x when cx < 0; top at y */
+    int small;          /* 1: the small font */
+    uint32_t rgb;       /* ink */
+} MenuLabel;
+
+#define PINK 0xFF6BAAu
+#define GREY 0xA0A0A0u
+#define WHITE 0xFFFFFFu
+
+/* Draws the labels as the caption when `key` (screen and state) changes;
+ * screen ids are negative s_shown values, so leaving the screen clears it. */
+static void ShowMenu(int screen, int key, const MenuLabel *labels, int n)
+{
+    const unsigned k = (unsigned)PPU_brightness(g_ppu) * 255u / 15u;
+    static int s_key = -1;
+    const int full = key << 8 | (int)k;
+    if (s_shown == screen && full == s_key) return;
+    s_key = full;
+    s_shown = screen;
+    memset(s_img, 0, sizeof s_img);
+    for (int i = 0; i < n; i++) {
+        const Entry *e = Find(labels[i].id);
+        if (!e) continue;
+        s_font = &s_fonts[labels[i].small ? 1 : 0];
+        Label(e->en, labels[i].cx, labels[i].x, labels[i].y, Scaled(labels[i].rgb, k),
+              Scaled(0x313131, k), k);
+    }
+    s_font = &s_fonts[0];
+    snes_osd_set_caption(s_img, FIELD_W, FIELD_H, 0, 0);
+}
+
+static int ScreenVisible(void)
+{
+    return !PPU_forcedBlank(g_ppu) && PPU_brightness(g_ppu);
+}
+
+/* Character select: BG1 (map $5000 here) shows だれにしようかな？ in rows 1-2;
+ * the rest of the screen is the power-up gauge and the portraits, so the
+ * English goes in the small font at the bottom. */
+#define CHARSELECT_FP 0x707b9e21ba13ba6eull
+/* Play setup: どっちでやろうかな？ (rows 1-2), the player, the button layout
+ * and the two power-up modes らくちんオート / やるぜマニュアル; the mode chosen
+ * is WRAM $0792 (0 auto, 1 manual). The free strip is under the boxes. */
+#define SETUP_FP 0x63d7ba140d9ca268ull
+
+static int TitleScreens(uint64_t fp_title)
+{
+    if (fp_title == CHARSELECT_FP) {
+        static const MenuLabel l[] = { { "select.title", FIELD_W / 2, 0, 206, 1, WHITE } };
+        ShowMenu(-4, 0, l, 1);
+        return 1;
+    }
+    if (fp_title == SETUP_FP) {
+        const int manual = g_ram[0x792] == 1;
+        const MenuLabel l[] = {
+            { "setup.title", FIELD_W / 2, 0, 194, 1, WHITE },
+            { "setup.auto", -1, 16, 209, 1, manual ? GREY : PINK },
+            { "setup.manual", -1, 112, 209, 1, manual ? PINK : GREY },
+        };
+        ShowMenu(-5, manual, l, 3);
+        return 1;
+    }
+    return 0;
+}
+
+/* Stage start: CREDITS, the character's portrait, and on the right three
+ * rows of sprites: ぷれいやー☆１ (y 80), the name (y 104) and いきまーす!!
+ * (y 128, tiles $002 $004 at x 104, 120). */
+static int StageStartScreen(void)
+{
+    int a = 0, b = 0;
+    for (int i = 0; i < 128; i++) {
+        const int x = g_ppu->oam[i * 2] & 0xFF, y = g_ppu->oam[i * 2] >> 8;
+        const int t = g_ppu->oam[i * 2 + 1] & 0x1FF;
+        if (y != 128) continue;
+        if (x == 104 && t == 0x002) a = 1;
+        if (x == 120 && t == 0x004) b = 1;
+    }
+    if (!(a && b)) return 0;
+    static const MenuLabel l[] = { { "start.go", 152, 0, 147, 0, WHITE } };
+    ShowMenu(-6, 0, l, 1);
+    return 1;
+}
+
 /* The main menu: BG1 holds the title めにゅ～だよ　どれかえらんでね！ in tile rows
  * 1-2 and seven choices in rows 4-5, 7-8, ... 22-23; the cursor is a group
  * of sprites left of the choices, 24 lines per choice. The menu fills the
@@ -629,7 +717,10 @@ void SubtitlesAfterFrame(void)
         if (s_shown >= 0) { snes_osd_set_caption(NULL, 0, 0, 0, 0); s_shown = -1; }
         return;
     }
-    if (ContinueScreen() || MainMenuScreen(g_ppu->screenEnabled[0] | g_ppu->screenEnabled[1])) {
+    const int layers = g_ppu->screenEnabled[0] | g_ppu->screenEnabled[1];
+    if (ContinueScreen() || MainMenuScreen(layers) ||
+        (ScreenVisible() && (layers & 1) && TitleScreens(Bg1RowsFingerprint(1, 3))) ||
+        (ScreenVisible() && (layers & 0x10) && StageStartScreen())) {
         s_ngroup = 0;
         return;
     }
