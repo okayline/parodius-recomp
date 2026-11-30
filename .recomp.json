@@ -1,0 +1,13 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Jikkyou Oshaberi Parodius",
+  "system": "SNES",
+  "type": "recomp",
+  "toolchain": "snesrecomp",
+  "status": "exploring",
+  "project": "JikkyouOshaberiParodiusSNESRecomp",
+  "original": {
+    "region": "JPN",
+    "sha1": "5d0bf1a3dd8a2ae65eb79adb8eb4a4e3c34e01a3"
+  }
+}

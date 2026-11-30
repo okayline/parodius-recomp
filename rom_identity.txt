@@ -1,0 +1,26 @@
+# ROM identity for Jikkyou Oshaberi Parodius — the single source of truth.
+#
+# Read by three consumers, so a revision change is made once, here:
+#   - the build   (CMake generates snesrecomp_rom_identity.h from this file)
+#   - tools/regen.sh
+#   - .github/workflows/release.yml
+#
+# Format is `key = value`, one per line; `#` starts a comment. Values may be
+# quoted. Leaving a digest empty means the build cannot verify a ROM it is
+# handed — it will say so rather than accept it.
+
+display_name    = Jikkyou Oshaberi Parodius
+rom_file        = Jikkyou Oshaberi Parodius (Japan).sfc
+# Every digest of the bare image (copier header stripped), so the Retro
+# catalog can take a submission's identity from this file rather than ask
+# the submitter to hash the ROM again. The build verifies on crc32/sha256.
+expected_crc32  = 177937ab
+expected_md5    = 83bff16d6c17f3e965e40bb56af80a90
+expected_sha1   = 5d0bf1a3dd8a2ae65eb79adb8eb4a4e3c34e01a3
+expected_sha256 = 6a2f280ed1ef5166d95e3b0eb1a6665564f7ddcfd3feaf53344a1268b54b85c6
+rom_size        = 3145728
+mapping         = sa1
+region          = JPN
+# What a mod package's [[target]] game_id must name to apply to this title
+# (snesrecomp/docs/MOD_PACKAGES.md). Stable across revisions on purpose.
+game_id         = jikkyouoshaberiparodius-jpn
