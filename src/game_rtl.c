@@ -36,6 +36,7 @@
 
 #include "beam_frame_driver.h"
 #include "common_rtl.h"
+#include "debug_cmds.h"
 
 /* The sound CPU runs on the master-clock APU timeline.
  *
@@ -53,6 +54,7 @@
 static void GameInitialize(void)
 {
     RtlApuUseMasterClock(true, 0);
+    ParodiusDebugCommandsInit();
 }
 
 void GameRunOneFrame(void)

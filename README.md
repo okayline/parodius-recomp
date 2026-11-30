@@ -13,9 +13,10 @@ Konami's 1995 Parodius for the Super Famicom, with live ("jikkyou") commentary, 
 
 ## Status
 
-Early bring-up. **Boots to the Konami logo and plays the opening story with
-music** (Nov 29, 2026), everything still in the interpreter; not yet tested
-past the intro. What we have learned: [docs/NOTES.md](docs/NOTES.md). English
+Early bring-up. **Boots, plays the intro with music, and stage 1 is playable**
+(Nov 29, 2026: menus, character select, shooting, scoring, dying and
+respawning), everything still in the interpreter; not tested past the first
+minute of stage 1. What we have learned: [docs/NOTES.md](docs/NOTES.md). English
 translation: [translation/](translation/).
 
 ## ROM identity

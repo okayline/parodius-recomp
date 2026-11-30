@@ -72,3 +72,54 @@ the total population died… they were terrified by their own deeds"), shown
 over silly pictures, ending with "Hi, I'm Mr. Glory-of-the-Past". Text is
 in `translation/script.tsv` (`intro.*`). The text is drawn with a kanji font
 over the pictures; where it lives in the ROM is not known yet.
+
+## Getting in game (Nov 29, 2026)
+
+Start at the title (about frame 7100 after power-on) leads to: the main menu
+(ひとりであそぶ = 1 player, ふたりであそぶ = 2 players, つづきからあそぶ =
+continue, …), character select (Vic Viper first), the button layout screen,
+"Vic Viper, here I go!!", and stage 1. Stage 1 plays: shooting, enemies,
+scoring, power-ups, dying and coming back all work (checked headless with
+held buttons up to frame 12000, all in the interpreter).
+
+**Pausing looks exactly like a freeze.** Start during play pauses with no
+"PAUSE" text, so the picture just stops. A test script that pressed Start
+once too often looked like the famous crash for a while.
+
+## How the two CPUs share the work
+
+Both CPUs spend their spare time in **idle loops**, and everything real
+happens in interrupts:
+
+- Main CPU idle loop `80:813C–814A`: while `$42` is 0, add `$38` to `$7C`
+  forever (a random-number stir).
+- SA-1 idle loop `80:84E5`: `INC $602E` forever. The SA-1 starts at
+  `80:849E` (its reset vector, set by the main CPU through `$2203`).
+- Main CPU **NMI** (vblank, `80:814C`): the frame. `$3A` is a "frame still
+  running" flag: if the previous frame's work hasn't finished, it takes the
+  short lag path at `80:8166` instead of starting a new frame.
+- Main CPU **IRQ** (`80:8204` → `80:F6EF`): only the PPU's H/V timer
+  (`$4211`), used for screen splits (two a frame on stage 1).
+
+**Calling the SA-1** is a small remote procedure call. Each bank has a stub
+at `xx:8000`:
+
+```
+$6020-$6022 = address of the routine to run (e.g. $84:8493)
+$6024 = 0                   "not done"
+$2200 = $80                 interrupt the SA-1
+wait until $6024 != 0
+```
+
+The SA-1's IRQ handler (`80:847D`) reads `$2301` to check that the main CPU
+asked, acknowledges it (`$220B = $F0`), runs the routine (`JSL $80:8537`
+calls the address in `$6020`), and writes `$11` to `$6024`. Shared variables
+live in BW-RAM at `$6000–$60FF`, which both CPUs can see.
+
+## Tools added
+
+- `game sa1` and `game sa1_iram OFF LEN` debug-server commands (debug build,
+  `src/debug_cmds.c`): the SA-1's registers, interrupt flags, MMC banks,
+  instruction count. They need `patches/snesrecomp-sa1-debug-view.patch`
+  applied to the `snesrecomp` submodule (`git -C snesrecomp apply
+  ../patches/snesrecomp-sa1-debug-view.patch`).

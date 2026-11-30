@@ -1,0 +1,59 @@
+diff --git a/runner/src/snes/sa1.c b/runner/src/snes/sa1.c
+index 9557cc56..2e57729b 100644
+--- a/runner/src/snes/sa1.c
++++ b/runner/src/snes/sa1.c
+@@ -1121,3 +1121,27 @@ void sa1_saveload(Sa1 *sa1, SaveLoadInfo *sli) {
+   sli->func(sli, &sa1->extra_cycles, sizeof(sa1->extra_cycles));
+   sli->func(sli, &sa1->cpu_bus_address, sizeof(sa1->cpu_bus_address));
+ }
++
++#include "interp816.h"
++void sa1_debug_view(const Sa1 *sa1, Sa1DebugView *v) {
++  const Interp816 *c = sa1->cpu;
++  const Sa1Io *io = &sa1->io;
++  v->pc24 = ((uint32_t)c->k << 16) | c->pc;
++  v->a = c->a; v->x = c->x; v->y = c->y; v->sp = c->sp; v->dp = c->dp; v->db = c->db;
++  v->p = (uint8_t)((c->n << 7) | (c->v << 6) | (c->mf << 5) | (c->xf << 4) |
++                   (c->d << 3) | (c->i << 2) | (c->z << 1) | c->c);
++  v->e = c->e; v->waiting = c->waiting; v->stopped = c->stopped;
++  v->irq_wanted = c->irqWanted; v->nmi_wanted = c->nmiWanted;
++  v->sa1_reset = io->sa1_reset; v->sa1_ready = io->sa1_ready;
++  v->sa1_irq = io->sa1_irq; v->sa1_nmi = io->sa1_nmi;
++  v->smeg = io->smeg; v->cmeg = io->cmeg;
++  v->cpu_irq_flag = io->cpu_irq_flag; v->sa1_irq_flag = io->sa1_irq_flag;
++  v->timer_irq_flag = io->timer_irq_flag; v->dma_irq_flag = io->dma_irq_flag;
++  v->sa1_nmi_flag = io->sa1_nmi_flag;
++  v->cpu_irq_enable = io->cpu_irq_enable; v->sa1_irq_enable = io->sa1_irq_enable;
++  v->timer_irq_enable = io->timer_irq_enable; v->dma_irq_enable = io->dma_irq_enable;
++  v->reset_vector = io->reset_vector; v->nmi_vector = io->nmi_vector; v->irq_vector = io->irq_vector;
++  for (int i = 0; i < 4; i++) { v->bank_select[i] = io->bank_select[i]; v->bank_mode[i] = io->bank_mode[i]; }
++  v->instructions = sa1->instructions; v->master_clock = sa1->master_clock;
++  v->iram = sa1->iram;
++}
+diff --git a/runner/src/snes/sa1.h b/runner/src/snes/sa1.h
+index 5a276faf..9d4871d9 100644
+--- a/runner/src/snes/sa1.h
++++ b/runner/src/snes/sa1.h
+@@ -52,4 +52,22 @@ bool sa1_cpu_irq_pending(const Sa1 *sa1);
+ uint64_t sa1_instructions_executed(const Sa1 *sa1);
+ uint64_t sa1_master_clock(const Sa1 *sa1);
+ 
++/* Read-only debugger view: the SA-1 CPU's registers and its control state. */
++typedef struct Sa1DebugView {
++  uint32_t pc24;
++  uint16_t a, x, y, sp, dp;
++  uint8_t db, p;
++  bool e, waiting, stopped, irq_wanted, nmi_wanted;
++  bool sa1_reset, sa1_ready, sa1_irq, sa1_nmi;      /* $2200 as last written */
++  uint8_t smeg, cmeg;                               /* $2200 / $2209 messages */
++  bool cpu_irq_flag, sa1_irq_flag, timer_irq_flag, dma_irq_flag, sa1_nmi_flag;
++  bool cpu_irq_enable, sa1_irq_enable, timer_irq_enable, dma_irq_enable;
++  uint16_t reset_vector, nmi_vector, irq_vector;
++  uint8_t bank_select[4];
++  bool bank_mode[4];
++  uint64_t instructions, master_clock;
++  const uint8_t *iram;
++} Sa1DebugView;
++void sa1_debug_view(const Sa1 *sa1, Sa1DebugView *out);
++
+ #endif
