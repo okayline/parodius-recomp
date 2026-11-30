@@ -38,6 +38,9 @@
 #include "common_rtl.h"
 #include "debug_cmds.h"
 #include "intro_text.h"
+#include "common_cpu_infra.h"
+#include "snes/cart.h"
+#include "snes/snes.h"
 #include "snes_text_xlate.h"
 
 #include <stdio.h>
@@ -66,6 +69,19 @@ static void GameInitialize(void)
 {
     RtlApuUseMasterClock(true, 0);
     ParodiusDebugCommandsInit();
+    /* Test switch: the game's hidden stage select (The Cutting Room Floor:
+     * Pro Action Replay 80CDC940, then on character select Select, Select,
+     * Up, Up, Select, Select, R, L, R, L). $80:CDC8 is BIT #$0020 before the
+     * call to $82:CA86; the code makes it test bit $40. In memory only. Not
+     * in translated code (checked); if a regen ever compiles it, this needs
+     * the interpreter for that instruction. NOT WORKING YET (Nov 30): the
+     * code (table at $81:C9D3) entered on character select, then X, did not
+     * open it; next: find when 80:CDA0 runs. */
+    if (getenv("PARODIUS_TEST_STAGE_SELECT") && g_snes && g_snes->cart && g_snes->cart->rom &&
+        g_snes->cart->rom[0x4DC9] == 0x20) {
+        g_snes->cart->rom[0x4DC9] = 0x40;
+        fprintf(stderr, "[parodius] test: stage select enabled\n");
+    }
     IntroTextInit();
     const char *table = getenv("PARODIUS_XLATE_TABLE");
     if (table && table[0] && !s_xlate_on) {

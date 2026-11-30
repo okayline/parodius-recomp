@@ -366,3 +366,18 @@ frame (the `7E:2000` uploads), keeping its state in between.
 
 So no character-coded Japanese text has been found anywhere: the intro, the
 menus and (as far as seen) everything else shows text as pictures.
+
+## Lives and the hidden stage select (Nov 30, 2026)
+
+- **Lives** ("REST"): `$7E:00AC` (main CPU) and BW-RAM `$1706` (SA-1 side),
+  2 → 1 → 0 at the two deaths of the test route.
+- **Stage select** (The Cutting Room Floor: Pro Action Replay `80CDC940`,
+  then Select, Select, Up, Up, Select, Select, R, L, R, L on character
+  select). In the code: `80:CDA7` → `JSL $82:CAFB` with `Y = $C9D3` compares
+  the recent-button history at `$7E:B760` with the table at `$81:C9D3`
+  (Select, Select, Up, Up, Select, Select, R, L, R, L, then 0); a match plays
+  sound `$38` once (`$0860`). Then `80:CDC6`: if `$24 & $0020` →
+  `JSL $82:CA86`. The code makes it `& $0040`. The English patch makes the same
+  change. `PARODIUS_TEST_STAGE_SELECT=1` applies it in memory, but scripted
+  input (code on character select, then X) has not opened it yet: still to
+  find when `80:CDA0` runs and what `$24` is.
