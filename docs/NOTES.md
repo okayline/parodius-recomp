@@ -452,3 +452,18 @@ snapshots, for finding where the game keeps a value by comparing them.
 Still not tested: continue after game over, 2 players, the other
 characters' weapons, sound in every stage, the normal start (without the
 stage select).
+
+## First real playtest, on Windows (Nov 30)
+
+A Windows build now cross-compiles on Linux with MinGW-w64 (`mingw-w64` and
+`libz-mingw-w64-dev` packages, a standard MinGW CMake toolchain file, SDL3
+built from source by the framework). The `.exe` only needs DLLs that ship
+with Windows. It was checked under Wine first (intro, menus, stage 1,
+continue screen), then kura played stage 1 on a real Windows PC:
+
+- **Sound:** perfect, music and voices.
+- **Speed:** smooth, no slowdown at all.
+- Nothing strange noticed in graphics or controls.
+
+This is the first check of the sound by ear: every earlier run was silent
+and headless.
