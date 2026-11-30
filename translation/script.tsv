@@ -276,5 +276,5 @@ voice.226	announcer	voice				voice_226.wav (1.29 s)	todo
 voice.227	announcer	voice				voice_227.wav (1.36 s)	todo
 voice.228	announcer	voice				voice_228.wav (0.7 s)	todo
 voice.229	announcer	voice				voice_229.wav (1.22 s). Heard: opening story, during intro.18.	todo
-name.title	name entry	menu	なまえをとーろくしてね!!			Literal: "Please register your name!!" (とーろく = 登録, register, written cutely with a long dash). Shown after a game over with a high score, above the letter grid.	todo
-name.rank	name entry	menu	らんきんぐ：２			Literal: "Ranking: 2" (your place in the high-score table; the game fills in the number).	todo
+name.title	name entry	menu	なまえをとーろくしてね!!	Please register your name!!		Literal: "Please register your name!!" (とーろく = 登録, register, written cutely with a long dash). Shown after a game over with a high score, above the letter grid.	todo
+name.rank	name entry	menu	らんきんぐ：２	Ranking: 2		Literal: "Ranking: 2" (your place in the high-score table; the game fills in the number).	todo
