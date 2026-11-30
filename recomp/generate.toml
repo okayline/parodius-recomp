@@ -7,6 +7,11 @@ identity_file = "rom_identity.txt"
 # interpreter. Without it translated code charged a whole instruction before
 # its access, so sound-port writes reached the SPC700 a few clocks late and
 # the game drifted by about a frame from the interpreter (docs/NOTES.md).
+# The SA-1 Super MMC mapping the game sets at reset and never changes
+# ($2220-$2223 = 80 82 80 81, docs/NOTES.md "Reset"). Analysis must decode the
+# bytes the CPU really fetches: bank $20 comes from the third megabyte.
+sa1_mmc = [0x80, 0x82, 0x80, 0x81]
+
 instruction_blocks = true
 region_paced = true
 

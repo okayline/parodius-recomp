@@ -5,7 +5,7 @@
  *   game sa1_iram A N bytes of SA-1 internal RAM (I-RAM, $3000-$37FF), hex offsets
  *
  * Uses sa1_debug_view(), a read-only accessor added to our snesrecomp copy
- * (patches/snesrecomp-sa1-debug-view.patch). Runs on the debug server's
+ * (on the parodius branch of our snesrecomp fork). Runs on the debug server's
  * network thread: it only reads, so values can be a moment apart.
  */
 #include "debug_cmds.h"

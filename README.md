@@ -71,8 +71,7 @@ settings.
 | `recomp/` | Analysis input: `bank*.cfg`, `symbols.toml`, coverage recordings in `profiles/` |
 | `src/` | Host code: `main.c`, `game_rtl.c`, `debug_cmds.c` |
 | `src/gen/` | Generated C. Never committed; generated locally |
-| `snesrecomp/` | Framework submodule |
-| `patches/` | Our changes to the framework, applied to the submodule |
+| `snesrecomp/` | Framework submodule: our fork's `parodius` branch ([okayline/snesrecomp](https://github.com/okayline/snesrecomp)), upstream plus our fixes, which are offered back as pull requests |
 | `tools/` | `regen.sh`, `dis.py` (disassembler), comparison and translation scripts |
 | `translation/` | English translation script |
 | `docs/NOTES.md` | How the game works, as we find out |

@@ -120,9 +120,8 @@ live in BW-RAM at `$6000–$60FF`, which both CPUs can see.
 
 - `game sa1` and `game sa1_iram OFF LEN` debug-server commands (debug build,
   `src/debug_cmds.c`): the SA-1's registers, interrupt flags, MMC banks,
-  instruction count. They need `patches/snesrecomp-sa1-debug-view.patch`
-  applied to the `snesrecomp` submodule (`git -C snesrecomp apply
-  ../patches/snesrecomp-sa1-debug-view.patch`).
+  instruction count. They use `sa1_debug_view`, on the `parodius`
+  branch of our snesrecomp fork.
 
 ## Why it hangs in some emulators (experiment, Nov 29, 2026)
 
@@ -172,10 +171,10 @@ Only checked on the first ~45 s of stage 1 with few enemies; busier parts
 
 ## Translating code to C: first attempt (Nov 29, 2026)
 
-**Bank mapping fixed in the analyzer.** Our snesrecomp copy
-(`patches/snesrecomp-sa1-mmc-analysis.patch`) lets both the Rust analyzer
-and the Python emitter use the game's Super MMC setting instead of the
-power-on one, through `SNESRECOMP_SA1_MMC=80,82,80,81` (set by
+**Bank mapping fixed in the analyzer.** Our snesrecomp fork lets both the
+Rust analyzer and the Python emitter use the game's Super MMC setting
+instead of the power-on one: `sa1_mmc = [0x80, 0x82, 0x80, 0x81]` in
+`recomp/generate.toml` (first done with an environment variable set by
 `tools/regen.sh`). Without it the analyzer would read bank `$80` from the
 third megabyte; the runtime's per-instruction guard
 (`cpu_aot_rom_mapping_matches`) would then reject every translated
@@ -469,3 +468,27 @@ This is the first check of the sound by ear: every earlier run was silent
 and headless.
 
 kura then tried the other characters: everyone works so far, no problems.
+
+## Our framework fixes go upstream (Nov 30)
+
+snesrecomp's contributing guide asks for reusable mechanisms to go into the
+framework and game-specific behavior to stay in the game's repository. Our
+framework changes were patch files applied by hand on one machine; now they
+live in our fork, [okayline/snesrecomp](https://github.com/okayline/snesrecomp),
+and the `snesrecomp` submodule follows its `parodius` branch: upstream `main`
+plus our changes. Each change is also its own branch, ready to offer as a
+pull request:
+
+| Branch | What it does |
+|---|---|
+| `fix/sa1-header-probe-20261130` | The new-project probe read SA-1 (and S-DD1) headers at `$FFC0`; they are at `$7FC0` like LoROM |
+| `feat/sa1-super-mmc-analysis-20261130` | A generation recipe can declare a title's fixed SA-1 Super MMC mapping (`sa1_mmc`), so analysis decodes the bytes the CPU really fetches |
+| `feat/game-caption-overlay-20261130` | `snes_osd_set_caption`: a picture the game draws over the field (our subtitles), included in captures and the HD presenter |
+| `feat/launcher-guide-gesture-20261130` | The in-game launcher can open on the controller's Home/Guide button |
+
+Each comes with tests that fail without the change. The SA-1 debug view
+stays on our branch only: nothing upstream would use it yet.
+
+Moving the Super MMC setting from the environment variable into the recipe
+was checked by regenerating: every generated C file came out byte-for-byte
+the same; only the build digest, which records the recipe, changed.
