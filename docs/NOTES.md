@@ -214,3 +214,13 @@ interpreter-only build is the faithful one.
 has an idle-poll mechanism, `docs/IDLE_POLL.md`, which would make both CPUs
 cheap while waiting), find the timing drift, record more coverage (later
 stages, bosses).
+
+## Where is the text? First look (Nov 29, 2026)
+
+Not stored as Shift-JIS or EUC-JP (none of the menu, intro or title words
+found), and a relative search for the all-hiragana menu lines (a 1-byte code
+in kana order) finds nothing either. So the text is likely in a custom table
+with dakuten (゛) as separate codes, compressed, or (the big rounded menu
+font) stored as ready-made tilemaps. Next: watch the game draw a known line
+(VRAM writes and the DMA source of the glyph tiles) to find the font and the
+code that reads the string.
