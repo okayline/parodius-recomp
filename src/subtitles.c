@@ -525,6 +525,56 @@ static void Label(const char *text, int cx, int x, int y, uint32_t ink, uint32_t
     DrawRun(FIELD_W, x, y, text, end, ink, shadow);
 }
 
+/* The main menu: BG1 holds the title めにゅ～だよ　どれかえらんでね！ in tile rows
+ * 1-2 and seven choices in rows 4-5, 7-8, ... 22-23; the cursor is a group
+ * of sprites left of the choices, 24 lines per choice. The menu fills the
+ * screen, so the English goes in the strip under the last choice: the title,
+ * and the choice the cursor is on, in pink. */
+#define MAINMENU_FP 0xca6510e57db60045ull
+static const char *const kMainMenuIds[7] = {
+    "menu.1p", "menu.2p", "menu.continue", "menu.ranking", "menu.records",
+    "menu.option1", "menu.option2",
+};
+static int MainMenuScreen(int layers)
+{
+    if (!(layers & 1) || PPU_forcedBlank(g_ppu) || !PPU_brightness(g_ppu)) return 0;
+    const uint64_t fp = Bg1RowsFingerprint(1, 3);
+    static uint64_t last;
+    if (getenv("PARODIUS_TEXT_TRACE") && fp != last) {
+        extern int snes_frame_counter;
+        fprintf(stderr, "[subtitles] f=%d bg1title=%016llx\n", snes_frame_counter, (unsigned long long)fp);
+    }
+    last = fp;
+    if (fp != MAINMENU_FP) return 0;
+    /* The cursor: the little penguin left of the choices (its sprite tile
+     * $010; the red figure that always stands by the first choice uses
+     * other tiles). */
+    int top = 999;
+    for (int i = 0; i < 128; i++) {
+        const int x = g_ppu->oam[i * 2] & 0xFF, y = g_ppu->oam[i * 2] >> 8;
+        const int xhigh = g_ppu->highOam[i >> 2] >> ((i & 3) * 2) & 1;
+        if (!xhigh && x < 72 && y < 200 && (g_ppu->oam[i * 2 + 1] & 0x1FF) == 0x010) { top = y; break; }
+    }
+    int sel = top < 999 ? (top - 26 + 12) / 24 : 0;
+    if (sel < 0) sel = 0;
+    if (sel > 6) sel = 6;
+    const unsigned k = (unsigned)PPU_brightness(g_ppu) * 255u / 15u;
+    static int s_state = -1;
+    const int state = (int)k << 3 | sel;
+    if (state == s_state && s_shown == -3) return 1;
+    s_state = state;
+    s_shown = -3;
+    memset(s_img, 0, sizeof s_img);
+    const Entry *t = Find("menu.title"), *c = Find(kMainMenuIds[sel]);
+    s_font = &s_fonts[1];
+    const uint32_t shadow = Scaled(0x313131, k);
+    if (t) Label(t->en, FIELD_W / 2, 0, 193, Scaled(0xFFFFFF, k), shadow, k);
+    if (c) Label(c->en, FIELD_W / 2, 0, 193 + GLYPH_ROWS + 2, Scaled(0xFF6BAA, k), shadow, k);
+    s_font = &s_fonts[0];
+    snes_osd_set_caption(s_img, FIELD_W, FIELD_H, 0, 0);
+    return 1;
+}
+
 /* The continue screen (after a game over): BG1 holds the question
  * つづけてやるかい？ in tile rows 4-5 and the choices やるよ～ん / やだも～ん in rows
  * 19-20 and 22-23. The chosen one is shown by swapping palettes 2 and 4
@@ -579,8 +629,11 @@ void SubtitlesAfterFrame(void)
         if (s_shown >= 0) { snes_osd_set_caption(NULL, 0, 0, 0, 0); s_shown = -1; }
         return;
     }
-    if (ContinueScreen()) { s_ngroup = 0; return; }
-    if (s_shown == -2) { snes_osd_set_caption(NULL, 0, 0, 0, 0); s_shown = -1; }
+    if (ContinueScreen() || MainMenuScreen(g_ppu->screenEnabled[0] | g_ppu->screenEnabled[1])) {
+        s_ngroup = 0;
+        return;
+    }
+    if (s_shown <= -2) { snes_osd_set_caption(NULL, 0, 0, 0, 0); s_shown = -1; }
     int line = -1;
     unsigned level = 0;
     if (!PPU_forcedBlank(g_ppu) && PPU_brightness(g_ppu)) {
