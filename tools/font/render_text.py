@@ -3,7 +3,8 @@
 
 The style (measured from the Japanese menu): 2-px dark pink stroke
 #FF006B, lighter pink #FF84B5 on the stroke's top and left edge, a 1-px
-yellow #FFFF42 outline all round. Letters sit 1 px apart; outlines merge.
+yellow #FFFF42 outline, by default only on the 4 straight sides (thinner
+than also filling the diagonal corners). Letters sit 1 px apart.
 
 As a module: render(text) -> (width, height, pixels as {(x,y): (r,g,b)}).
 As a script: render_text.py "TEXT" OUT.png [--scale N] [--bg R,G,B]
