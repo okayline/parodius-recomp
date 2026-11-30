@@ -333,3 +333,24 @@ The original text system:
   `$A0–$BF` → `80:EFBA`, `$C0–$DF` → `80:EF82`, `$E0–$FE` → a control
   (low 5 bits + 2 into `$28`), `$FF` → the next byte + 2 into `$28`.
 - The kanji font is compressed somewhere; glyphs are drawn into `7E:2000`.
+
+**The intro text is pictures, not text (checked Nov 29, 2026).** The
+script interpreter (`80:E8C1`) runs 5 times in the first 1300 frames
+and never reaches the character decoder (`80:EF4B`). At frame 920 it reads
+`$83:84DB`, which in the original is a list of compressed pictures to
+unpack into VRAM:
+
+```
+00 54 2E 9F A7   picture at $A7:9F2E -> VRAM $5400
+00 58 4B E9 9C   picture at $9C:E94B -> VRAM $5800
+00 50 D1 87 9B   picture at $9B:87D1 -> VRAM $5000   (ROM $0D87D1)
+00               end
+```
+
+So each intro line is a pre-drawn, compressed image of the Japanese text
+(which is why no font or string search found it). The English patch
+replaces these entries with a new command `03` + a pointer to English text
+(e.g. `$98:F2D0`) drawn by its own renderer at `80:F7D0`; in the original,
+command `03` just returns (`80:EF03`). The big rounded menu words are most
+likely pictures too. The character decoder at `80:EF4B` (2-byte codes) is
+real text, used somewhere else in the game: to find.
