@@ -73,9 +73,15 @@ static const struct { uint64_t fp; const char *id; uint8_t src, top; } kLines[] 
 
 /* ---- font ---------------------------------------------------------------- */
 
-#define GLYPH_ROWS 13
-#define MAX_GLYPH_W 16
-typedef struct { uint32_t cp; int w; uint16_t rows[GLYPH_ROWS]; } Glyph;
+/* A font file's glyphs may be up to MAX_GLYPH_ROWS tall; s_font_rows is the
+ * tallest in the loaded font, and sets the line height. */
+#define MAX_GLYPH_ROWS 24
+#define MAX_GLYPH_W 31
+#define GLYPH_ROWS s_font_rows
+typedef struct { uint32_t cp; int w; uint32_t rows[MAX_GLYPH_ROWS]; } Glyph;
+static int s_font_rows = 13;
+/* Letter edge: 0 = drop shadow (down-right), 1 = dark outline all round. */
+static int s_outline;
 static Glyph s_glyphs[160];
 static int s_nglyphs;
 
@@ -107,7 +113,7 @@ static int LoadFont(const char *path)
     if (!f) return 0;
     char line[256];
     Glyph *g = NULL;
-    int row = 0;
+    int row = 0, max_rows = 0;
     while (fgets(line, sizeof line, f)) {
         line[strcspn(line, "\r\n")] = 0;
         if (!strncmp(line, "char: ", 6)) {
@@ -117,17 +123,22 @@ static int LoadFont(const char *path)
             const char *n = line + 6;
             g->cp = !strcmp(n, "space") ? ' ' : Utf8Next(&n);
             row = 0;
+        } else if (!g && !strncmp(line, "# style:", 8)) {
+            /* "# style: outline" or "# style: shadow" in the file's header. */
+            s_outline = strstr(line + 8, "outline") != NULL;
         } else if (!line[0] || (line[0] == '#' && !g)) {
             if (!line[0]) g = NULL;
-        } else if (g && row < GLYPH_ROWS) {
+        } else if (g && row < MAX_GLYPH_ROWS) {
             int w = (int)strlen(line);
             if (w > MAX_GLYPH_W) w = MAX_GLYPH_W;
             if (w > g->w) g->w = w;
-            for (int i = 0; i < w; i++) if (line[i] == '#') g->rows[row] |= (uint16_t)(1u << i);
+            for (int i = 0; i < w; i++) if (line[i] == '#') g->rows[row] |= 1u << i;
             row++;
+            if (row > max_rows) max_rows = row;
         }
     }
     fclose(f);
+    if (max_rows) s_font_rows = max_rows;
     return s_nglyphs;
 }
 
@@ -245,22 +256,28 @@ static void Put(int w, int x, int y, uint32_t c)
     if (x >= 0 && x < w && y >= 0 && y < FIELD_H) s_img[y * w + x] = c;
 }
 
-/* Draws text[from, to) at (x, y0) in `ink` with the intro's shadow; returns
- * the x after it. */
+/* Draws text[from, to) at (x, y0) in `ink`, with the font's edge (drop
+ * shadow or dark outline) in `shadow`; returns the x after it. Edges go down
+ * first for the whole run, so a letter's edge never covers its neighbour. */
 static int DrawRun(int w, int x, int y0, const char *from, const char *to,
                    uint32_t ink, uint32_t shadow)
 {
-    for (const char *p = from; p < to;) {
-        const Glyph *g = FindGlyph(Utf8Next(&p));
-        if (!g) continue;
-        for (int y = 0; y < GLYPH_ROWS; y++)
-            for (int i = 0; i < g->w; i++)
-                if (g->rows[y] >> i & 1) {
-                    if (!(y + 1 < GLYPH_ROWS && g->rows[y + 1] >> (i + 1) & 1))
-                        Put(w, x + i + 1, y0 + y + 1, shadow);
-                    Put(w, x + i, y0 + y, ink);
+    for (int pass = 0; pass < 2; pass++) {
+        int xx = x;
+        for (const char *p = from; p < to;) {
+            const Glyph *g = FindGlyph(Utf8Next(&p));
+            if (!g) continue;
+            for (int y = 0; y < GLYPH_ROWS; y++)
+                for (int i = 0; i < g->w; i++) {
+                    if (!(g->rows[y] >> i & 1)) continue;
+                    if (pass == 1) { Put(w, xx + i, y0 + y, ink); continue; }
+                    if (!s_outline) { Put(w, xx + i + 1, y0 + y + 1, shadow); continue; }
+                    for (int dy = -1; dy <= 1; dy++)
+                        for (int dx = -1; dx <= 1; dx++) Put(w, xx + i + dx, y0 + y + dy, shadow);
                 }
-        x += g->w + 1;
+            xx += g->w + 1;
+        }
+        if (pass == 1) return xx;
     }
     return x;
 }
@@ -317,8 +334,8 @@ static void Draw(const char *text, unsigned level, int top, const Scribble *sc)
         const int left = sc->mark_from > starts[r] && sc->mark_from[-1] != ' ' ? 0 : 2;
         const int right = sc->mark_to < ends[r] && *sc->mark_to != ' ' ? 0 : 2;
         for (int x = mx - left; x < mx + mw + right; x++) {
-            Put(w, x, y0 + 5, red);
-            Put(w, x, y0 + 6, red);
+            Put(w, x, y0 + GLYPH_ROWS * 2 / 5, red);
+            Put(w, x, y0 + GLYPH_ROWS * 2 / 5 + 1, red);
         }
         if (sc->scribble >= 2 && sc->above && sc->above[0]) {
             const char *end = sc->above + strlen(sc->above);
