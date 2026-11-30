@@ -578,3 +578,12 @@ sentences are split in the Japanese (intro.04 → 05, intro.06 → 07: the game
 swaps the first half for the second in one frame); for those the first half
 stays on the top line and the second fades in underneath, with the box
 sized for the whole sentence from the start so nothing moves.
+
+**Crisp by default (Nov 30).** On most screens the SNES picture does not fit
+a whole number of times (1080 lines / 224 = 4.82), so with plain nearest
+scaling some pixel columns are 4 screen pixels wide and some 5, which reads
+as fuzzy or wobbly; on kura's 4K screen it looked blurry. The sharp-bilinear
+shader gives every pixel the same size with a hair-thin soft edge, and kura
+found it a big improvement, so it is the default for new installs: the game
+supplies its own first-start config.ini (`default_config_ini` in
+`src/main.c`, the framework's text plus the Shader line).
