@@ -11,7 +11,12 @@ As a script: render_text.py "TEXT" OUT.png [--scale N] [--bg R,G,B]
                                     [--outline corners|thin|none]
 """
 import os, sys
-FONT = os.path.join(os.path.dirname(__file__), '..', '..', 'translation', 'font', 'menu-font.txt')
+FONTDIR = os.path.join(os.path.dirname(__file__), '..', '..', 'translation', 'font')
+FONT = os.path.join(FONTDIR, 'menu-font.txt')
+INTRO_FONT = os.path.join(FONTDIR, 'intro-font.txt')
+# Intro style (measured from the Japanese intro): white letters, dark grey
+# #313131 shadow one pixel right and down, on black.
+WHITE, SHADOW = (0xFF, 0xFF, 0xFF), (0x31, 0x31, 0x31)
 STROKE, LIGHT, OUTLINE = (0xFF, 0x00, 0x6B), (0xFF, 0x84, 0xB5), (0xFF, 0xFF, 0x42)
 
 def load(path=FONT):
@@ -50,6 +55,22 @@ def render(text, glyphs=None, spacing=1, outline='thin'):
             q = (a + dx, b + dy)
             if q not in ink: px[q] = OUTLINE
     return w, h, px
+
+def render_intro(text, glyphs=None, spacing=1):
+    """The intro style: (width, height, {(x, y): colour})."""
+    glyphs = glyphs or load(INTRO_FONT)
+    ink, x = set(), 0
+    for ch in text:
+        g = glyphs.get(ch) or glyphs.get('?')
+        for y, row in enumerate(g):
+            for i, c in enumerate(row):
+                if c == '#': ink.add((x + i, y))
+        x += len(g[0]) + spacing
+    px = {}
+    for (a, b) in ink:
+        if (a + 1, b + 1) not in ink: px[(a + 1, b + 1)] = SHADOW
+    for q in ink: px[q] = WHITE
+    return x + 1, len(next(iter(glyphs.values()))) + 1, px
 
 if __name__ == '__main__':
     from PIL import Image
