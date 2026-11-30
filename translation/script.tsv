@@ -18,7 +18,7 @@ intro.15	opening story	story	再び\n大いなる冒険の旅が	Once again a gr
 intro.16	opening story	story	始まろうとしている	is about to begin.		Literal: "…is about to begin."	todo
 intro.17	opening story	story	「幻のタコヤキ」を\n求めて	Seeking the "Phantom Takoyaki"		Literal: "In search of 'the Phantom Takoyaki'". Takoyaki are octopus dumplings; Tako the octopus is a Parodius regular. Mirrors intro.02 ("seeking the glory of the past").	todo
 intro.18	opening story	story	パロディウス軍団が\nいま旅立つのだ	The Parodius Crew sets off		Literal: "the Parodius army now sets out!"	todo
-intro.19	opening story	story	人はまた\n同じ過ちをくり返そう\nとしているのか…	Will mankind fall prey to their past indescretions...		Literal: "Are people about to repeat the same mistake again…?" Gundam-style narration. Then the joke: 人 (people) gets a red X and タコ (octopus) is scribbled above it (intro.20), so it becomes "Are octopuses about to repeat…". The English needs a word that can be crossed out the same way.	todo
+intro.19	opening story	story	人はまた\n同じ過ちをくり返そう\nとしているのか…	Will [man]kind fall prey to their past indiscretions...		Literal: "Are people about to repeat the same mistake again…?" Gundam-style narration. Then the joke: 人 (people) gets a red X and タコ (octopus) is scribbled above it (intro.20), so it becomes "Are octopuses about to repeat…". The English needs a word that can be crossed out the same way.	todo
 intro.20	opening story	story	タコ	Octopus		"Octopus", the yellow scribble over the crossed-out 人 in intro.19. Probably drawn as graphics, not with the text font.	todo
 menu.title	main menu	menu	めにゅ～だよ　どれかえらんでね！	Menu~ Pick one, OK!		Literal: "It's the menu~ Pick one, OK!" The whole menu is written in cute, babyish hiragana (no kanji), in a big rounded font.	todo
 menu.1p	main menu	menu	ひとりであそぶ	Play by myself		Literal: "Play by myself" = 1 player.	todo
@@ -44,3 +44,6 @@ records.used	report card	menu	つかったかいすう	Times used		Literal: "Tim
 records.best	report card	menu	さいこうとくてん	Best score		Literal: "Best score" (最高得点).	todo
 records.stage	report card	menu	さいこうとうたつすてーじ	Furthest stage reached		Literal: "Furthest stage reached" (最高到達ステージ).	todo
 records.stage_value	report card	menu	〇しゅうめ　〇すてーじまで			Literal: "Loop ○, up to stage ○" (しゅうめ = which time through the game). ○ are numbers filled in by the game.	todo
+continue.question	continue screen	menu	つづけてやるかい？			Literal: "Wanna keep going?" (やる = do/play, casual; かい = friendly question). Shown under CREDITS 08 after a game over, above the nervous penguin.	todo
+continue.yes	continue screen	menu	やるよ～ん			Literal: "I'll do it~!" (playful drawn-out ending ～ん). Choosing it continues. The selected choice is pink, the other grey; the English follows that.	todo
+continue.no	continue screen	menu	やだも～ん			Literal: "Nooo, don't wanna~!" (やだ = no way, も～ん = childish pouting ending). Choosing it ends the game.	todo
