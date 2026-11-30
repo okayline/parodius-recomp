@@ -1,37 +1,37 @@
 id	scene	kind	japanese	english	max	notes	status
 title.name	title screen	menu	実況おしゃべりパロディウス	Parodius Live XX??		The game's name (Jikkyou Oshaberi Parodius). "Jikkyou" = live play-by-play commentary, "oshaberi" = chatty/talkative. Maybe keep the Japanese name as the title and add the English as a subtitle.	draft
 intro.01	opening story	story	宇宙暦００９４	It is the year 0094 of the Universal Century		Literal: "Space Calendar 0094". Parody of Gundam's "Universal Century 0079" (宇宙世紀). Full-width digits in the game.	todo
-intro.02	opening story	story	「過去の栄光」を求め	While seeking "The Glory of the Past"...		Literal: "Seeking 'the glory of the past'". The quotes matter: 過去の栄光 turns out to be a character (intro.11).	todo
-intro.03	opening story	story	１１人の仲間たちが\n冒険の旅に出た	eleven friends set out on an adventure.		Literal: "eleven companions set out on a journey of adventure". Two lines on screen.	todo
-intro.04	opening story	story	またしても全宇宙を\n巻き込む大戦が	Once again a great war had begun...		Literal: "once again, a great war engulfing the whole universe…" (continues in intro.05).	todo
-intro.05	opening story	story	始まったのである	that engulfed the entire universe.		Literal: "…had begun." Ends the sentence from intro.04; the formal である is the Gundam-narrator tone.	todo
-intro.06	opening story	story	この闘いで　全宇宙は	The war had wiped out over half		Literal: "In this battle, the whole universe…" (continues in intro.07). Same as the Gundam 0079 narration.	todo
-intro.07	opening story	story	総人口の半分を\n死に至らしめた	of the entire universe's population.		Literal: "…brought half of its total population to death." Straight Gundam quote, played for laughs over silly pictures.	todo
+intro.02	opening story	story	「過去の栄光」を求め	Seeking the "Glory of the Past"		Literal: "Seeking 'the glory of the past'". The quotes matter: 過去の栄光 turns out to be a character (intro.11).	todo
+intro.03	opening story	story	１１人の仲間たちが\n冒険の旅に出た	11 friends set out on a journey of adventure.		Literal: "eleven companions set out on a journey of adventure". Two lines on screen.	todo
+intro.04	opening story	story	またしても全宇宙を\n巻き込む大戦が	A great war had begun		Literal: "once again, a great war engulfing the whole universe…" (continues in intro.05).	todo
+intro.05	opening story	story	始まったのである	which engulfed the entire universe.		Literal: "…had begun." Ends the sentence from intro.04; the formal である is the Gundam-narrator tone.	todo
+intro.06	opening story	story	この闘いで　全宇宙は	Initial fighting lasted over one month and saw both sides		Literal: "In this battle, the whole universe…" (continues in intro.07). Same as the Gundam 0079 narration.	todo
+intro.07	opening story	story	総人口の半分を\n死に至らしめた	lose half their respective populations.		Literal: "…brought half of its total population to death." Straight Gundam quote, played for laughs over silly pictures.	todo
 intro.08	opening story	story	彼らは　自らの行為に\n恐怖した	People were horrified by the indescribable atrocities.		Literal: "They were terrified by their own deeds." Also Gundam's opening line.	todo
 intro.09	opening story	story	「イテッ！」	"Ow!"		Literal: "Ow!" Shouted as the giant (Moai?) head gets bonked; subtitle under the picture.	todo
-intro.10	opening story	story	戦争も最終局面に入り\nついに彼らは…			Literal: "The war entered its final phase, and at last they…"	todo
+intro.10	opening story	story	戦争も最終局面に入り\nついに彼らは…	The war entered its final phase, and finally they...		Literal: "The war entered its final phase, and at last they…"	todo
 intro.11	opening story	story	「やあ、私が過去の栄光くんです」	"Oh hi, I'm Mr. Glory of the Past."		Literal: "Hi, I'm Mr. Glory-of-the-Past." (くん = friendly "-kun"). Pays off intro.02: the 'glory' they sought is this guy. On screen it wraps: です」 on line 2.	todo
 intro.12	opening story	story	「それじゃあ　またね」	"Well then, see ya!"		Literal: "Well then, see ya!"	todo
-intro.13	opening story	story	宇宙に散った…			Literal: "…were scattered across the universe…" Finishes intro.10 ("at last they…"), shown on black after the ALL NIGHT logo.	todo
-intro.14	opening story	story	あれから　１年…			Literal: "One year since then…"	todo
-intro.15	opening story	story	再び\n大いなる冒険の旅が			Literal: "Once again, a grand journey of adventure…" (continues in intro.16). Over the map of the island.	todo
-intro.16	opening story	story	始まろうとしている			Literal: "…is about to begin."	todo
-intro.17	opening story	story	「幻のタコヤキ」を\n求めて			Literal: "In search of 'the Phantom Takoyaki'". Takoyaki are octopus dumplings; Tako the octopus is a Parodius regular. Mirrors intro.02 ("seeking the glory of the past").	todo
-intro.18	opening story	story	パロディウス軍団が\nいま旅立つのだ			Literal: "the Parodius army now sets out!"	todo
-intro.19	opening story	story	人はまた\n同じ過ちをくり返そう\nとしているのか…			Literal: "Are people about to repeat the same mistake again…?" Gundam-style narration. Then the joke: 人 (people) gets a red X and タコ (octopus) is scribbled above it (intro.20), so it becomes "Are octopuses about to repeat…". The English needs a word that can be crossed out the same way.	todo
-intro.20	opening story	story	タコ			"Octopus", the yellow scribble over the crossed-out 人 in intro.19. Probably drawn as graphics, not with the text font.	todo
-menu.title	main menu	menu	めにゅ～だよ　どれかえらんでね！			Literal: "It's the menu~ Pick one, OK!" The whole menu is written in cute, babyish hiragana (no kanji), in a big rounded font.	todo
-menu.1p	main menu	menu	ひとりであそぶ			Literal: "Play by myself" = 1 player.	todo
-menu.2p	main menu	menu	ふたりであそぶ			Literal: "Play with two" = 2 players.	todo
-menu.continue	main menu	menu	つづきからあそぶ			Literal: "Play from where I left off" = continue (load a save).	todo
-menu.ranking	main menu	menu	じゅんいをみちゃおー			Literal: "Let's peek at the rankings~" (high-score table).	todo
-menu.records	main menu	menu	せいせきひょうだよ			Literal: "It's the report card!" (成績表 = school report card; here your play records).	todo
-menu.option1	main menu	menu	おぷしょん１でーす			Literal: "Option 1, here you go~"	todo
-menu.option2	main menu	menu	おぷしょん２なの			Literal: "It's Option 2, y'know" (なの = cutesy sentence ending).	todo
-select.title	character select	menu	だれにしようかな？			Literal: "Who should I pick?"	todo
-setup.title	play setup	menu	どっちでやろうかな？			Literal: "Which way should I play?" Choose automatic or manual power-ups.	todo
-setup.player	play setup	menu	ぷれいやー☆１			Literal: "Player☆1" (written in hiragana as a cute spelling of "player").	todo
-setup.auto	play setup	menu	らくちんオート			Literal: "Easy-peasy auto" (らくちん = comfy, no effort). Automatic power-ups.	todo
-setup.manual	play setup	menu	やるぜマニュアル			Literal: "Let's do this, manual!" (やるぜ = tough-guy "I'll do it"). Manual power-ups.	todo
-setup.buttons	play setup	menu	ボタンのはいち			Literal: "Button layout" (heading of the controls box; the entries SHOT, MISSILE, POWER UP, BELL-POWER are already English).	todo
-start.go	stage start	menu	いきまーす！！			Literal: "Here I go!!" Shown under "ぷれいやー☆１ / VIC VIPER". Parody of Gundam's "Amuro, ikimasu!" ("Amuro, launching!"), the pilot's line at take-off.	todo
+intro.13	opening story	story	宇宙に散った…	...were scattered across the universe...		Literal: "…were scattered across the universe…" Finishes intro.10 ("at last they…"), shown on black after the ALL NIGHT logo.	todo
+intro.14	opening story	story	あれから　１年…	One year since then...		Literal: "One year since then…"	todo
+intro.15	opening story	story	再び\n大いなる冒険の旅が	Once again a grand adventure		Literal: "Once again, a grand journey of adventure…" (continues in intro.16). Over the map of the island.	todo
+intro.16	opening story	story	始まろうとしている	is about to begin.		Literal: "…is about to begin."	todo
+intro.17	opening story	story	「幻のタコヤキ」を\n求めて	Seeking the "Phantom Takoyaki"		Literal: "In search of 'the Phantom Takoyaki'". Takoyaki are octopus dumplings; Tako the octopus is a Parodius regular. Mirrors intro.02 ("seeking the glory of the past").	todo
+intro.18	opening story	story	パロディウス軍団が\nいま旅立つのだ	The Parodius Crew sets off		Literal: "the Parodius army now sets out!"	todo
+intro.19	opening story	story	人はまた\n同じ過ちをくり返そう\nとしているのか…	Will mankind fall prey to their past indescretions...		Literal: "Are people about to repeat the same mistake again…?" Gundam-style narration. Then the joke: 人 (people) gets a red X and タコ (octopus) is scribbled above it (intro.20), so it becomes "Are octopuses about to repeat…". The English needs a word that can be crossed out the same way.	todo
+intro.20	opening story	story	タコ	Octopus		"Octopus", the yellow scribble over the crossed-out 人 in intro.19. Probably drawn as graphics, not with the text font.	todo
+menu.title	main menu	menu	めにゅ～だよ　どれかえらんでね！	Menu~ Pick one, OK!		Literal: "It's the menu~ Pick one, OK!" The whole menu is written in cute, babyish hiragana (no kanji), in a big rounded font.	todo
+menu.1p	main menu	menu	ひとりであそぶ	Play by myself		Literal: "Play by myself" = 1 player.	todo
+menu.2p	main menu	menu	ふたりであそぶ	Play with two people		Literal: "Play with two" = 2 players.	todo
+menu.continue	main menu	menu	つづきからあそぶ	Play from where I left off		Literal: "Play from where I left off" = continue (load a save).	todo
+menu.ranking	main menu	menu	じゅんいをみちゃおー	Let's peek at the Rankings~		Literal: "Let's peek at the rankings~" (high-score table).	todo
+menu.records	main menu	menu	せいせきひょうだよ	It's the Report Card!		Literal: "It's the report card!" (成績表 = school report card; here your play records).	todo
+menu.option1	main menu	menu	おぷしょん１でーす	Option 1 here~		Literal: "Option 1, here you go~"	todo
+menu.option2	main menu	menu	おぷしょん２なの	Option 2, ya know		Literal: "It's Option 2, y'know" (なの = cutesy sentence ending).	todo
+select.title	character select	menu	だれにしようかな？	Who should I pick?		Literal: "Who should I pick?"	todo
+setup.title	play setup	menu	どっちでやろうかな？	Which way should I play?		Literal: "Which way should I play?" Choose automatic or manual power-ups.	todo
+setup.player	play setup	menu	ぷれいやー☆１	Player☆1		Literal: "Player☆1" (written in hiragana as a cute spelling of "player").	todo
+setup.auto	play setup	menu	らくちんオート	EZ Auto		Literal: "Easy-peasy auto" (らくちん = comfy, no effort). Automatic power-ups.	todo
+setup.manual	play setup	menu	やるぜマニュアル	I'll do it Manual		Literal: "Let's do this, manual!" (やるぜ = tough-guy "I'll do it"). Manual power-ups.	todo
+setup.buttons	play setup	menu	ボタンのはいち	Button Layout		Literal: "Button layout" (heading of the controls box; the entries SHOT, MISSILE, POWER UP, BELL-POWER are already English).	todo
+start.go	stage start	menu	いきまーす！！	Let's Go!!!		Literal: "Here I go!!" Shown under "ぷれいやー☆１ / VIC VIPER". Parody of Gundam's "Amuro, ikimasu!" ("Amuro, launching!"), the pilot's line at take-off.	todo
