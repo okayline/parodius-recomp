@@ -16,7 +16,10 @@
  * a changed line or letter needs no rebuild. The caption follows the game's
  * screen brightness, so it fades in and out with the Japanese line.
  *
- * Switches: PARODIUS_SUBTITLES=0 turns them off; PARODIUS_SUBTITLE_FILE and
+ * On/off: the "English subtitles (preview)" switch on the launcher's Mods
+ * page (package parodius.translation), off by default
+ * while the translation is still changing. PARODIUS_SUBTITLES=1 or =0
+ * overrides it for test runs. PARODIUS_SUBTITLE_FILE and
  * PARODIUS_SUBTITLE_FONT point at other files.
  */
 #include "subtitles.h"
@@ -36,6 +39,7 @@
 #include "intro_text.h"
 #include "snes/ppu.h"
 #include "snes_osd.h"
+#include "mod_runtime.h"
 
 /* BG3 fingerprints of the intro's text screens -> sheet ids. */
 static const struct { uint64_t fp; const char *id; } kLines[] = {
@@ -276,12 +280,20 @@ static int TryLoad(int (*load)(const char *), const char *env, const char *rel)
     return load(rel);
 }
 
-static int s_enabled;
+static int s_loaded, s_mod_on, s_force = -1;   /* s_force: -1 follow the switch */
+
+static void SubtitlesModOn(void) { s_mod_on = 1; }
+static void SubtitlesModReset(void) { s_mod_on = 0; }
+SNES_MOD_CONSTRUCTOR(register_parodius_subtitles)
+{
+    snes_mod_register_reset_callback(SubtitlesModReset);
+    snes_mod_register_presentation_plugin("parodius.subtitles", SubtitlesModOn);
+}
 
 void SubtitlesInit(void)
 {
     const char *e = getenv("PARODIUS_SUBTITLES");
-    if (e && e[0] == '0') return;
+    if (e && e[0]) s_force = e[0] != '0';
     if (!TryLoad(LoadFont, "PARODIUS_SUBTITLE_FONT", "translation/font/intro-font.txt")) {
         fprintf(stderr, "[subtitles] font not found; subtitles off\n");
         return;
@@ -290,12 +302,16 @@ void SubtitlesInit(void)
         fprintf(stderr, "[subtitles] translation/script.tsv not found; subtitles off\n");
         return;
     }
-    s_enabled = 1;
+    s_loaded = 1;
 }
 
 void SubtitlesAfterFrame(void)
 {
-    if (!s_enabled || !g_ppu) return;
+    if (!s_loaded || !g_ppu) return;
+    if (!(s_force >= 0 ? s_force : s_mod_on)) {
+        if (s_shown >= 0) { snes_osd_set_caption(NULL, 0, 0, 0, 0); s_shown = -1; }
+        return;
+    }
     int line = -1;
     const int bright = PPU_forcedBlank(g_ppu) ? 0 : PPU_brightness(g_ppu);
     const int bg3_on = (g_ppu->screenEnabled[0] | g_ppu->screenEnabled[1]) & 4;

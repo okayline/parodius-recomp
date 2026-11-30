@@ -1,0 +1,26 @@
+format_version = 1
+id = "parodius.translation"
+version = "0.1.0"
+name = "English translation"
+author = "parodius-recomp"
+description = "A new English translation, in progress."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "jikkyouoshaberiparodius-jpn"
+rom_sha256 = "6a2f280ed1ef5166d95e3b0eb1a6665564f7ddcfd3feaf53344a1268b54b85c6"
+
+[[feature]]
+id = "subtitles"
+name = "English subtitles (preview)"
+description = "English subtitles under the Japanese text of the opening story. A first preview: the translation is still being written and more scenes will follow."
+group = "Translation"
+default_enabled = false
+experimental = true
+presentation_only = true
+
+[[plugin]]
+feature = "subtitles"
+id = "parodius.subtitles"
