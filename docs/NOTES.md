@@ -569,3 +569,12 @@ free pixel fonts made the difference obvious at once, and kura picked
 `tools/font/make_subtitle_glyphs.py` renders it without antialiasing into
 `translation/font/subtitle-font.txt` (16 rows, dark outline), which the
 subtitles now load. Lesson: compare typefaces before tuning one.
+
+**Fading like the original (Nov 30).** Traced the Japanese text's brightness
+frame by frame: on the black screens a line fades in over ~57 frames and out
+over ~30; over pictures, in and out over ~30. The subtitle's opacity is now
+that brightness on every frame, so it fades exactly with the original. Two
+sentences are split in the Japanese (intro.04 → 05, intro.06 → 07: the game
+swaps the first half for the second in one frame); for those the first half
+stays on the top line and the second fades in underneath, with the box
+sized for the whole sentence from the start so nothing moves.

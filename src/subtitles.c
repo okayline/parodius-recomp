@@ -48,14 +48,17 @@ enum { SRC_BG3, SRC_OBJ };
  * (SpriteTextFingerprint; the Mr. Glory scene draws its lines as sprites).
  * top: the Japanese sits at the bottom of the screen, so the English goes at
  * the top instead of covering it. */
-static const struct { uint64_t fp; const char *id; uint8_t src, top; } kLines[] = {
+/* after: the line continues that one's sentence (the game swaps the first
+ * half for the second); the earlier half stays on top while the second fades
+ * in underneath. */
+static const struct { uint64_t fp; const char *id; uint8_t src, top; const char *after; } kLines[] = {
     { 0xb238e2541f8d9d6cull, "intro.01", SRC_BG3, 0 },
     { 0x4609e241ebb54acdull, "intro.02", SRC_BG3, 0 },
     { 0xdcddac14d7786089ull, "intro.03", SRC_BG3, 0 },
     { 0x7cbabffd59be6452ull, "intro.04", SRC_BG3, 0 },
-    { 0x3f719b99f58f1f30ull, "intro.05", SRC_BG3, 0 },
+    { 0x3f719b99f58f1f30ull, "intro.05", SRC_BG3, 0, "intro.04" },
     { 0x2d5eed43645be381ull, "intro.06", SRC_BG3, 0 },
-    { 0x4cdd0dac039e0cf8ull, "intro.07", SRC_BG3, 0 },
+    { 0x4cdd0dac039e0cf8ull, "intro.07", SRC_BG3, 0, "intro.06" },
     { 0x01afb3dddfb938adull, "intro.08", SRC_BG3, 0 },
     { 0xec1c5a07c52bef85ull, "intro.09", SRC_BG3, 1 },
     { 0xa3dbc37afb1ddd8cull, "intro.10", SRC_BG3, 0 },
@@ -302,7 +305,8 @@ static uint32_t Scaled(uint32_t rgb, unsigned k)
  * it in yellow, as the game does to 人 with タコ. */
 typedef struct { const char *mark_from, *mark_to, *above; int scribble; } Scribble;
 
-static void Draw(const char *text, unsigned level, int top, const Scribble *sc, unsigned fade)
+static void Draw(const char *text, int top, const Scribble *sc, const char *split,
+                 unsigned a_old, unsigned a_new, const char *pending)
 {
     const char *starts[MAX_ROWS], *ends[MAX_ROWS];
     int widths[MAX_ROWS];
@@ -313,13 +317,17 @@ static void Draw(const char *text, unsigned level, int top, const Scribble *sc, 
     /* A line with a scribble keeps a row free above it for the new word. */
     const int extra = sc && sc->mark_from ? LINE_H - 3 : 0;
     const int w = maxw + 2 * PAD + 1, h = rows * LINE_H + 2 * PAD - 2 + extra;
-    /* The game's own fade: everything scales with the text's brightness. */
-    const unsigned k = level > 255u ? 255u : level;
+    /* Full colours; fading is done with opacity below. */
+    const unsigned k = 255u;
+    int y_split = h;   /* rows from here down belong to the newest part */
+    int y_pend = h;    /* and from here down to the part still to come */
     const uint32_t box = (uint32_t)(150u * k / 255u) << 24;
     const uint32_t white = Scaled(0xFFFFFF, k), shadow = Scaled(0x313131, k);
     for (int i = 0; i < w * h; i++) s_img[i] = box;
     for (int r = 0; r < rows; r++) {
         const int x0 = PAD + (maxw - widths[r]) / 2, y0 = PAD + extra + r * LINE_H;
+        if (split && starts[r] >= split && y_split == h) y_split = y0 - 1;
+        if (pending && starts[r] >= pending && y_pend == h) y_pend = y0 - 1;
         DrawRun(w, x0, y0, starts[r], ends[r], white, shadow);
         if (!sc || !sc->scribble || !sc->mark_from ||
             sc->mark_from < starts[r] || sc->mark_from >= ends[r]) continue;
@@ -343,11 +351,16 @@ static void Draw(const char *text, unsigned level, int top, const Scribble *sc, 
                     Scaled(0xF8D800, k), Scaled(0x704000, k));
         }
     }
-    /* Our own fade in/out: scale every pixel's opacity, so the caption turns
-     * see-through rather than dark over a picture. */
-    if (fade < 255)
-        for (int i = 0; i < w * h; i++)
-            s_img[i] = (s_img[i] & 0xFFFFFFu) | ((s_img[i] >> 24) * fade / 255u) << 24;
+    /* The fade, as opacity (see-through rather than dark over a picture):
+     * a_old above y_split, a_new for the newest part of the sentence. */
+    for (int y = 0; y < h; y++) {
+        const unsigned a = y >= y_pend ? 0u : y < y_split ? a_old : a_new;
+        if (a >= 255u) continue;
+        for (int x = 0; x < w; x++) {
+            uint32_t *q = &s_img[y * w + x];
+            *q = (*q & 0xFFFFFFu) | ((*q >> 24) * a / 255u) << 24;
+        }
+    }
     snes_osd_set_caption(s_img, w, h, (FIELD_W - w) / 2,
                          top ? TOP_MARGIN : FIELD_H - BOTTOM_MARGIN - h);
 }
@@ -536,11 +549,9 @@ static int ContinueScreen(void)
     return 1;
 }
 
-/* Intro line on screen (index into kLines, -1 none) and its fade, 0-255. */
-#define FADE_FRAMES 10
-#define FADE_STEP (255u / FADE_FRAMES + 1u)
-static int s_cur = -1, s_cur_scribble;
-static unsigned s_fade, s_cur_level;
+/* The sentence on screen: its lines (indices into kLines), oldest first, and
+ * whether its newest line has fully faded in yet. */
+static int s_group[4], s_ngroup, s_peaked;
 
 void SubtitlesAfterFrame(void)
 {
@@ -549,7 +560,7 @@ void SubtitlesAfterFrame(void)
         if (s_shown >= 0) { snes_osd_set_caption(NULL, 0, 0, 0, 0); s_shown = -1; }
         return;
     }
-    if (ContinueScreen()) { s_cur = -1; s_fade = 0; return; }
+    if (ContinueScreen()) { s_ngroup = 0; return; }
     if (s_shown == -2) { snes_osd_set_caption(NULL, 0, 0, 0, 0); s_shown = -1; }
     int line = -1;
     unsigned level = 0;
@@ -569,13 +580,20 @@ void SubtitlesAfterFrame(void)
             if (fp && kLines[i].fp == fp && Find(kLines[i].id)) { line = (int)i; break; }
         }
         if (line >= 0) level = TextLevel(kLines[line].src);
+        static int tl_line = -2; static unsigned tl_level;
+        if (getenv("PARODIUS_TEXT_TRACE") && (line != tl_line || level != tl_level)) {
+            extern int snes_frame_counter;
+            fprintf(stderr, "[subtitles] f=%d line=%s level=%u\n", snes_frame_counter,
+                    line >= 0 ? kLines[line].id : "-", level);
+            tl_line = line; tl_level = level;
+        }
     }
-    /* The intro's text is white at full brightness, so its level is ours. A
-     * line whose Japanese is fully faded counts as gone. */
+    /* The subtitle fades exactly with the Japanese: its opacity is the
+     * Japanese text's brightness (TextLevel) on every frame. */
     const int target = line >= 0 && level ? line : -1;
     /* The scribble is drawn with sprites over intro.19, stroke by stroke: the
      * red X first, then タコ (5 sprites in all). */
-    int scribble = s_cur_scribble;
+    int scribble = 0;
     if (target >= 0 && !strcmp(kLines[target].id, SCRIBBLE_LINE)) {
         int n = 0;
         for (int i = 0; i < 128; i++) {
@@ -585,35 +603,70 @@ void SubtitlesAfterFrame(void)
         }
         scribble = n >= 4 ? 2 : n >= 1 ? 1 : 0;
     }
-    /* A quick fade (FADE_FRAMES) when a line appears and when it goes; a new
-     * line waits for the old one to fade out first. */
-    if (target == s_cur) {
-        if (s_cur >= 0) {
-            s_fade = s_fade + FADE_STEP > 255u ? 255u : s_fade + FADE_STEP;
-            s_cur_level = level;
-            s_cur_scribble = scribble;
+    /* Sentence groups: a line that continues the newest one joins it. */
+    if (target >= 0) {
+        int in_group = 0;
+        for (int i = 0; i < s_ngroup; i++) if (s_group[i] == target) in_group = 1;
+        if (!in_group) {
+            const char *after = kLines[target].after;
+            if (s_ngroup && s_ngroup < 4 && after && !strcmp(after, kLines[s_group[s_ngroup - 1]].id)) {
+                s_group[s_ngroup++] = target;
+            } else {
+                s_group[0] = target;
+                s_ngroup = 1;
+            }
+            s_peaked = 0;
         }
-    } else if (s_cur >= 0 && s_fade > 0) {
-        s_fade = s_fade > FADE_STEP ? s_fade - FADE_STEP : 0;
-    } else {
-        s_cur = target;
-        s_fade = 0;
-        s_cur_level = level;
-        s_cur_scribble = target >= 0 ? scribble : 0;
+        if (target == s_group[s_ngroup - 1] && level >= 255u) s_peaked = 1;
+        if (target != s_group[s_ngroup - 1]) s_peaked = 1;   /* an earlier half came back */
     }
-    static int last_line = -1, last_scribble = -1;
-    static unsigned last_fade, last_level;
-    const int visible = s_cur >= 0 && s_fade > 0;
-    if ((visible ? s_cur : -1) == last_line && (!visible || (s_fade == last_fade &&
-        s_cur_level == last_level && s_cur_scribble == last_scribble)))
+    /* Earlier halves stay fully visible until the newest has fully appeared;
+     * after that the whole sentence fades with the Japanese. */
+    const unsigned a_new = target >= 0 ? level : 0, a_old = s_peaked ? a_new : 255u;
+    static int last_target = -1, last_scribble = -1, last_n;
+    static unsigned last_old, last_new;
+    if (target == last_target && (target < 0 || (a_new == last_new && a_old == last_old &&
+        scribble == last_scribble && s_ngroup == last_n)))
         return;
-    last_line = visible ? s_cur : -1;
-    last_fade = s_fade; last_level = s_cur_level; last_scribble = s_cur_scribble;
-    s_shown = last_line;
-    if (!visible) { snes_osd_set_caption(NULL, 0, 0, 0, 0); return; }
-    const Entry *en = Find(kLines[s_cur].id), *word = Find(SCRIBBLE_WORD);
-    const char *t = en->en;
-    Scribble sc = { NULL, NULL, word ? word->en : NULL, s_cur_scribble };
-    if (en->mark_from >= 0) { sc.mark_from = t + en->mark_from; sc.mark_to = t + en->mark_to; }
-    Draw(t, s_cur_level, kLines[s_cur].top, &sc, s_fade);
+    last_target = target; last_new = a_new; last_old = a_old; last_scribble = scribble; last_n = s_ngroup;
+    s_shown = target;
+    if (target < 0) { snes_osd_set_caption(NULL, 0, 0, 0, 0); return; }
+    /* The sentence so far, its parts on their own lines. */
+    static char text[2048];
+    const char *split = NULL;
+    size_t n = 0;
+    text[0] = 0;
+    for (int i = 0; i < s_ngroup; i++) {
+        const Entry *e = Find(kLines[s_group[i]].id);
+        if (!e) continue;
+        if (n && n + 1 < sizeof text) text[n++] = '\n';
+        if (i == s_ngroup - 1 && i > 0) split = text + n;
+        n += (size_t)snprintf(text + n, sizeof text - n, "%s", e->en);
+        if (n >= sizeof text) n = sizeof text - 1;
+    }
+    /* Lines that will continue this sentence are laid out already (but not
+     * shown), so the box keeps its size and the top line does not move. */
+    const char *pending = NULL;
+    for (int last = s_group[s_ngroup - 1], more = 1; more;) {
+        more = 0;
+        for (size_t i = 0; i < N_LINES; i++) {
+            if (!kLines[i].after || strcmp(kLines[i].after, kLines[last].id)) continue;
+            const Entry *e = Find(kLines[i].id);
+            if (!e) break;
+            if (n + 1 < sizeof text) text[n++] = '\n';
+            if (!pending) pending = text + n;
+            n += (size_t)snprintf(text + n, sizeof text - n, "%s", e->en);
+            if (n >= sizeof text) n = sizeof text - 1;
+            last = (int)i;
+            more = 1;
+            break;
+        }
+    }
+    const Entry *en = Find(kLines[target].id), *word = Find(SCRIBBLE_WORD);
+    Scribble sc = { NULL, NULL, word ? word->en : NULL, scribble };
+    if (s_ngroup == 1 && en && en->mark_from >= 0) {
+        sc.mark_from = text + en->mark_from;
+        sc.mark_to = text + en->mark_to;
+    }
+    Draw(text, kLines[target].top, &sc, split, a_old, a_new, pending);
 }
