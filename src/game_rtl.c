@@ -45,6 +45,8 @@
 #include "snes/snes.h"
 #include "snes/ppu.h"
 #include "snes/sa1.h"
+#include "snes/dsp.h"
+#include "snes/apu.h"
 #include "snes_text_xlate.h"
 
 #include <stdio.h>
@@ -138,6 +140,15 @@ static void TestRamDump(void)
                 fprintf(fp, " bg%d:map=%04x chr=%04x h=%d v=%d", l + 1, PPU_bgTilemapAdr(g_ppu, l),
                         PPU_bgTileAdr(g_ppu, l), g_ppu->hScroll[l], g_ppu->vScroll[l]);
             fprintf(fp, "\n");
+            fclose(fp);
+        }
+    }
+    if (g_snes && g_snes->apu) {
+        /* Sound chip: its 64 KB RAM and the 128 DSP registers. */
+        snprintf(path, sizeof path, "%s/%06d.aram", dir, f);
+        if ((fp = fopen(path, "wb"))) {
+            fwrite(g_snes->apu->ram, 1, 0x10000, fp);
+            for (int r = 0; r < 0x80; r++) fputc(dsp_read(g_snes->apu->dsp, (uint8_t)r), fp);
             fclose(fp);
         }
     }

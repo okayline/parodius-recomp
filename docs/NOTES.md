@@ -587,3 +587,24 @@ shader gives every pixel the same size with a hair-thin soft edge, and kura
 found it a big improvement, so it is the default for new installs: the game
 supplies its own first-start config.ini (`default_config_ini` in
 `src/main.c`, the framework's text plus the Shader line).
+
+## The announcer's voice clips (Nov 30)
+
+No fan script of the commentary exists online (Japanese wikis quote a few
+lines; their pages refuse automated readers), so the lines come from the game
+itself. Voices are BRR sound data in the ROM's upper half (from about
+`$18:0000` file offset 0x1A0000 up to the end, 46 of the 32 KB banks, mixed
+with music and sound-driver data in some banks). Each clip: a 16-bit length
+equal to its BRR block count × 3, then the 9-byte blocks, the last with the
+END flag; clips never cross a bank. Following that chain from every hit of a
+rough BRR scan gives **229 clips, 4.3 minutes**, 0.2-2.1 s each.
+
+Playback speed from the running game: the sound chip memory held clip 97 at
+`$D700`, and DSP channel 5 played sample 67 (directory entry → `$D700`) at
+pitch 1071 = 32000 × 1071 / 4096 ≈ **8,367 Hz**. A whole clip is copied into
+the sound chip before it plays (not streamed).
+
+The clips are decoded to WAV (kept private, beside the builds) and listed in
+the sheet as voice.001-voice.229 for kura to transcribe; tools in
+`tools/voices/`. Next: find which clip plays when (the game's call that
+uploads a clip), so subtitles can show the line.
