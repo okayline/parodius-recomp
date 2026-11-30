@@ -494,3 +494,33 @@ stays on our branch only: nothing upstream would use it yet.
 Moving the Super MMC setting from the environment variable into the recipe
 was checked by regenerating: every generated C file came out byte-for-byte
 the same; only the build digest, which records the recipe, changed.
+
+## Subtitles for the whole opening story (Nov 30)
+
+The English is drawn as subtitles over the picture (`src/subtitles.c`), and
+the game itself is untouched. All 20 opening lines are now recognised. They
+turned out to use three different tricks:
+
+- **Text layer (BG3), 17 lines.** Each line is drawn into BG3 in one go;
+  a fingerprint of what BG3 shows says which line it is. Four screens also
+  keep invisible leftover tiles on BG3 (black palette), which is why the
+  brightness check looks at every palette in use, not just the first tile's.
+- **Sprites, the Mr. Glory scene (intro.11, intro.12).** BG3 is switched off,
+  and video memory and palette don't change at all between the two lines:
+  both lines' letters are loaded in advance as sprite graphics, and the game
+  only changes which sprites are placed in the bottom band ($90-$DF). A
+  second fingerprint covers those sprites.
+- **Sprites again, the scribble (intro.20).** In the last line a red ✗ is
+  drawn over 人 ("people") and タコ ("octopus") is written above it, stroke by
+  stroke, with up to 5 sprites (about frames 6920-6960). The English does
+  the same joke: the bracketed part of intro.19 (`Will [man]kind ...`) gets a
+  red strike when the ✗ appears, and intro.20's English is written above it
+  in yellow when タコ appears. kura's idea: strike only "man", so it reads
+  "octopus-kind".
+
+**Fading.** Lines fade in and out through their palette as well as the
+screen brightness, so the subtitle follows the brightest colour of the
+Japanese text's own palette times the screen brightness.
+
+**Placement.** At the bottom by default; lines whose Japanese sits at the
+bottom ("Ow!", the Mr. Glory lines) go to the top, into the black border.

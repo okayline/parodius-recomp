@@ -124,6 +124,23 @@ static void TestRamDump(void)
         snprintf(path, sizeof path, "%s/%06d.bwram", dir, f);
         if ((fp = fopen(path, "wb"))) { fwrite(g_sram, 1, g_sram_size, fp); fclose(fp); }
     }
+    if (g_ppu) {
+        /* VRAM, CGRAM, OAM (+ high table), and a text line with the PPU
+         * layer setup. */
+        snprintf(path, sizeof path, "%s/%06d.vram", dir, f);
+        if ((fp = fopen(path, "wb"))) { fwrite(g_ppu->vram, 2, 0x8000, fp); fwrite(g_ppu->cgram, 2, 0x100, fp);
+                                       fwrite(g_ppu->oam, 2, 0x100, fp); fwrite(g_ppu->highOam, 1, 0x20, fp); fclose(fp); }
+        snprintf(path, sizeof path, "%s/%06d.ppu", dir, f);
+        if ((fp = fopen(path, "w"))) {
+            fprintf(fp, "mode=%d main=%02x sub=%02x inidisp=%02x", PPU_mode(g_ppu),
+                    g_ppu->screenEnabled[0], g_ppu->screenEnabled[1], g_ppu->inidisp);
+            for (int l = 0; l < 4; l++)
+                fprintf(fp, " bg%d:map=%04x chr=%04x h=%d v=%d", l + 1, PPU_bgTilemapAdr(g_ppu, l),
+                        PPU_bgTileAdr(g_ppu, l), g_ppu->hScroll[l], g_ppu->vScroll[l]);
+            fprintf(fp, "\n");
+            fclose(fp);
+        }
+    }
     Sa1 *sa1 = (g_snes && g_snes->cart) ? g_snes->cart->sa1 : NULL;
     if (sa1) {
         Sa1DebugView v; sa1_debug_view(sa1, &v);
