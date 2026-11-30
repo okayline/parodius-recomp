@@ -37,6 +37,16 @@
 #include "beam_frame_driver.h"
 #include "common_rtl.h"
 #include "debug_cmds.h"
+#include "snes_text_xlate.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+
+/* Runtime translation table (snesrecomp docs/RUNTIME_LOCALIZATION.md): bytes
+ * swapped in memory, the game file untouched. For now only a local test
+ * switch: PARODIUS_XLATE_TABLE=<table.toml> [PARODIUS_XLATE_LANG=en]. */
+static int s_xlate_on;
+
 
 /* The sound CPU runs on the master-clock APU timeline.
  *
@@ -55,10 +65,22 @@ static void GameInitialize(void)
 {
     RtlApuUseMasterClock(true, 0);
     ParodiusDebugCommandsInit();
+    const char *table = getenv("PARODIUS_XLATE_TABLE");
+    if (table && table[0] && !s_xlate_on) {
+        const char *lang = getenv("PARODIUS_XLATE_LANG");
+        if (snes_text_xlate_init_c(table, lang && lang[0] ? lang : "en")) {
+            s_xlate_on = 1;
+            fprintf(stderr, "[parodius] translation table %s loaded\n", table);
+        } else {
+            fprintf(stderr, "[parodius] translation table %s failed: %s\n", table,
+                    snes_text_xlate_last_error_c());
+        }
+    }
 }
 
 void GameRunOneFrame(void)
 {
+    if (s_xlate_on) snes_text_xlate_on_frame_c();
     snes_beam_frame_driver_run_frame();
 }
 
