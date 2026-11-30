@@ -558,3 +558,14 @@ OmniScale is gentle; ScaleFX renders garbage in our presenter. Shipped:
 was left out because the shader carries Zenju's GPL-3.0 xBRZ code. Headless
 captures go through the shader, so comparisons can be made without a
 window: set `Shader =` in the build's config.ini for the run.
+
+## The subtitle font: DotGothic16 (Nov 30)
+
+The first subtitle font was M PLUS Rounded squeezed into 13 pixels; every
+variation of it (bolder, outlined, bigger) looked much the same and read
+poorly. Fonts *drawn for pixels* are a different thing: one line in five
+free pixel fonts made the difference obvious at once, and kura picked
+**DotGothic16** (Fontworks, OFL), designed for 16-pixel Japanese game text.
+`tools/font/make_subtitle_glyphs.py` renders it without antialiasing into
+`translation/font/subtitle-font.txt` (16 rows, dark outline), which the
+subtitles now load. Lesson: compare typefaces before tuning one.

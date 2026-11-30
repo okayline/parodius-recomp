@@ -80,6 +80,12 @@ settings.
 
 Single player for now (the game supports two players).
 
+## Subtitle font
+
+English subtitles use **DotGothic16** by Fontworks (SIL Open Font License,
+`translation/font/LICENSE-OFL-DotGothic16.txt`), a pixel font made for
+16-pixel game text, converted to `translation/font/subtitle-font.txt`.
+
 ## Smoothing shaders
 
 Launcher → Settings → Shader offers two optional pixel-art smoothing

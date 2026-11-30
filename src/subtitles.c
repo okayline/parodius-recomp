@@ -12,7 +12,7 @@
  * PARODIUS_TEXT_SURVEY dumps, docs/NOTES.md "Subtitles").
  *
  * The English comes from translation/script.tsv (the Google Sheet export) and
- * the letters from translation/font/intro-font.txt, both read at start-up, so
+ * the letters from translation/font/subtitle-font.txt (DotGothic16), both read at start-up, so
  * a changed line or letter needs no rebuild. The caption follows the game's
  * screen brightness, so it fades in and out with the Japanese line.
  *
@@ -391,7 +391,7 @@ void SubtitlesInit(void)
 {
     const char *e = getenv("PARODIUS_SUBTITLES");
     if (e && e[0]) s_force = e[0] != '0';
-    if (!TryLoad(LoadFont, "PARODIUS_SUBTITLE_FONT", "translation/font/intro-font.txt")) {
+    if (!TryLoad(LoadFont, "PARODIUS_SUBTITLE_FONT", "translation/font/subtitle-font.txt")) {
         fprintf(stderr, "[subtitles] font not found; subtitles off\n");
         return;
     }
