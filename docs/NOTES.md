@@ -148,3 +148,24 @@ Slowness in other emulators fits the same picture: the game puts its heavy
 work on the SA-1 (about 10.7 MHz, 3× the main CPU), so an emulator that runs
 the SA-1 slower than real hardware makes every frame late, and the game's
 lag path (`$3A`) skips frames.
+
+## Does our port lag? (Nov 29, 2026)
+
+The vblank handler shows whether the game kept up: it writes `$3A` at
+`80:8198` when it starts a new frame of game logic and at `80:8169` when the
+previous frame isn't finished yet (a "late" frame, which is what slowdown is
+on the SNES); `80:81F8` clears it when a frame's work is done. Logging every
+write to `$3A` (debug server `set_wram_watch 7e 3a 1`, then
+`wram_watch_log_get 3a FROM TO 256`) over 2700 frames of stage 1, fire held
+and moving up and down:
+
+- 2378 frames started on time, 241 late.
+- **All late frames are in two identical bursts** (frames 9677–9974 and
+  10822–11119): the ship dying, the fade to "VIC VIPER いきまーす!!", and the
+  stage restarting. That is loading work, not gameplay. Between them,
+  gameplay ran with **no late frames at all**.
+- Frames where nothing touched `$3A` are the screen-off moments of those
+  transitions (vblank work turned off while loading).
+
+Only checked on the first ~45 s of stage 1 with few enemies; busier parts
+(bosses, later stages) still to measure.
