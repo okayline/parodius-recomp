@@ -35,3 +35,12 @@ setup.auto	play setup	menu	らくちんオート	EZ Auto		Literal: "Easy-peasy a
 setup.manual	play setup	menu	やるぜマニュアル	I'll do it Manual		Literal: "Let's do this, manual!" (やるぜ = tough-guy "I'll do it"). Manual power-ups.	todo
 setup.buttons	play setup	menu	ボタンのはいち	Button Layout		Literal: "Button layout" (heading of the controls box; the entries SHOT, MISSILE, POWER UP, BELL-POWER are already English).	todo
 start.go	stage start	menu	いきまーす！！	Let's Go!!!		Literal: "Here I go!!" Shown under "ぷれいやー☆１ / VIC VIPER". Parody of Gundam's "Amuro, ikimasu!" ("Amuro, launching!"), the pilot's line at take-off.	todo
+ranking.mode	rankings menu	menu	のーまる　げーむもーど			Literal: "Normal game mode" (written in cute hiragana). Choice on the 'peek at the rankings' screen.	todo
+ranking.level	rankings menu	menu	れべる☆４			Literal: "Level☆4" (difficulty level; the number changes).	todo
+ranking.cancel	rankings menu	menu	やっぱ　や～めた			Literal: "Nah, never mind!" (back out of the screen). The last character is hard to read in the capture; check in game.	check
+ranking.table	ranking table	menu	のーまるげーむのらんきんぐだ!!			Literal: "It's the normal-game ranking!!" Header of the score table (RANK / SCORE / NAME are already English).	todo
+records.title	report card	menu	せいせきひょう			Literal: "Report card" (成績表). Header on each character's stats page, followed by a small flower/heart symbol and the character's name. The character list page uses せいせきひょうだよ (menu.records).	todo
+records.used	report card	menu	つかったかいすう			Literal: "Times used" (how often you played this character).	todo
+records.best	report card	menu	さいこうとくてん			Literal: "Best score" (最高得点).	todo
+records.stage	report card	menu	さいこうとうたつすてーじ			Literal: "Furthest stage reached" (最高到達ステージ).	todo
+records.stage_value	report card	menu	〇しゅうめ　〇すてーじまで			Literal: "Loop ○, up to stage ○" (しゅうめ = which time through the game). ○ are numbers filled in by the game.	todo
