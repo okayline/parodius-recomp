@@ -39,6 +39,7 @@
 #include "debug_cmds.h"
 #include "intro_text.h"
 #include "subtitles.h"
+#include "mod_runtime.h"
 #include "common_cpu_infra.h"
 #include "snes/cart.h"
 #include "snes/snes.h"
@@ -82,11 +83,6 @@ static void GameInitialize(void)
      * opens PLAYER SELECT / STAGE SELECT MODE (VER 6.0). In the original, L
      * clears the button history ($82:CA86) and the code contains L, so it can
      * never be completed; the change moves that to X. */
-    if (getenv("PARODIUS_TEST_STAGE_SELECT") && g_snes && g_snes->cart && g_snes->cart->rom &&
-        g_snes->cart->rom[0x4DC9] == 0x20) {
-        g_snes->cart->rom[0x4DC9] = 0x40;
-        fprintf(stderr, "[parodius] test: stage select enabled\n");
-    }
     IntroTextInit();
     SubtitlesInit();
     const char *table = getenv("PARODIUS_XLATE_TABLE");
@@ -138,8 +134,36 @@ static void TestRamDump(void)
     }
 }
 
+/* Cheats: switches on the launcher's Mods page (package parodius.cheats in
+ * mods/preloaded) or, for test runs, the PARODIUS_TEST_* environment
+ * variables. */
+static int s_cheat_stage_select, s_cheat_lives;
+static void CheatStageSelectOn(void) { s_cheat_stage_select = 1; }
+static void CheatLivesOn(void) { s_cheat_lives = 1; }
+static void CheatsReset(void) { s_cheat_stage_select = s_cheat_lives = 0; }
+SNES_MOD_CONSTRUCTOR(register_parodius_cheats)
+{
+    snes_mod_register_reset_callback(CheatsReset);
+    snes_mod_register_activation_plugin("parodius.stage_select", CheatStageSelectOn);
+    snes_mod_register_activation_plugin("parodius.infinite_lives", CheatLivesOn);
+}
+
 static void TestCheats(void)
 {
+    /* Hidden stage select (TCRF code 80CDC940): the character select screen
+     * takes Select, Select, Up, Up, Select, Select, R, L, R, L; starting then
+     * opens PLAYER SELECT / STAGE SELECT MODE (VER 6.0). In the original, L
+     * clears the button history ($82:CA86) and the code contains L, so it can
+     * never be completed; the change moves that to X. Undone when switched
+     * off. */
+    static int env_ss = -1;
+    if (env_ss < 0) env_ss = getenv("PARODIUS_TEST_STAGE_SELECT") != NULL;
+    if (g_snes && g_snes->cart && g_snes->cart->rom) {
+        uint8_t *b = &g_snes->cart->rom[0x4DC9];
+        const int want = s_cheat_stage_select || env_ss;
+        if (want && *b == 0x20) *b = 0x40;
+        else if (!want && *b == 0x40) *b = 0x20;
+    }
     if (s_test_trace < 0) s_test_trace = getenv("PARODIUS_TEST_TRACE") != NULL;
     if (s_test_trace && g_ppu && snes_frame_counter % 60 == 0)
         fprintf(stderr, "[trace] f=%d lives=%d/%d hs=%d,%d,%d vs=%d,%d,%d\n", snes_frame_counter,
@@ -147,7 +171,7 @@ static void TestCheats(void)
                 g_ppu->hScroll[2], g_ppu->vScroll[0], g_ppu->vScroll[1], g_ppu->vScroll[2]);
     TestRamDump();
     if (s_test_lives < 0) s_test_lives = getenv("PARODIUS_TEST_INFINITE_LIVES") != NULL;
-    if (!s_test_lives) return;
+    if (!s_test_lives && !s_cheat_lives) return;
     if (g_ram[0xAC] < 2) g_ram[0xAC] = 2;
     if (g_sram && g_sram_size > 0x1706 && g_sram[0x1706] < 2) g_sram[0x1706] = 2;
 }

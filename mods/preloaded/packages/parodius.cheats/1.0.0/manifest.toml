@@ -1,0 +1,35 @@
+format_version = 1
+id = "parodius.cheats"
+version = "1.0.0"
+name = "Cheats"
+author = "parodius-recomp"
+description = "Konami's hidden stage select and infinite lives. Both are off unless you switch them on."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "jikkyouoshaberiparodius-jpn"
+rom_sha256 = "6a2f280ed1ef5166d95e3b0eb1a6665564f7ddcfd3feaf53344a1268b54b85c6"
+
+[[feature]]
+id = "stage_select"
+name = "Stage select"
+description = "Konami's hidden debug menu. On the character select screen press Select, Select, Up, Up, Select, Select, R, L, R, L, then start the game: STAGE SELECT MODE opens. Use Left/Right to pick a stage."
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "stage_select"
+id = "parodius.stage_select"
+
+[[feature]]
+id = "infinite_lives"
+name = "Infinite lives"
+description = "You never run out of lives. (Invincibility: pause, then press A, Y, A, Y, A, R, L, R, L, R, X, B, X, B, X and unpause.)"
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "infinite_lives"
+id = "parodius.infinite_lives"
