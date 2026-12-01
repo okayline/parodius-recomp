@@ -678,3 +678,24 @@ buffer), the box is left out, since over black it was only a darker patch
 readability. The picture can change under a line that stays, so each frame
 a fingerprint of the black/not-black pixels under the box is compared and
 the caption redrawn when it changes.
+
+## The endings (Nov 30)
+
+One headless run per character (stage select to 08 MATURI, invincibility,
+the autopilot; about 8 minutes each, 6 at a time). The character grid on
+character select: Right moves along a row of 6, Down changes row (3 rows);
+two grid spots repeat a character, so 16 characters in all.
+
+Every character gets the same short scene before the staff credits: the
+character opens a sliding door, looking for the **phantom takoyaki**
+(幻のタコヤキ), and finds Mr. Glory (the black bomb from the opening) with
+the empty box. He says …… ごちそうさま ("thanks for the meal") and
+それじゃあ ("well, see ya"), and leaves. Only the character's own lines
+change: an opening line (radio talk for Vic Viper and Lord British, baby
+talk for Rupa and Upa, cat sounds for Ran and Mike, "Daddy!" for
+Takohiko, a made-up script for Doitsu and Soitsu), then usually あっ！？
+and えっ！？. All of them are in the sheet as ending.* rows. The credits
+and the closing "WE LOVE SHOOTING GAMES !" are already in English.
+
+Subtitles for the endings are not drawn yet: that needs fingerprints for
+each line, as for the opening.
