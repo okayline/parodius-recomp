@@ -165,6 +165,27 @@ static const SnesDesktopHostGame kGameHost = {
 #ifndef __ANDROID__
 #undef main   /* desktop: keep plain main() even if SDL_main.h remapped it */
 #endif
+#if defined(RECOMP_LAUNCHER) && !defined(__ANDROID__)
+#include <stdio.h>
+#include "host_paths.h"
+/* The launcher's first size: 900x700 instead of the framework's 1100x880
+ * (kura: as small as possible while it keeps two columns and the box art;
+ * smaller drops the box art, 780 wide goes to one scrolling column). The
+ * launcher keeps its size in launcher-window.ini beside config.ini, so this
+ * only writes the file when there is none: a size the player chose stays. */
+static void SeedLauncherWindowSize(void)
+{
+    char path[1024];
+    if (!snesrecomp_exe_dir_path("launcher-window.ini", path, sizeof path)) return;
+    FILE *f = fopen(path, "rb");
+    if (f) { fclose(f); return; }
+    if ((f = fopen(path, "wb"))) {
+        fputs("# Launcher dimensions in logical UI units.\nlogical_width=900\nlogical_height=700\n", f);
+        fclose(f);
+    }
+}
+#endif
+
 int main(int argc, char **argv)
 {
 #if defined(RECOMP_LAUNCHER) && !defined(__ANDROID__)
@@ -174,6 +195,7 @@ int main(int argc, char **argv)
      * (a ROM path, --no-launcher, the test harness) behaves as before. */
     static RecompLauncherCHostControls controls = { .hide_skip_launcher = 1 };
     recomp_launcher_set_host_controls(&controls);
+    SeedLauncherWindowSize();
     if (argc == 1) {
         static char *forced[3];
         forced[0] = argv[0];

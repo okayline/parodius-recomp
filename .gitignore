@@ -31,3 +31,4 @@
 
 # Box art (Konami's artwork): local only, staged into the build if present.
 /artwork/
+/launcher-window.ini
