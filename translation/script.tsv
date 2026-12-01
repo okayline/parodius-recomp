@@ -283,19 +283,19 @@ ending.bomb.1	ending	story	……　……	... ...		Shared, Mr. Glory (with his 
 ending.bomb.2	ending	story	……　ごちそうさま	...Thanks for the meal.		Shared, Mr. Glory. ごちそうさま is what you say after eating: he ate the phantom takoyaki.	draft
 ending.bomb.3	ending	story	それじゃあ	Well, see ya.		Shared, Mr. Glory, leaving. Same phrase as his intro exit line (Well then, see ya!).	draft
 ending.end	ending	story	えっ！？	Huh!?		Shared: most characters' last line as Mr. Glory leaves.	draft
-ending.pentarou	ending	story	おっ？　この中に　幻のタコヤキが！	Oh? The phantom takoyaki is in here!		Pentarou, at the door. 幻のタコヤキ = the phantom/legendary takoyaki (octopus balls) everyone was after. Then: あっ！？ / えっ！？ (shared).	draft
+ending.pentarou	ending	story	おっ？　この中に　幻のタコヤキが！	Oh? The "Phantom Takoyaki" is in here!		Pentarou, at the door. 幻のタコヤキ = the phantom/legendary takoyaki (octopus balls) everyone was after. Then: あっ！？ / えっ！？ (shared).	draft
 ending.lordb.1	ending	story	報告します	Reporting in.		Lord British (LORD-B), formal military radio talk. Then ending.lordb.2.	draft
-ending.lordb.2	ending	story	幻のタコヤキを　発見しました	I have located the phantom takoyaki.		Lord British, formal. Then あっ！？ / えっ！？ (shared).	draft
+ending.lordb.2	ending	story	幻のタコヤキを　発見しました	I have located the "Phantom Takoyaki."		Lord British, formal. Then あっ！？ / えっ！？ (shared).	draft
 ending.vicviper.1	ending	story	こちらビックバイパー	This is Vic Viper.		Vic Viper, radio call. Then ending.vicviper.2 (same as Lord British's line 2).	draft
-ending.vicviper.2	ending	story	幻のタコヤキを　発見しました	I have located the phantom takoyaki.		Vic Viper, formal. Then あっ！？ / えっ！？ (shared).	draft
-ending.memim	ending	story	やっと幻のタコヤキを　見つけました！	At last, I've found the phantom takoyaki!		Memim (polite form). Then あっ！？ / えっ！？ (shared).	draft
-ending.sue	ending	story	やっと幻のタコヤキを　見つけたわ！	At last, I found the phantom takoyaki!		Sue (feminine casual わ). Then あっ！？ / えっ！？ (shared).	draft
-ending.belial	ending	story	ついに幻のタコヤキを　見つけたわ！	Finally, the phantom takoyaki is mine!		Belial (feminine わ). Then あっ！？ / えっ！？ (shared).	draft
-ending.twinbee	ending	story	やったあ！　この中に　幻のタコヤキが！	Yay! The phantom takoyaki is in here!		TwinBee. Then あっ！？ / えっ！？ (shared).	draft
-ending.winbee	ending	story	やったわ！　この中に　幻のタコヤキが！	I did it! The phantom takoyaki is in here!		WinBee (feminine わ). Then あっ！？ / えっ！？ (shared).	draft
-ending.hanako	ending	story	ここに幻のタコヤキが　あるのね	So this is where the phantom takoyaki is...		Hanako. Then あっ！？ / えっ！？ (shared).	draft
+ending.vicviper.2	ending	story	幻のタコヤキを　発見しました	I have located the "Phantom Takoyaki."		Vic Viper, formal. Then あっ！？ / えっ！？ (shared).	draft
+ending.memim	ending	story	やっと幻のタコヤキを　見つけました！	At last, I've found the "Phantom Takoyaki!"		Memim (polite form). Then あっ！？ / えっ！？ (shared).	draft
+ending.sue	ending	story	やっと幻のタコヤキを　見つけたわ！	At last, I've found the "Phantom Takoyaki!"		Sue (feminine casual わ). Then あっ！？ / えっ！？ (shared).	draft
+ending.belial	ending	story	ついに幻のタコヤキを　見つけたわ！	Finally, the "Phantom Takoyaki" is mine!		Belial (feminine わ). Then あっ！？ / えっ！？ (shared).	draft
+ending.twinbee	ending	story	やったあ！　この中に　幻のタコヤキが！	Yay! The "Phantom Takoyaki" is in here!		TwinBee. Then あっ！？ / えっ！？ (shared).	draft
+ending.winbee	ending	story	やったわ！　この中に　幻のタコヤキが！	I did it! The "Phantom Takoyaki" is in here!		WinBee (feminine わ). Then あっ！？ / えっ！？ (shared).	draft
+ending.hanako	ending	story	ここに幻のタコヤキが　あるのね	So this is where the "Phantom Takoyaki" is...		Hanako. Then あっ！？ / えっ！？ (shared).	draft
 ending.takohiko.1	ending	story	とーちゃん！	Daddy!		Takohiko (the little octopus) calls his dad, Takosuke. The joke: takoyaki are octopus balls. Then ending.takohiko.2.	draft
-ending.takohiko.2	ending	story	幻のタコヤキが　この中に！	The phantom takoyaki's in here!		Takohiko. Then あっ！？ / えっ！？ (shared).	draft
+ending.takohiko.2	ending	story	幻のタコヤキが　この中に！	The Phantom Takoyaki's in here!		Takohiko. Then あっ！？ / えっ！？ (shared).	draft
 ending.rupa.1	ending	story	ばぶぶ～	Babuu~		Rupa, a baby: only baby talk (ばぶ = goo-goo).	draft
 ending.rupa.2	ending	story	ぶっ！？	Bu!?		Rupa, at the door (instead of あっ！？).	draft
 ending.rupa.3	ending	story	ばぶっ！？	Babu!?		Rupa, at the end (instead of えっ！？).	draft
