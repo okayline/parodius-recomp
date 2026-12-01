@@ -25,7 +25,7 @@ perfect sound and no slowdown. Two-player mode and continues work.
 
 ## Download
 
-Windows builds are on the [Releases](https://github.com/okayline/parodius-recomp/releases)
+Windows builds are on the [Releases](https://github.com/parodius-project/parodius-recomp/releases)
 page. Unzip, run `JikkyouOshaberiParodiusSNESRecomp.exe` and point it to
 your copy of the game the first time. Windows may warn about an unknown
 publisher (the build isn't signed): choose **More info → Run anyway**. What we have

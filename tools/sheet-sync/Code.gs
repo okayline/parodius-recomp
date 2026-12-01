@@ -4,16 +4,16 @@
  * Lives in the "Parodius translation" Google Sheet (Extensions > Apps Script).
  * Every 5 minutes, and from the "Parodius" menu, it turns the "script" tab
  * into translation/script.tsv (same format as tools/sheet_to_tsv.py) and
- * commits it to okayline/parodius-recomp, only when something changed.
+ * commits it to parodius-project/parodius-recomp, only when something changed.
  * The sheet is the master copy: edits made to script.tsv in the repository
  * are overwritten by the next sync.
  *
  * Setup (once): see translation/README.md, "Automatic sync".
  *   Project Settings > Script properties: GITHUB_TOKEN = a fine-grained token
- *   for okayline/parodius-recomp only, with Contents: Read and write.
+ *   for parodius-project/parodius-recomp only, with Contents: Read and write.
  *   Then run installTrigger() once from the editor and allow access.
  */
-const REPO = 'okayline/parodius-recomp';
+const REPO = 'parodius-project/parodius-recomp';
 const BRANCH = 'main';
 const PATH = 'translation/script.tsv';
 const TAB = 'script';

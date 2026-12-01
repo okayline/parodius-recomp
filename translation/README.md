@@ -59,7 +59,7 @@ Setup, once:
 
 1. **GitHub token.** github.com > Settings > Developer settings > Personal
    access tokens > Fine-grained tokens > Generate new token. Repository
-   access: *Only select repositories* > `okayline/parodius-recomp`.
+   access: *Only select repositories* > `parodius-project/parodius-recomp`.
    Permissions: *Contents: Read and write* (nothing else). Pick an
    expiry date; copy the token.
 2. **Script.** In the sheet: Extensions > Apps Script. Replace the editor's
