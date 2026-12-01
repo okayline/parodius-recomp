@@ -716,5 +716,11 @@ front of the ship. Not translated yet. What is known:
   pointer table is in ROM around file offset `$1A0E7`: 3-byte pointers to
   each clip's length word (banks `$20-3F` = file `$200000+`, banks
   `$A0-BF` = file `$100000+`); clip 226 is the entry at `$1A31B`.
+- The "Chatting Parodius Live!" patch translated the megaphone phrases, so
+  its changed areas should hold the English word graphics. Its big changed
+  areas are compressed (LZSS, see above). A first Python decoder from the
+  `80:EF0C` disassembly is in `~/decomp/megaphone/lz.py` (on Rumi, not in
+  the repo): it runs but its output does not look like tiles yet (check the
+  window start and the `$A0-$BF` pair order against the real decompressor).
 - Plan: redraw the word sprites in English in the same tile space (the
   hit box is separate from the picture, so gameplay does not change).
