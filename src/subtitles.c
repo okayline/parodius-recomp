@@ -625,6 +625,8 @@ static int ScreenVisible(void)
  * is recognised by its first stats line instead (BG1 rows 10-11,
  * つかったかいすう). Lines in rows 10-11, 16-17, 22-23; English under each. */
 #define RECORDPAGE_FP 0xf1feaf656f3f69b4ull
+/* The title screen: BG1 rows 10-12 run through the logo. */
+#define TITLELOGO_FP 0x02a0105f092c97f8ull
 
 static int TitleScreens(uint64_t fp_title)
 {
@@ -878,6 +880,16 @@ static int ContinueScreen(void)
  * whether its newest line has fully faded in yet. */
 static int s_group[4], s_ngroup, s_peaked;
 
+/* The game's name in English, in the cloud strip above the logo (kura
+ * picked the top over the gap above PRESS START). */
+static int TitleLogo(uint64_t fp)
+{
+    if (fp != TITLELOGO_FP) return 0;
+    const MenuLabel l[] = { { "title.name", FIELD_W / 2, 0, 8, 1, WHITE } };
+    ShowMenu(-12, 0, l, 1);
+    return 1;
+}
+
 void SubtitlesAfterFrame(void)
 {
     if (!s_loaded || !g_ppu) return;
@@ -889,7 +901,8 @@ void SubtitlesAfterFrame(void)
     const int layers = g_ppu->screenEnabled[0] | g_ppu->screenEnabled[1];
     if (ContinueScreen() || MainMenuScreen(layers) ||
         (ScreenVisible() && (layers & 1) && TitleScreens(Bg1RowsFingerprint(1, 3))) ||
-        (ScreenVisible() && (layers & 1) && RecordPage(Bg1RowsFingerprint(10, 12))) ||
+        (ScreenVisible() && (layers & 1) && (RecordPage(Bg1RowsFingerprint(10, 12)) ||
+                                              TitleLogo(Bg1RowsFingerprint(10, 12)))) ||
         (ScreenVisible() && (layers & 0x10) && StageStartScreen())) {
         s_ngroup = 0;
         return;
