@@ -175,29 +175,29 @@ voice.125	announcer	voice				voice_125.wav (1.38 s)	todo
 voice.126	announcer	voice				voice_126.wav (1.2 s)	todo
 voice.127	announcer	voice				voice_127.wav (1.17 s)	todo
 voice.128	announcer	voice				voice_128.wav (1.1 s)	todo
-voice.129	announcer	voice				voice_129.wav (1.49 s)	todo
+voice.129	announcer	voice	They're coming from below!			voice_129.wav (1.49 s)	todo
 voice.130	announcer	voice				voice_130.wav (0.78 s)	todo
 voice.131	announcer	voice				voice_131.wav (0.6 s). Heard: stage 1 play (deaths, power-ups?).	todo
 voice.132	announcer	voice				voice_132.wav (1.66 s)	todo
 voice.133	announcer	voice				voice_133.wav (0.9 s)	todo
 voice.134	announcer	voice				voice_134.wav (0.97 s)	todo
-voice.135	announcer	voice				voice_135.wav (1.18 s)	todo
-voice.136	announcer	voice				voice_136.wav (0.86 s)	todo
+voice.135	announcer	voice	They're comin' from behind!			voice_135.wav (1.18 s)	todo
+voice.136	announcer	voice	It's Takotsubo! 			voice_136.wav (0.86 s)	todo
 voice.137	announcer	voice				voice_137.wav (1.74 s)	todo
 voice.138	announcer	voice				voice_138.wav (0.99 s)	todo
-voice.139	announcer	voice				voice_139.wav (1.73 s)	todo
+voice.139	announcer	voice	Today's Highlight!			voice_139.wav (1.73 s)	todo
 voice.140	announcer	voice				voice_140.wav (1.3 s)	todo
-voice.141	announcer	voice				voice_141.wav (1.19 s)	todo
+voice.141	announcer	voice	Ah it got away!			voice_141.wav (1.19 s)	todo
 voice.142	announcer	voice				voice_142.wav (0.72 s)	todo
-voice.143	announcer	voice				voice_143.wav (0.74 s)	todo
-voice.144	announcer	voice				voice_144.wav (1.38 s)	todo
+voice.143	announcer	voice	The final blow!			voice_143.wav (0.74 s)	todo
+voice.144	announcer	voice	It's a furious attack!			voice_144.wav (1.38 s)	todo
 voice.145	announcer	voice				voice_145.wav (1.18 s)	todo
 voice.146	announcer	voice				voice_146.wav (1.8 s)	todo
-voice.147	announcer	voice				voice_147.wav (0.8 s)	todo
+voice.147	announcer	voice	Doin' good!			voice_147.wav (0.8 s)	todo
 voice.148	announcer	voice				voice_148.wav (1.73 s)	todo
 voice.149	announcer	voice				voice_149.wav (1.6 s)	todo
-voice.150	announcer	voice				voice_150.wav (1.58 s)	todo
-voice.151	announcer	voice				voice_151.wav (1.5 s)	todo
+voice.150	announcer	voice	Now! Use the Super Bomb!			voice_150.wav (1.58 s)	todo
+voice.151	announcer	voice	Got a high score			voice_151.wav (1.5 s)	todo
 voice.152	announcer	voice				voice_152.wav (0.54 s)	todo
 voice.153	announcer	voice				voice_153.wav (0.7 s)	todo
 voice.154	announcer	voice				voice_154.wav (0.91 s)	todo
