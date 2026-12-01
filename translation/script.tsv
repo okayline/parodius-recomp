@@ -122,31 +122,31 @@ voice.072	announcer	voice	Barrier			voice_072.wav (0.68 s)	todo
 voice.073	announcer	voice				voice_073.wav (1.06 s). Heard: stage 1 play (deaths, power-ups?).	todo
 voice.074	announcer	voice				voice_074.wav (1.12 s). Heard: opening story, during intro.01.	todo
 voice.075	announcer	voice				voice_075.wav (0.7 s). Heard: opening story, during intro.01.	todo
-voice.076	announcer	voice				voice_076.wav (1.56 s)	todo
-voice.077	announcer	voice				voice_077.wav (1.16 s). Heard: setup / stage select menus.	todo
+voice.076	announcer	voice	who farted?			voice_076.wav (1.56 s)	todo
+voice.077	announcer	voice	Sorry to keep you waiting			voice_077.wav (1.16 s). Heard: setup / stage select menus.	todo
 voice.078	announcer	voice				voice_078.wav (0.66 s). Heard: opening story, during intro.04.	todo
-voice.079	announcer	voice				voice_079.wav (1.79 s)	todo
+voice.079	announcer	voice	"Omae wa mou shindeiru"			voice_079.wav (1.79 s)	todo
 voice.080	announcer	voice				voice_080.wav (0.98 s)	todo
-voice.081	announcer	voice				voice_081.wav (0.79 s)	todo
+voice.081	announcer	voice	OK!			voice_081.wav (0.79 s)	todo
 voice.082	announcer	voice				voice_082.wav (1.06 s). Heard: opening story, during intro.05.	todo
-voice.083	announcer	voice				voice_083.wav (1.37 s)	todo
-voice.084	announcer	voice				voice_084.wav (0.97 s)	todo
+voice.083	announcer	voice	Scary!!			voice_083.wav (1.37 s)	todo
+voice.084	announcer	voice	"Octopus trap!"			voice_084.wav (0.97 s)	todo
 voice.085	announcer	voice				voice_085.wav (1.99 s). Heard: opening story, during intro.09; stage 1 start; stage 1 play (deaths, power-ups?).	todo
-voice.086	announcer	voice				voice_086.wav (1.11 s)	todo
-voice.087	announcer	voice				voice_087.wav (0.83 s)	todo
+voice.086	announcer	voice	What the..			voice_086.wav (1.11 s)	todo
+voice.087	announcer	voice	Hey!			voice_087.wav (0.83 s)	todo
 voice.088	announcer	voice				voice_088.wav (1.09 s)	todo
 voice.089	announcer	voice				voice_089.wav (1.44 s). Heard: opening story, during intro.03.	todo
-voice.090	announcer	voice				voice_090.wav (1.43 s)	todo
-voice.091	announcer	voice				voice_091.wav (1.84 s)	todo
-voice.092	announcer	voice				voice_092.wav (1.16 s)	todo
-voice.093	announcer	voice				voice_093.wav (1.45 s)	todo
+voice.090	announcer	voice	Hey brother, over this way			voice_090.wav (1.43 s)	todo
+voice.091	announcer	voice	I wonder what's next?			voice_091.wav (1.84 s)	todo
+voice.092	announcer	voice	What why!			voice_092.wav (1.16 s)	todo
+voice.093	announcer	voice	Bye-bye see you!			voice_093.wav (1.45 s)	todo
 voice.094	announcer	voice				voice_094.wav (0.92 s)	todo
 voice.095	announcer	voice				voice_095.wav (1.35 s)	todo
 voice.096	announcer	voice				voice_096.wav (0.44 s)	todo
-voice.097	announcer	voice				voice_097.wav (1.17 s)	todo
+voice.097	announcer	voice	Good job making it this far!			voice_097.wav (1.17 s)	todo
 voice.098	announcer	voice				voice_098.wav (1.15 s). Heard: opening story, during intro.19.	todo
-voice.099	announcer	voice				voice_099.wav (0.98 s)	todo
-voice.100	announcer	voice				voice_100.wav (0.71 s)	todo
+voice.099	announcer	voice	Take it!			voice_099.wav (0.98 s)	todo
+voice.100	announcer	voice	What!			voice_100.wav (0.71 s)	todo
 voice.101	announcer	voice				voice_101.wav (1.03 s)	todo
 voice.102	announcer	voice				voice_102.wav (1.03 s)	todo
 voice.103	announcer	voice				voice_103.wav (1.41 s)	todo
