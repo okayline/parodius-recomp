@@ -425,8 +425,13 @@ static void Draw(const char *text, int top, const Scribble *sc, const char *spli
         if (sc->scribble >= 2 && sc->above && sc->above[0]) {
             const char *end = sc->above + strlen(sc->above);
             const int aw = RunWidth(sc->above, end);
-            DrawRun(w, mx + (mw - aw) / 2, y0 - LINE_H + 3, sc->above, end,
-                    Scaled(0xF8D800, k), Scaled(0x704000, k));
+            /* kura's colours: orange inside, the Japanese タコ's lemon
+             * yellow as the outline, and a 1-pixel purple drop shadow to the
+             * lower right (the word drawn once in purple, offset, below). */
+            const int ax = mx + (mw - aw) / 2, ay = y0 - LINE_H + 3;
+            const uint32_t purple = Scaled(0x311884, k);
+            DrawRun(w, ax + 1, ay + 1, sc->above, end, purple, purple);
+            DrawRun(w, ax, ay, sc->above, end, Scaled(0xFF9A30, k), Scaled(0xF7F729, k));
         }
     }
     /* The fade, as opacity (see-through rather than dark over a picture):
