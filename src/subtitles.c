@@ -74,6 +74,36 @@ static const struct { uint64_t fp; const char *id; uint8_t src, top; const char 
     { 0x953ce4d7494fcf41ull, "intro.17", SRC_BG3, 0 },
     { 0x8202a1bc1290b38full, "intro.18", SRC_BG3, 0 },
     { 0xb06e2f8c57f1869eull, "intro.19", SRC_BG3, 0 },
+    /* The endings (one shared scene; see NOTES). The Japanese sits under and
+     * over the bottom of the picture, so the English goes at the top. Lines
+     * two characters share have one fingerprint and one row: Vic Viper's
+     * second line is Lord British's, Upa's are Rupa's 3 and 2, Mike's are
+     * Ran's 3 and 2. The dots-only lines get no subtitle. Doitsu and Soitsu
+     * speak a made-up script, left as it is. */
+    { 0xff603f2e4159e25eull, "ending.door", SRC_BG3, 1 },
+    { 0x4d6c814ec72920efull, "ending.bomb.2", SRC_BG3, 1 },
+    { 0x75686c77b609556aull, "ending.bomb.3", SRC_BG3, 1 },
+    { 0xb0d4e9cee3465a2eull, "ending.end", SRC_BG3, 1 },
+    { 0x1bfa2ebf7bee3de5ull, "ending.pentarou", SRC_BG3, 1 },
+    { 0xc67837f118173f80ull, "ending.lordb.1", SRC_BG3, 1 },
+    { 0xf60228b2fe3f6521ull, "ending.lordb.2", SRC_BG3, 1 },
+    { 0x86e9c511948edf17ull, "ending.vicviper.1", SRC_BG3, 1 },
+    { 0x9f2e692e43cac218ull, "ending.memim", SRC_BG3, 1 },
+    { 0x2d5158c19537dddeull, "ending.sue", SRC_BG3, 1 },
+    { 0x7afb2a2a70b2be2cull, "ending.belial", SRC_BG3, 1 },
+    { 0x60865ac3cc262acdull, "ending.twinbee", SRC_BG3, 1 },
+    { 0x3c048c480ed9a802ull, "ending.winbee", SRC_BG3, 1 },
+    { 0x83ef255379eb771aull, "ending.hanako", SRC_BG3, 1 },
+    { 0x804af56dccf38c2full, "ending.takohiko.1", SRC_BG3, 1 },
+    { 0xe4f23ef9808f1ccfull, "ending.takohiko.2", SRC_BG3, 1 },
+    { 0xc64b1a50cd400237ull, "ending.rupa.1", SRC_BG3, 1 },
+    { 0x5a94b17aa3662f7full, "ending.rupa.2", SRC_BG3, 1 },
+    { 0x664232c8604465c0ull, "ending.rupa.3", SRC_BG3, 1 },
+    { 0x6a4d0cbc986fa470ull, "ending.upa.1", SRC_BG3, 1 },
+    { 0x3b8bdabcdda26921ull, "ending.ran.1", SRC_BG3, 1 },
+    { 0x461ce074c480c952ull, "ending.ran.2", SRC_BG3, 1 },
+    { 0x06769e81b85a08fdull, "ending.ran.3", SRC_BG3, 1 },
+    { 0xb8b567f259af1ae6ull, "ending.mike.1", SRC_BG3, 1 },
 };
 #define N_LINES (sizeof kLines / sizeof kLines[0])
 

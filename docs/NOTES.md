@@ -697,5 +697,10 @@ Takohiko, a made-up script for Doitsu and Soitsu), then usually あっ！？
 and えっ！？. All of them are in the sheet as ending.* rows. The credits
 and the closing "WE LOVE SHOOTING GAMES !" are already in English.
 
-Subtitles for the endings are not drawn yet: that needs fingerprints for
-each line, as for the opening.
+**Ending subtitles (Dec 1):** every ending line is BG3 text, shown alone
+between black gaps, so the opening's BG3 fingerprints work as they are
+(16 traced runs, `PARODIUS_TEXT_TRACE=1`). Shared lines have the same
+fingerprint in every run. Lines that two characters share have one
+fingerprint: Vic Viper's second line is Lord British's, Upa's lines are
+Rupa's 3 and 2 (in that order), Mike's are Ran's 3 and 2. The English goes
+at the top, above the picture.
