@@ -103,6 +103,22 @@ Launcher → Settings → Shader offers optional shaders; the default is none
 **Crisp (sharp bilinear)** by Themaister (public domain) and **Sharpen
 (adaptive)** by bacondither (BSD 2-clause). Details in `assets/shaders/_passes/README.md`.
 
+## Acknowledgements
+
+**"Chatting Parodius Live!"**, the English translation patch for the
+original cartridge game by **Reld** (original hacking), **Onoreto**
+(original translation) and **advancedpillow** (production), released in
+2023: [romhack.ing entry](https://www.romhack.ing/database/content/entry/yNNw5JQBNs8FWu0CCo2Y/jikkyou-oshaberi-parodius-english-translation).
+Running their patch inside this port, and switching its changes off one at a
+time, is how we learned where the game keeps its text: that the opening
+story lines are pre-drawn pictures rather than text, and how the game's
+script system works (see `docs/NOTES.md`). Their patch also makes the same
+small code change that gets the stage select cheat working, which confirmed
+ours. The subtitles here are our own translation, written fresh in our
+sheet; nothing from their patch is included in this repository or the
+downloads. If you want the whole game in English on original hardware or an
+emulator, their patch is the place to go.
+
 ## License
 
 This project's own source is under the license in `LICENSE`. The framework
