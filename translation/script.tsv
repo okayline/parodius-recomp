@@ -205,34 +205,34 @@ voice.155	announcer	voice				voice_155.wav (1.27 s)	todo
 voice.156	announcer	voice				voice_156.wav (2.07 s)	todo
 voice.157	announcer	voice				voice_157.wav (0.99 s)	todo
 voice.158	announcer	voice				voice_158.wav (1.64 s)	todo
-voice.159	announcer	voice				voice_159.wav (1.38 s)	todo
-voice.160	announcer	voice				voice_160.wav (1.26 s)	todo
-voice.161	announcer	voice				voice_161.wav (1.21 s). Heard: stage 1 play (deaths, power-ups?).	todo
+voice.159	announcer	voice	You're givin' up early?			voice_159.wav (1.38 s)	todo
+voice.160	announcer	voice	They comin' from above!			voice_160.wav (1.26 s)	todo
+voice.161	announcer	voice	They're comin in fast			voice_161.wav (1.21 s). Heard: stage 1 play (deaths, power-ups?).	todo
 voice.162	announcer	voice				voice_162.wav (0.3 s)	todo
 voice.163	announcer	voice				voice_163.wav (1.17 s)	todo
-voice.164	announcer	voice				voice_164.wav (0.78 s). Heard: stage 1 play (deaths, power-ups?).	todo
+voice.164	announcer	voice	Lucky!			voice_164.wav (0.78 s). Heard: stage 1 play (deaths, power-ups?).	todo
 voice.165	announcer	voice				voice_165.wav (1.65 s)	todo
-voice.166	announcer	voice				voice_166.wav (0.88 s)	todo
+voice.166	announcer	voice	Get outta there!			voice_166.wav (0.88 s)	todo
 voice.167	announcer	voice				voice_167.wav (1.98 s)	todo
 voice.168	announcer	voice				voice_168.wav (0.48 s)	todo
 voice.169	announcer	voice				voice_169.wav (1.6 s). Heard: setup / stage select menus.	todo
-voice.170	announcer	voice				voice_170.wav (1.56 s)	todo
-voice.171	announcer	voice				voice_171.wav (0.66 s)	todo
+voice.170	announcer	voice	This is good timing			voice_170.wav (1.56 s)	todo
+voice.171	announcer	voice	That's all!			voice_171.wav (0.66 s)	todo
 voice.172	announcer	voice				voice_172.wav (1.02 s)	todo
-voice.173	announcer	voice				voice_173.wav (1.46 s)	todo
+voice.173	announcer	voice	What was that??			voice_173.wav (1.46 s)	todo
 voice.174	announcer	voice				voice_174.wav (0.93 s)	todo
 voice.175	announcer	voice				voice_175.wav (1.12 s)	todo
-voice.176	announcer	voice				voice_176.wav (1.36 s)	todo
+voice.176	announcer	voice	To all the high school girls			voice_176.wav (1.36 s)	todo
 voice.177	announcer	voice				voice_177.wav (1.71 s)	todo
 voice.178	announcer	voice				voice_178.wav (1.07 s)	todo
 voice.179	announcer	voice				voice_179.wav (0.5 s). Heard: opening story, during intro.15.	todo
 voice.180	announcer	voice				voice_180.wav (0.9 s). Heard: opening story, during intro.13.	todo
-voice.181	announcer	voice				voice_181.wav (1.07 s)	todo
+voice.181	announcer	voice	Looking good			voice_181.wav (1.07 s)	todo
 voice.182	announcer	voice				voice_182.wav (0.58 s)	todo
-voice.183	announcer	voice				voice_183.wav (1.07 s)	todo
-voice.184	announcer	voice				voice_184.wav (1.5 s)	todo
+voice.183	announcer	voice	It's a bomb			voice_183.wav (1.07 s)	todo
+voice.184	announcer	voice	Speed over			voice_184.wav (1.5 s)	todo
 voice.185	announcer	voice				voice_185.wav (0.99 s). Heard: setup / stage select menus; stage 1 play (deaths, power-ups?).	todo
-voice.186	announcer	voice				voice_186.wav (1.24 s)	todo
+voice.186	announcer	voice	Wait for the bell			voice_186.wav (1.24 s)	todo
 voice.187	announcer	voice				voice_187.wav (1.39 s). Heard: opening story, during intro.15.	todo
 voice.188	announcer	voice				voice_188.wav (1.37 s)	todo
 voice.189	announcer	voice				voice_189.wav (1.6 s)	todo
@@ -240,23 +240,23 @@ voice.190	announcer	voice				voice_190.wav (0.99 s). Heard: opening story, durin
 voice.191	announcer	voice				voice_191.wav (1.76 s). Heard: opening story, during intro.10.	todo
 voice.192	announcer	voice				voice_192.wav (0.88 s). Heard: opening story, during intro.14.	todo
 voice.193	announcer	voice				voice_193.wav (0.98 s). Heard: opening story, during intro.07.	todo
-voice.194	announcer	voice				voice_194.wav (1.81 s)	todo
-voice.195	announcer	voice				voice_195.wav (1.98 s)	todo
+voice.194	announcer	voice	See you next week!  Bye!			voice_194.wav (1.81 s)	todo
+voice.195	announcer	voice	Well you're persistent aren't you?			voice_195.wav (1.98 s)	todo
 voice.196	announcer	voice				voice_196.wav (1.03 s)	todo
 voice.197	announcer	voice				voice_197.wav (0.54 s). Heard: opening story, during intro.08.	todo
 voice.198	announcer	voice				voice_198.wav (1.59 s)	todo
 voice.199	announcer	voice				voice_199.wav (1.23 s). Heard: title screen.	todo
-voice.200	announcer	voice				voice_200.wav (1.47 s)	todo
+voice.200	announcer	voice	Watch out!			voice_200.wav (1.47 s)	todo
 voice.201	announcer	voice				voice_201.wav (0.76 s)	todo
 voice.202	announcer	voice				voice_202.wav (1.14 s)	todo
 voice.203	announcer	voice				voice_203.wav (0.51 s)	todo
 voice.204	announcer	voice				voice_204.wav (1.51 s)	todo
-voice.205	announcer	voice				voice_205.wav (0.98 s)	todo
-voice.206	announcer	voice				voice_206.wav (1.42 s)	todo
+voice.205	announcer	voice	Nice!			voice_205.wav (0.98 s)	todo
+voice.206	announcer	voice	Still got a long ways to go from here			voice_206.wav (1.42 s)	todo
 voice.207	announcer	voice				voice_207.wav (0.73 s). Heard: opening story, during intro.19.	todo
 voice.208	announcer	voice				voice_208.wav (1.16 s)	todo
 voice.209	announcer	voice				voice_209.wav (0.87 s). Heard: opening story, during intro.18.	todo
-voice.210	announcer	voice				voice_210.wav (1.02 s)	todo
+voice.210	announcer	voice	Oh there's a bell!			voice_210.wav (1.02 s)	todo
 voice.211	announcer	voice				voice_211.wav (1.77 s). Heard: opening story, during intro.17.	todo
 voice.212	announcer	voice				voice_212.wav (1.68 s). Heard: opening story, during intro.19.	todo
 voice.213	announcer	voice				voice_213.wav (1.02 s)	todo
