@@ -1,12 +1,8 @@
 # Jikkyou Oshaberi Parodius Recomp
 
-<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
-
 A native recompilation of **Jikkyou Oshaberi Parodius** (JPN), built on
 [snesrecomp](https://github.com/RetroPortingToolKit/snesrecomp).
 
-| | |
-|---|---|
 | ![Title screen](docs/screenshots/title.png) | ![Opening story with English subtitles](docs/screenshots/opening-subtitles.png) |
 | ![Main menu with English subtitles](docs/screenshots/main-menu.png) | ![Mr. Glory with an English subtitle](docs/screenshots/mr-glory.png) |
 | ![Character select](docs/screenshots/character-select.png) | ![Stage 1](docs/screenshots/stage1.png) |
@@ -24,7 +20,7 @@ commentary, ported to run natively, with English subtitles.
 **Playable from start to the ending** (v1.5.0, Dec 1, 2026): all eight
 stages, every boss, all 16 characters' endings, the credits and the second
 loop, with no crashes or freezes in testing, and the Windows build has been
-played with perfect sound and no slowdown. Two-player mode and continues
+played with accurate sound and no slowdown. Two-player mode and continues
 work.
 
 **English subtitles** (launcher → Mods → Translation) cover the opening
@@ -40,6 +36,8 @@ your copy of the game the first time. Windows may warn about an unknown
 publisher (the build isn't signed): choose **More info → Run anyway**. What we have
 learned: [docs/NOTES.md](docs/NOTES.md). English translation:
 [translation/](translation/).
+
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
 ## Supported version
 
