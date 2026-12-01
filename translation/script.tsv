@@ -71,26 +71,26 @@ voice.021	announcer	voice				voice_021.wav (1.12 s). Heard: character select.	to
 voice.022	announcer	voice	This is bad!			voice_022.wav (0.7 s)	todo
 voice.023	announcer	voice	That's a big one			voice_023.wav (1.45 s)	todo
 voice.024	announcer	voice				voice_024.wav (0.52 s)	todo
-voice.025	announcer	voice				voice_025.wav (1.13 s)	todo
-voice.026	announcer	voice				voice_026.wav (0.86 s)	todo
-voice.027	announcer	voice				voice_027.wav (0.84 s)	todo
-voice.028	announcer	voice				voice_028.wav (0.77 s)	todo
-voice.029	announcer	voice				voice_029.wav (1.22 s)	todo
-voice.030	announcer	voice				voice_030.wav (1.51 s). Heard: title screen; setup / stage select menus.	todo
-voice.031	announcer	voice				voice_031.wav (1.18 s)	todo
+voice.025	announcer	voice	Getting exciting now			voice_025.wav (1.13 s)	todo
+voice.026	announcer	voice	What happened			voice_026.wav (0.86 s)	todo
+voice.027	announcer	voice	"Force field!"			voice_027.wav (0.84 s)	todo
+voice.028	announcer	voice	Yay			voice_028.wav (0.77 s)	todo
+voice.029	announcer	voice	Excuse me!			voice_029.wav (1.22 s)	todo
+voice.030	announcer	voice	Let's go get 'em!			voice_030.wav (1.51 s). Heard: title screen; setup / stage select menus.	todo
+voice.031	announcer	voice	Goin' a little fast there, buddy?			voice_031.wav (1.18 s)	todo
 voice.032	announcer	voice				voice_032.wav (1.92 s)	todo
-voice.033	announcer	voice				voice_033.wav (0.54 s)	todo
+voice.033	announcer	voice	Play!			voice_033.wav (0.54 s)	todo
 voice.034	announcer	voice				voice_034.wav (0.46 s)	todo
-voice.035	announcer	voice				voice_035.wav (1.35 s)	todo
-voice.036	announcer	voice				voice_036.wav (1.07 s)	todo
-voice.037	announcer	voice				voice_037.wav (1.35 s)	todo
+voice.035	announcer	voice	Welcome Mr. Hentai			voice_035.wav (1.35 s)	todo
+voice.036	announcer	voice	They're coming from behind!			voice_036.wav (1.07 s)	todo
+voice.037	announcer	voice	Today's climax!			voice_037.wav (1.35 s)	todo
 voice.038	announcer	voice				voice_038.wav (1.12 s)	todo
-voice.039	announcer	voice				voice_039.wav (0.68 s)	todo
+voice.039	announcer	voice	"Speed up!"			voice_039.wav (0.68 s)	todo
 voice.040	announcer	voice				voice_040.wav (0.3 s)	todo
-voice.041	announcer	voice				voice_041.wav (0.69 s)	todo
+voice.041	announcer	voice	Who dat			voice_041.wav (0.69 s)	todo
 voice.042	announcer	voice				voice_042.wav (0.98 s)	todo
-voice.043	announcer	voice				voice_043.wav (1.0 s)	todo
-voice.044	announcer	voice				voice_044.wav (1.57 s)	todo
+voice.043	announcer	voice	"Reload"			voice_043.wav (1.0 s)	todo
+voice.044	announcer	voice	Great technique!			voice_044.wav (1.57 s)	todo
 voice.045	announcer	voice				voice_045.wav (1.14 s)	todo
 voice.046	announcer	voice				voice_046.wav (1.27 s)	todo
 voice.047	announcer	voice				voice_047.wav (0.54 s). Heard: opening story, during intro.19.	todo
