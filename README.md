@@ -14,10 +14,7 @@ Konami's 1995 Parodius for the Super Famicom, with live ("jikkyou")
 commentary, ported to run natively, with an English translation planned.
 
 > **This project does not include any game assets. Please provide your own
-> copy of the game.** No graphics, music, sound or other game data are
-> distributed in this repository or in releases (apart from the few
-> screenshots in this README); the game reads them from your copy when it
-> runs.
+> copy of the game.**
 
 ## Status
 
