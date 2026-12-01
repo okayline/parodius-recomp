@@ -323,6 +323,30 @@ static uint32_t Scaled(uint32_t rgb, unsigned k)
  * it in yellow, as the game does to 人 with タコ. */
 typedef struct { const char *mark_from, *mark_to, *above; int scribble; } Scribble;
 
+/* Where the story box last went. Over plain black the box would only be a
+ * darker patch (kura), so it is drawn only where the picture shows through;
+ * the letters' own shadow is enough on black. */
+static int s_box_x, s_box_y, s_box_w, s_box_h;
+
+static int UnderBlack(int x, int y)
+{
+    if (!g_ppu || !g_ppu->renderBuffer || x < 0 || x >= FIELD_W || y < 0 || y >= FIELD_H) return 1;
+    const uint8_t *p = g_ppu->renderBuffer + (size_t)y * g_ppu->renderPitch +
+                       (size_t)(x + g_ppu->extraFrameLeft) * 4;
+    return p[0] <= 12 && p[1] <= 12 && p[2] <= 12;
+}
+
+/* A fingerprint of which pixels under the box are black, to redraw when the
+ * picture under a line changes. */
+static uint64_t UnderBlackHash(void)
+{
+    uint64_t hsh = 1469598103934665603ull;
+    for (int y = 0; y < s_box_h; y++)
+        for (int x = 0; x < s_box_w; x++)
+            hsh = (hsh ^ (uint64_t)UnderBlack(s_box_x + x, s_box_y + y)) * 1099511628211ull;
+    return hsh;
+}
+
 static void Draw(const char *text, int top, const Scribble *sc, const char *split,
                  unsigned a_old, unsigned a_new, const char *pending)
 {
@@ -341,9 +365,13 @@ static void Draw(const char *text, int top, const Scribble *sc, const char *spli
      * of it when the sentence has one part). */
     int y_split = split ? h : 0;
     int y_pend = h;    /* and from here down to the part still to come */
+    const int bx = (FIELD_W - w) / 2, by = top ? TOP_MARGIN : FIELD_H - BOTTOM_MARGIN - h;
+    s_box_x = bx; s_box_y = by; s_box_w = w; s_box_h = h;
     const uint32_t box = (uint32_t)(150u * k / 255u) << 24;
     const uint32_t white = Scaled(0xFFFFFF, k), shadow = Scaled(0x313131, k);
-    for (int i = 0; i < w * h; i++) s_img[i] = box;
+    for (int y = 0; y < h; y++)
+        for (int x = 0; x < w; x++)
+            s_img[y * w + x] = UnderBlack(bx + x, by + y) ? 0u : box;
     for (int r = 0; r < rows; r++) {
         const int x0 = PAD + (maxw - widths[r]) / 2, y0 = PAD + extra + r * LINE_H;
         if (split && starts[r] >= split && y_split == h) y_split = y0 - 1;
@@ -381,8 +409,7 @@ static void Draw(const char *text, int top, const Scribble *sc, const char *spli
             *q = (*q & 0xFFFFFFu) | ((*q >> 24) * a / 255u) << 24;
         }
     }
-    snes_osd_set_caption(s_img, w, h, (FIELD_W - w) / 2,
-                         top ? TOP_MARGIN : FIELD_H - BOTTOM_MARGIN - h);
+    snes_osd_set_caption(s_img, w, h, bx, by);
 }
 
 /* ---- files --------------------------------------------------------------- */
@@ -925,11 +952,15 @@ void SubtitlesAfterFrame(void)
      * after that the whole sentence fades with the Japanese. */
     const unsigned a_new = target >= 0 ? level : 0, a_old = s_peaked ? a_new : 255u;
     static int last_target = -1, last_scribble = -1, last_n;
+    static uint64_t last_black;
     static unsigned last_old, last_new;
+    /* The picture can change under a line that stays (a scene fading in). */
+    const uint64_t black = target >= 0 ? UnderBlackHash() : 0;
     if (target == last_target && (target < 0 || (a_new == last_new && a_old == last_old &&
-        scribble == last_scribble && s_ngroup == last_n)))
+        scribble == last_scribble && s_ngroup == last_n && black == last_black)))
         return;
     last_target = target; last_new = a_new; last_old = a_old; last_scribble = scribble; last_n = s_ngroup;
+    last_black = black;
     s_shown = target;
     if (target < 0) { snes_osd_set_caption(NULL, 0, 0, 0, 0); return; }
     /* The sentence so far, its parts on their own lines. */

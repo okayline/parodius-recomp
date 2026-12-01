@@ -6,6 +6,7 @@ A native recompilation of **Jikkyou Oshaberi Parodius** (JPN), built on
 | | |
 |---|---|
 | ![Title screen](docs/screenshots/title.png) | ![Opening story with English subtitles](docs/screenshots/opening-subtitles.png) |
+| ![Main menu with English subtitles](docs/screenshots/main-menu.png) | ![Mr. Glory with an English subtitle](docs/screenshots/mr-glory.png) |
 | ![Character select](docs/screenshots/character-select.png) | ![Stage 1](docs/screenshots/stage1.png) |
 
 With the default Crisp picture filter; English subtitles on (Mods → Translation).

@@ -668,3 +668,13 @@ score reset and the high score kept. Losing all lives again brings the
 continue screen back. Choosing やだも～ん ends the game and, with a high
 score, opens name entry (なまえをとーろくしてね!!, らんきんぐ：N and a letter grid):
 two new sheet rows, name.title and name.rank.
+
+## Subtitle box only over the picture
+
+The story subtitles' translucent box is now drawn pixel by pixel: where the
+game's picture under it is black (every channel <= 12 in the PPU's render
+buffer), the box is left out, since over black it was only a darker patch
+(kura). Where a line overlaps a picture, the box stays there for
+readability. The picture can change under a line that stays, so each frame
+a fingerprint of the black/not-black pixels under the box is compared and
+the caption redrawn when it changes.
