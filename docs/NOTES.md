@@ -704,3 +704,17 @@ fingerprint in every run. Lines that two characters share have one
 fingerprint: Vic Viper's second line is Lord British's, Upa's lines are
 Rupa's 3 and 2 (in that order), Mike's are Ran's 3 and 2. The English goes
 at the top, above the picture.
+
+## Megaphone words (paused, Dec 1)
+
+One bell power-up gives a megaphone that pushes Japanese words out of the
+front of the ship. Not translated yet. What is known:
+- 8 autopilot runs (one per stage) never picked it up, so it needs a save
+  state taken while it is active (Shift+F1 writes
+  `saves/jikkyouoshaberiparodius_save1.sav`), or the bell logic found.
+- The announcer's "Megaphone assault!" is clip 226. The game's voice
+  pointer table is in ROM around file offset `$1A0E7`: 3-byte pointers to
+  each clip's length word (banks `$20-3F` = file `$200000+`, banks
+  `$A0-BF` = file `$100000+`); clip 226 is the entry at `$1A31B`.
+- Plan: redraw the word sprites in English in the same tile space (the
+  hit box is separate from the picture, so gameplay does not change).
