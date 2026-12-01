@@ -357,6 +357,16 @@ typedef struct { const char *mark_from, *mark_to, *above; int scribble; } Scribb
  * darker patch (kura), so it is drawn only where the picture shows through;
  * the letters' own shadow is enough on black. */
 static int s_box_x, s_box_y, s_box_w, s_box_h;
+/* Lines kura wants with no box at all, just the letters and their outline:
+ * the war, the fighting, the horror and "Ow!" (intro.04-09). Also the title name. */
+static int s_nobox;
+static int NoBoxLine(const char *id)
+{
+    static const char *const kIds[] = { "intro.04", "intro.05", "intro.06", "intro.07", "intro.08", "intro.09" };
+    for (size_t i = 0; i < sizeof kIds / sizeof kIds[0]; i++)
+        if (!strcmp(id, kIds[i])) return 1;
+    return 0;
+}
 
 static int UnderBlack(int x, int y)
 {
@@ -397,7 +407,7 @@ static void Draw(const char *text, int top, const Scribble *sc, const char *spli
     int y_pend = h;    /* and from here down to the part still to come */
     const int bx = (FIELD_W - w) / 2, by = top ? TOP_MARGIN : FIELD_H - BOTTOM_MARGIN - h;
     s_box_x = bx; s_box_y = by; s_box_w = w; s_box_h = h;
-    const uint32_t box = (uint32_t)(150u * k / 255u) << 24;
+    const uint32_t box = s_nobox ? 0u : (uint32_t)(150u * k / 255u) << 24;
     const uint32_t white = Scaled(0xFFFFFF, k), shadow = Scaled(0x313131, k);
     for (int y = 0; y < h; y++)
         for (int x = 0; x < w; x++)
@@ -426,12 +436,12 @@ static void Draw(const char *text, int top, const Scribble *sc, const char *spli
             const char *end = sc->above + strlen(sc->above);
             const int aw = RunWidth(sc->above, end);
             /* kura's colours: orange inside, the Japanese タコ's lemon
-             * yellow as the outline, and a 1-pixel purple drop shadow to the
+             * yellow (a touch darker, kura) as the outline, and a 1-pixel purple drop shadow to the
              * lower right (the word drawn once in purple, offset, below). */
             const int ax = mx + (mw - aw) / 2, ay = y0 - LINE_H + 3;
             const uint32_t purple = Scaled(0x311884, k);
             DrawRun(w, ax + 1, ay + 1, sc->above, end, purple, purple);
-            DrawRun(w, ax, ay, sc->above, end, Scaled(0xFF9A30, k), Scaled(0xF7F729, k));
+            DrawRun(w, ax, ay, sc->above, end, Scaled(0xFF9A30, k), Scaled(0xE6E032, k));
         }
     }
     /* The fade, as opacity (see-through rather than dark over a picture):
@@ -594,7 +604,7 @@ static void Label(const char *text, int cx, int x, int y, uint32_t ink, uint32_t
     const char *end = text + strlen(text);
     const int tw = RunWidth(text, end);
     if (cx >= 0) x = cx - tw / 2;
-    const uint32_t box = (uint32_t)(150u * k / 255u) << 24;
+    const uint32_t box = s_nobox ? 0u : (uint32_t)(150u * k / 255u) << 24;
     for (int yy = y - 1; yy < y + GLYPH_ROWS; yy++)
         for (int xx = x - 2; xx < x + tw + 3; xx++)
             if (xx >= 0 && xx < FIELD_W && yy >= 0 && yy < FIELD_H) s_img[yy * FIELD_W + xx] = box;
@@ -920,8 +930,10 @@ static int s_group[4], s_ngroup, s_peaked;
 static int TitleLogo(uint64_t fp)
 {
     if (fp != TITLELOGO_FP) return 0;
-    const MenuLabel l[] = { { "title.name", FIELD_W / 2, 0, 8, 1, WHITE } };
+    const MenuLabel l[] = { { "title.name", FIELD_W / 2, 0, 10, 2, WHITE } };
+    s_nobox = 1;
     ShowMenu(-12, 0, l, 1);
+    s_nobox = 0;
     return 1;
 }
 
@@ -1056,6 +1068,8 @@ void SubtitlesAfterFrame(void)
     /* Story subtitles use the 13-pixel cut (kura: the 16-pixel one covered
      * too much of the pictures). */
     s_font = &s_fonts[1];
+    s_nobox = NoBoxLine(kLines[target].id);
     Draw(text, kLines[target].top, &sc, split, a_old, a_new, pending);
+    s_nobox = 0;
     s_font = &s_fonts[0];
 }
