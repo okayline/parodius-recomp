@@ -12,17 +12,23 @@ A native recompilation of **Jikkyou Oshaberi Parodius** (JPN), built on
 With the default Crisp picture filter; English subtitles on (Mods → Translation).
 
 Konami's 1995 Parodius for the Super Famicom, with live ("jikkyou")
-commentary, ported to run natively, with an English translation planned.
+commentary, ported to run natively, with English subtitles.
 
 > **This project does not include any game assets. Please provide your own
 > copy of the game.**
 
 ## Status
 
-Early, but **playable from start to the ending** (Nov 30, 2026): all eight
-stages, every boss, the ending and credits, and the second loop, with no
-crashes or freezes in testing, and the Windows build has been played with
-perfect sound and no slowdown. Two-player mode and continues work.
+**Playable from start to the ending** (v1.5.0, Dec 1, 2026): all eight
+stages, every boss, all 16 characters' endings, the credits and the second
+loop, with no crashes or freezes in testing, and the Windows build has been
+played with perfect sound and no slowdown. Two-player mode and continues
+work.
+
+**English subtitles** (launcher → Mods → Translation) cover the opening
+story, the title screen, all menus, the continue screen, high-score name
+entry and every ending. Still to come: subtitles for the announcer's voice
+lines. The Mods page also has cheats (stage select, infinite lives).
 
 ## Download
 
@@ -67,15 +73,16 @@ anything under `recomp/` changes.
 ./build/JikkyouOshaberiParodiusSNESRecomp /path/to/your/copy  # or skip the launcher
 ```
 
-The launcher remembers your choice and has display, audio and input
-settings.
+The launcher remembers your choice and its window size, and has display,
+audio and input settings. During play, Select + click the left stick (or
+Ctrl+L) opens it.
 
 ## Layout
 
 | Path | What lives there |
 |---|---|
 | `recomp/` | Analysis input: `bank*.cfg`, `symbols.toml`, coverage recordings in `profiles/` |
-| `src/` | Host code: `main.c`, `game_rtl.c`, `debug_cmds.c` |
+| `src/` | Host code: `main.c`, `game_rtl.c`, `subtitles.c` (English subtitles), `voices.c` (which announcer clip is playing), `debug_cmds.c` |
 | `src/gen/` | Generated C. Never committed; generated locally |
 | `snesrecomp/` | Framework submodule: our fork's `parodius` branch ([okayline/snesrecomp](https://github.com/okayline/snesrecomp)), upstream plus our fixes, which are offered back as pull requests |
 | `tools/` | `regen.sh`, `dis.py` (disassembler), comparison and translation scripts |
@@ -92,12 +99,14 @@ launcher (Player 1 / Player 2).
 
 English subtitles use **DotGothic16** by Fontworks (SIL Open Font License,
 `translation/font/LICENSE-OFL-DotGothic16.txt`), a pixel font made for
-16-pixel game text, converted to `translation/font/subtitle-font.txt`.
+16-pixel game text, converted to `translation/font/subtitle-font.txt` and to
+13- and 10-pixel versions for the story and the small labels.
 
 ## Smoothing shaders
 
-Launcher → Settings → Shader offers optional shaders; the default is none
-(sharp pixels). They are third-party files from the
+Launcher → Settings → Shader offers picture filters; the default is
+**Crisp**, which keeps every pixel the same size on any screen (choose none
+for plain sharp pixels). They are third-party files from the
 [libretro GLSL shader collection](https://github.com/libretro/glsl-shaders):
 **Smooth (xBR)** by Hyllian and **Gentle (OmniScale)** by Lior Halphon (MIT),
 **Crisp (sharp bilinear)** by Themaister (public domain) and **Sharpen
