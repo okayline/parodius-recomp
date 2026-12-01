@@ -287,7 +287,7 @@ ending.pentarou	ending	story	おっ？　この中に　幻のタコヤキが！
 ending.lordb.1	ending	story	報告します	Reporting in.		Lord British (LORD-B), formal military radio talk. Then ending.lordb.2.	draft
 ending.lordb.2	ending	story	幻のタコヤキを　発見しました	I have located the "Phantom Takoyaki."		Lord British, formal. Then あっ！？ / えっ！？ (shared).	draft
 ending.vicviper.1	ending	story	こちらビックバイパー	This is Vic Viper.		Vic Viper, radio call. Then ending.vicviper.2 (same as Lord British's line 2).	draft
-ending.vicviper.2	ending	story	幻のタコヤキを　発見しました	I have located the "Phantom Takoyaki."		Vic Viper, formal. Then あっ！？ / えっ！？ (shared).	draft
+ending.vicviper.2	ending	story	幻のタコヤキを　発見しました	I have located the "Phantom Takoyaki."		Not used by the game: Vic Viper's second line is exactly the same text as ending.lordb.2, so the game shows that row's English for both. Edit ending.lordb.2.	draft
 ending.memim	ending	story	やっと幻のタコヤキを　見つけました！	At last, I've found the "Phantom Takoyaki!"		Memim (polite form). Then あっ！？ / えっ！？ (shared).	draft
 ending.sue	ending	story	やっと幻のタコヤキを　見つけたわ！	At last, I've found the "Phantom Takoyaki!"		Sue (feminine casual わ). Then あっ！？ / えっ！？ (shared).	draft
 ending.belial	ending	story	ついに幻のタコヤキを　見つけたわ！	Finally, the "Phantom Takoyaki" is mine!		Belial (feminine わ). Then あっ！？ / えっ！？ (shared).	draft
@@ -300,12 +300,12 @@ ending.rupa.1	ending	story	ばぶぶ～	Babuu~		Rupa, a baby: only baby talk (�
 ending.rupa.2	ending	story	ぶっ！？	Bu!?		Rupa, at the door (instead of あっ！？).	draft
 ending.rupa.3	ending	story	ばぶっ！？	Babu!?		Rupa, at the end (instead of えっ！？).	draft
 ending.upa.1	ending	story	ばぶばぶ～	Babu babu~		Upa, a baby: only baby talk.	draft
-ending.upa.2	ending	story	ばぶっ！？	Babu!?		Upa, at the door. Upa's last line was not caught in the capture; probably also baby talk.	draft
+ending.upa.2	ending	story	ばぶっ！？	Babu!?		Not used by the game: Upa's lines are the same text as Rupa's, in the other order (at the door: ending.rupa.3 ばぶっ！？; at the end: ending.rupa.2 ぶっ！？). Edit those rows.	draft
 ending.ran.1	ending	story	ニャ～オ	Meeow~		Ran, a cat: only cat sounds.	draft
 ending.ran.2	ending	story	ニャ！？	Nya!?		Ran, at the door.	draft
 ending.ran.3	ending	story	ミャ！？	Mya!?		Ran, at the end.	draft
 ending.mike.1	ending	story	ミャ～オ	Mreow~		Mike, a cat: only cat sounds (Ran's lines swapped).	draft
-ending.mike.2	ending	story	ミャ！？	Mya!?		Mike, at the door.	draft
-ending.mike.3	ending	story	ニャ！？	Nya!?		Mike, at the end.	draft
+ending.mike.2	ending	story	ミャ！？	Mya!?		Not used by the game: same text as ending.ran.3 (ミャ！？). Edit that row.	draft
+ending.mike.3	ending	story	ニャ！？	Nya!?		Not used by the game: same text as ending.ran.2 (ニャ！？). Edit that row.	draft
 ending.doitsu	ending	story	(made-up script)			Doitsu speaks in made-up symbols (a fake alien script), then ふ＊！？ / ゆ＊！？. Probably leave untranslated as a joke.	draft
 ending.soitsu	ending	story	(made-up script, mirrored)			Soitsu: the same made-up symbols, mirrored; then ゆ＊！？ / ふ＊！？. Probably leave untranslated.	draft
