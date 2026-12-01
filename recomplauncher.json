@@ -1,0 +1,29 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Jikkyou Oshaberi Parodius Recomp",
+  "repo": "parodius-project/parodius-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your copy of Jikkyou Oshaberi Parodius (Japan), the Super Famicom cartridge dump (.sfc or .smc). Other versions are refused.",
+      "formats": [{ "type": "file", "extensions": ["sfc", "smc"] }],
+      "dumps": [
+        { "name": "Japan", "size": 3145728, "crc32": "177937ab" }
+      ]
+    }
+  ],
+  "start": {
+    "program": ["JikkyouOshaberiParodiusSNESRecomp.exe"],
+    "args": ["{input:game}"]
+  },
+  "saves": ["{install}/saves"],
+  "folders": {
+    "saves": [{ "path": "{install}/saves" }]
+  },
+  "actions": [
+    { "id": "open_saves", "label": "Open Saves Folder", "open": "saves" }
+  ],
+  "exit_codes": { "0": "ok" }
+}
