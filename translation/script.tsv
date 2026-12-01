@@ -1,5 +1,5 @@
 id	scene	kind	japanese	english	max	notes	status
-title.name	title screen	menu	実況おしゃべりパロディウス	Parodius Live XX??		The game's name (Jikkyou Oshaberi Parodius). "Jikkyou" = live play-by-play commentary, "oshaberi" = chatty/talkative. Maybe keep the Japanese name as the title and add the English as a subtitle.	draft
+title.name	title screen	menu	実況おしゃべりパロディウス	Live Commentary Parodius		The game's name (Jikkyou Oshaberi Parodius). "Jikkyou" = live play-by-play commentary, "oshaberi" = chatty/talkative. Maybe keep the Japanese name as the title and add the English as a subtitle.	draft
 intro.01	opening story	story	宇宙暦００９４	It is the year 0094 of the Universal Century		Literal: "Space Calendar 0094". Parody of Gundam's "Universal Century 0079" (宇宙世紀). Full-width digits in the game.	todo
 intro.02	opening story	story	「過去の栄光」を求め	Seeking the "Glory of the Past"		Literal: "Seeking 'the glory of the past'". The quotes matter: 過去の栄光 turns out to be a character (intro.11).	todo
 intro.03	opening story	story	１１人の仲間たちが\n冒険の旅に出た	11 friends set out on a journey of adventure.		Literal: "eleven companions set out on a journey of adventure". Two lines on screen.	todo
