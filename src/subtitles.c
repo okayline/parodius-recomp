@@ -806,9 +806,12 @@ static int MainMenuScreen(int layers)
         const int xhigh = g_ppu->highOam[i >> 2] >> ((i & 3) * 2) & 1;
         if (!xhigh && x < 72 && y < 200 && (g_ppu->oam[i * 2 + 1] & 0x1FF) == 0x010) { top = y; break; }
     }
-    int sel = top < 999 ? (top - 26 + 12) / 24 : 0;
+    /* The penguin blinks: while it is hidden, keep the last choice. */
+    static int s_last_sel;
+    int sel = top < 999 ? (top - 26 + 12) / 24 : s_last_sel;
     if (sel < 0) sel = 0;
     if (sel > 6) sel = 6;
+    s_last_sel = sel;
     const unsigned k = (unsigned)PPU_brightness(g_ppu) * 255u / 15u;
     static int s_state = -1;
     const int state = (int)k << 3 | sel;
@@ -819,8 +822,10 @@ static int MainMenuScreen(int layers)
     const Entry *t = Find("menu.title"), *c = Find(kMainMenuIds[sel]);
     s_font = &s_fonts[1];
     const uint32_t shadow = Scaled(0x313131, k);
-    if (t) Label(t->en, FIELD_W / 2, 0, 193, Scaled(0xFFFFFF, k), shadow, k);
-    if (c) Label(c->en, FIELD_W / 2, 0, 193 + GLYPH_ROWS + 2, Scaled(0xFF6BAA, k), shadow, k);
+    /* The title in the tiny cut, in the strip above the Japanese title
+     * (kura); the choice under the cursor stays under the menu. */
+    if (t) { s_font = &s_fonts[2]; Label(t->en, FIELD_W / 2, 0, 0, Scaled(0xFFFFFF, k), shadow, k); s_font = &s_fonts[1]; }
+    if (c) Label(c->en, FIELD_W / 2, 0, 200, Scaled(0xFF6BAA, k), shadow, k);
     s_font = &s_fonts[0];
     snes_osd_set_caption(s_img, FIELD_W, FIELD_H, 0, 0);
     return 1;
