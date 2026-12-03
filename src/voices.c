@@ -26,6 +26,7 @@
 #define MATCH_BYTES 36
 
 static int s_current, s_trace = -1;
+static int s_start_frame, s_len_frames;
 
 int VoiceCurrentClip(void) { return s_current; }
 
@@ -48,5 +49,25 @@ void VoicesAfterFrame(void)
         extern int snes_frame_counter;
         fprintf(stderr, "[voice] f=%d clip=%03d\n", snes_frame_counter, found);
     }
-    if (found) s_current = found;
+    if (found) {
+        s_current = found;
+        /* How long it lasts: the length word before the clip is 3 bytes per
+         * BRR block (9 bytes = 16 samples), played at 8367 Hz; and a short
+         * hold after it so the line can be read. */
+        extern int snes_frame_counter;
+        const uint32_t off = kVoiceClipOffsets[found - 1];
+        const unsigned len = off >= 2 ? (unsigned)(rom[off - 2] | rom[off - 1] << 8) : 0;
+        s_start_frame = snes_frame_counter;
+        s_len_frames = (int)((double)(len / 3) * 16.0 / 8367.0 * 60.0) + 30;
+    }
+}
+
+int VoiceActiveClip(int *frames_left, int *frames_total)
+{
+    extern int snes_frame_counter;
+    const int left = s_start_frame + s_len_frames - snes_frame_counter;
+    if (!s_current || left <= 0 || snes_frame_counter < s_start_frame) return 0;
+    if (frames_left) *frames_left = left;
+    if (frames_total) *frames_total = s_len_frames;
+    return s_current;
 }

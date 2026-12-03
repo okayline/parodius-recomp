@@ -42,6 +42,7 @@
 #include "snes/snes.h"
 #include "common_cpu_infra.h"
 #include "snes_osd.h"
+#include "voices.h"
 #include "mod_runtime.h"
 
 /* Where a line's Japanese is drawn, and so how we recognise it. */
@@ -360,6 +361,11 @@ static int s_box_x, s_box_y, s_box_w, s_box_h;
 /* Lines kura wants with no box at all, just the letters and their outline:
  * the war, the fighting, the horror and "Ow!" (intro.04-09). Also the title name. */
 static int s_nobox;
+/* Overrides BOTTOM_MARGIN for the announcer's line, which goes lower (below
+ * the power-up gauge). */
+static int s_bottom_margin;
+/* Likewise for the top: the announcer's line sits under the score. */
+static int s_top_margin;
 static int NoBoxLine(const char *id)
 {
     static const char *const kIds[] = { "intro.04", "intro.05", "intro.06", "intro.07", "intro.08", "intro.09" };
@@ -405,7 +411,8 @@ static void Draw(const char *text, int top, const Scribble *sc, const char *spli
      * of it when the sentence has one part). */
     int y_split = split ? h : 0;
     int y_pend = h;    /* and from here down to the part still to come */
-    const int bx = (FIELD_W - w) / 2, by = top ? TOP_MARGIN : FIELD_H - BOTTOM_MARGIN - h;
+    const int bx = (FIELD_W - w) / 2,
+              by = top ? (s_top_margin ? s_top_margin : TOP_MARGIN) : FIELD_H - (s_bottom_margin ? s_bottom_margin : BOTTOM_MARGIN) - h;
     s_box_x = bx; s_box_y = by; s_box_w = w; s_box_h = h;
     const uint32_t box = s_nobox ? 0u : (uint32_t)(150u * k / 255u) << 24;
     const uint32_t white = Scaled(0xFFFFFF, k), shadow = Scaled(0x313131, k);
@@ -937,6 +944,42 @@ static int TitleLogo(uint64_t fp)
     return 1;
 }
 
+
+/* The announcer's line (kura: top centre under the score, white, 10 px). Shown while his
+ * clip plays and a moment after, fading out, only when nothing else is on
+ * screen. Rows without an English line show nothing, so the sheet decides. */
+static int s_voice_shown, s_voice_alpha = -1;
+static int VoiceCaption(void)
+{
+    int *const pshown = &s_voice_shown, *const palpha = &s_voice_alpha;
+#define shown (*pshown)
+#define last_alpha (*palpha)
+    int left = 0, total = 0;
+    const int clip = VoiceActiveClip(&left, &total);
+    char id[16];
+    const Entry *e = NULL;
+    if (clip) { snprintf(id, sizeof id, "voice.%03d", clip); e = Find(id); }
+    if (!clip || !e || !e->en[0]) {
+        if (shown) { snes_osd_set_caption(NULL, 0, 0, 0, 0); shown = 0; last_alpha = -1; }
+        return 0;
+    }
+    const unsigned alpha = left >= 12 ? 255u : (unsigned)(left * 255 / 12);
+    if (shown == clip && (int)alpha == last_alpha) return 1;
+    shown = clip; last_alpha = (int)alpha;
+    static const Scribble none;
+    Font *keep = s_font;
+    s_font = &s_fonts[2];
+    s_nobox = 1;
+    s_top_margin = 33;
+    Draw(e->en, 1, &none, NULL, alpha, alpha, NULL);
+    s_top_margin = 0;
+    s_nobox = 0;
+    s_font = keep;
+    return 1;
+#undef shown
+#undef last_alpha
+}
+
 void SubtitlesAfterFrame(void)
 {
     if (!s_loaded || !g_ppu) return;
@@ -1015,6 +1058,7 @@ void SubtitlesAfterFrame(void)
     }
     /* Earlier halves stay fully visible until the newest has fully appeared;
      * after that the whole sentence fades with the Japanese. */
+    if (target < 0 && VoiceCaption()) return;
     const unsigned a_new = target >= 0 ? level : 0, a_old = s_peaked ? a_new : 255u;
     static int last_target = -1, last_scribble = -1, last_n;
     static uint64_t last_black;
@@ -1027,6 +1071,7 @@ void SubtitlesAfterFrame(void)
     last_target = target; last_new = a_new; last_old = a_old; last_scribble = scribble; last_n = s_ngroup;
     last_black = black;
     s_shown = target;
+    s_voice_shown = 0;   /* a story line took the caption; redraw the announcer's after */
     if (target < 0) { snes_osd_set_caption(NULL, 0, 0, 0, 0); return; }
     /* The sentence so far, its parts on their own lines. */
     static char text[2048];
