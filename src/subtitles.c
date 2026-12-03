@@ -972,7 +972,7 @@ static int VoiceCaption(void)
     static const Scribble none;
     Font *keep = s_font;
     s_font = &s_fonts[2];
-    s_nobox = 1;
+    s_nobox = 0;   /* the light box (kura), over the busy city */
     /* Bottom centre, just above the power-up gauge (kura). The caption layer
      * does not reach the black strip under the gauge: it is drawn into the
      * picture's own 192-line area. */
