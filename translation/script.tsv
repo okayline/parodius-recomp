@@ -76,7 +76,7 @@ voice.026	announcer	voice		What happened?		voice_026.wav (0.86 s)	todo
 voice.027	announcer	voice				voice_027.wav (0.84 s)	todo
 voice.028	announcer	voice		Yay		voice_028.wav (0.77 s)	todo
 voice.029	announcer	voice		Excuse me, pardon!		voice_029.wav (1.22 s)	todo
-voice.030	announcer	voice		Let's go get 'em!		voice_030.wav (1.51 s). Heard: title screen; setup / stage select menus.	todo
+voice.030	announcer	voice				voice_030.wav (1.51 s). Heard: title screen; setup / stage select menus.	todo
 voice.031	announcer	voice		Goin' a little fast there, buddy?		voice_031.wav (1.18 s)	todo
 voice.032	announcer	voice				voice_032.wav (1.92 s)	todo
 voice.033	announcer	voice		Play!		voice_033.wav (0.54 s)	todo
@@ -105,7 +105,7 @@ voice.055	announcer	voice				voice_055.wav (1.01 s)	todo
 voice.056	announcer	voice				voice_056.wav (0.39 s)	todo
 voice.057	announcer	voice				voice_057.wav (0.67 s)	todo
 voice.058	announcer	voice				voice_058.wav (0.95 s). Heard: stage 1 play (deaths, power-ups?).	todo
-voice.059	announcer	voice		You done already?		voice_059.wav (1.2 s)	todo
+voice.059	announcer	voice		Ah it's over already		voice_059.wav (1.2 s)	todo
 voice.060	announcer	voice		Ah whatever!		voice_060.wav (1.03 s)	todo
 voice.061	announcer	voice		Last Chance!		voice_061.wav (1.71 s). Heard: stage 1 play (deaths, power-ups?).	todo
 voice.062	announcer	voice				voice_062.wav (1.48 s)	todo
@@ -205,7 +205,7 @@ voice.155	announcer	voice		Try it out!		voice_155.wav (1.27 s)	todo
 voice.156	announcer	voice		It's a festival!		voice_156.wav (2.07 s)	todo
 voice.157	announcer	voice				voice_157.wav (0.99 s)	todo
 voice.158	announcer	voice		Any angle is ok, just get out there!		voice_158.wav (1.64 s)	todo
-voice.159	announcer	voice		It's over already?		voice_159.wav (1.38 s)	todo
+voice.159	announcer	voice				voice_159.wav (1.38 s)	todo
 voice.160	announcer	voice		They comin' from above!		voice_160.wav (1.26 s)	todo
 voice.161	announcer	voice		They're comin in fast		voice_161.wav (1.21 s). Heard: stage 1 play (deaths, power-ups?).	todo
 voice.162	announcer	voice		k		voice_162.wav (0.3 s)	todo
