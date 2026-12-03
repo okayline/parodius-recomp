@@ -49,13 +49,13 @@ continue.yes	continue screen	menu	やるよ～ん	Yeah~!		Literal: "I'll do it~!
 continue.no	continue screen	menu	やだも～ん	Nooo~		Literal: "Nooo, don't wanna~!" (やだ = no way, も～ん = childish pouting ending). Choosing it ends the game.	todo
 voice.001	announcer	voice				voice_001.wav (0.47 s)	todo
 voice.002	announcer	voice		Ah!		voice_002.wav (0.29 s). Heard: stage 1 play (deaths, power-ups?).	todo
-voice.003	announcer	voice		Watch out!		voice_003.wav (0.85 s)	todo
-voice.004	announcer	voice		You got this!		voice_004.wav (1.16 s)	todo
-voice.005	announcer	voice				voice_005.wav (1.33 s)	todo
+voice.003	announcer	voice		That's dangerous!		voice_003.wav (0.85 s)	todo
+voice.004	announcer	voice		You got it this time!		voice_004.wav (1.16 s)	todo
+voice.005	announcer	voice		Take down that bully!		voice_005.wav (1.33 s)	todo
 voice.006	announcer	voice		Looking forward to this fight		voice_006.wav (1.91 s)	todo
-voice.007	announcer	voice		I wanted to see this		voice_007.wav (1.37 s)	todo
-voice.008	announcer	voice		Japan #1!		voice_008.wav (1.38 s)	todo
-voice.009	announcer	voice		Back again!		voice_009.wav (1.57 s)	todo
+voice.007	announcer	voice		Wanted to see this one		voice_007.wav (1.37 s)	todo
+voice.008	announcer	voice		Yo!  Japan #1		voice_008.wav (1.38 s)	todo
+voice.009	announcer	voice		Back for one more!		voice_009.wav (1.57 s)	todo
 voice.010	announcer	voice				voice_010.wav (0.91 s)	todo
 voice.011	announcer	voice		Too bad...		voice_011.wav (1.15 s)	todo
 voice.012	announcer	voice				voice_012.wav (0.54 s)	todo
@@ -69,11 +69,11 @@ voice.019	announcer	voice		A blue capsule came out		voice_019.wav (1.28 s)	todo
 voice.020	announcer	voice		Just a little		voice_020.wav (1.19 s)	todo
 voice.021	announcer	voice				voice_021.wav (1.12 s). Heard: character select.	todo
 voice.022	announcer	voice		This is bad!		voice_022.wav (0.7 s)	todo
-voice.023	announcer	voice		That's a big one		voice_023.wav (1.45 s)	todo
+voice.023	announcer	voice		Whoa that's a big one		voice_023.wav (1.45 s)	todo
 voice.024	announcer	voice				voice_024.wav (0.52 s)	todo
 voice.025	announcer	voice		Getting exciting now		voice_025.wav (1.13 s)	todo
-voice.026	announcer	voice		What happened		voice_026.wav (0.86 s)	todo
-voice.027	announcer	voice		"Force field!"		voice_027.wav (0.84 s)	todo
+voice.026	announcer	voice		What happened?		voice_026.wav (0.86 s)	todo
+voice.027	announcer	voice				voice_027.wav (0.84 s)	todo
 voice.028	announcer	voice		Yay		voice_028.wav (0.77 s)	todo
 voice.029	announcer	voice		Excuse me!		voice_029.wav (1.22 s)	todo
 voice.030	announcer	voice		Let's go get 'em!		voice_030.wav (1.51 s). Heard: title screen; setup / stage select menus.	todo
