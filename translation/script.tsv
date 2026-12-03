@@ -65,10 +65,10 @@ voice.015	announcer	voice				voice_015.wav (0.65 s)	todo
 voice.016	announcer	voice		Try the next one		voice_016.wav (0.95 s)	todo
 voice.017	announcer	voice		How long's this gonna go on?		voice_017.wav (1.73 s)	todo
 voice.018	announcer	voice				voice_018.wav (1.07 s)	todo
-voice.019	announcer	voice		A blue capsule came out		voice_019.wav (1.28 s)	todo
+voice.019	announcer	voice		A blue capsule appeared		voice_019.wav (1.28 s)	todo
 voice.020	announcer	voice		Just a little		voice_020.wav (1.19 s)	todo
 voice.021	announcer	voice				voice_021.wav (1.12 s). Heard: character select.	todo
-voice.022	announcer	voice		This sucks		voice_022.wav (0.7 s)	todo
+voice.022	announcer	voice				voice_022.wav (0.7 s)	todo
 voice.023	announcer	voice		Whoa that's a big one		voice_023.wav (1.45 s)	todo
 voice.024	announcer	voice				voice_024.wav (0.52 s)	todo
 voice.025	announcer	voice		Getting exciting now		voice_025.wav (1.13 s)	todo
@@ -245,7 +245,7 @@ voice.195	announcer	voice		You back again?		voice_195.wav (1.98 s)	todo
 voice.196	announcer	voice				voice_196.wav (1.03 s)	todo
 voice.197	announcer	voice				voice_197.wav (0.54 s). Heard: opening story, during intro.08.	todo
 voice.198	announcer	voice				voice_198.wav (1.59 s)	todo
-voice.199	announcer	voice		It's the menu.		voice_199.wav (1.23 s). Heard: title screen.	todo
+voice.199	announcer	voice				voice_199.wav (1.23 s). Heard: title screen.	todo
 voice.200	announcer	voice		Watch out!		voice_200.wav (1.47 s)	todo
 voice.201	announcer	voice				voice_201.wav (0.76 s)	todo
 voice.202	announcer	voice		Little slow there?		voice_202.wav (1.14 s)	todo
