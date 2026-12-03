@@ -19,7 +19,7 @@ commentary, ported to run natively, with English subtitles.
 
 ## Status
 
-**Playable from start to the ending** (v1.6.0, Dec 3, 2026): all eight
+**Playable from start to the ending** (v1.7.0, Dec 3, 2026): all eight
 stages, every boss, all 16 characters' endings, the credits and the second
 loop, with no crashes or freezes in testing, and the Windows build has been
 played with accurate sound and no slowdown. Two-player mode and continues
