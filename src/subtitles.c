@@ -948,7 +948,7 @@ static int TitleLogo(uint64_t fp)
 }
 
 
-/* The announcer's line (kura: top right beside the score, left-aligned, white, 10 px). Shown while his
+/* The announcer's line (kura: bottom centre above the power-up gauge, white, 10 px). Shown while his
  * clip plays and a moment after, fading out, only when nothing else is on
  * screen. Rows without an English line show nothing, so the sheet decides. */
 static int s_voice_shown, s_voice_alpha = -1;
@@ -973,11 +973,12 @@ static int VoiceCaption(void)
     Font *keep = s_font;
     s_font = &s_fonts[2];
     s_nobox = 1;
-    /* Top right, beside the score: about 77 px of text, left-aligned, two rows
-     * for most lines (a long one takes a third rather than being cut). */
-    s_top_margin = 1; s_wrap_w = 77; s_left_x = 176;
-    Draw(e->en, 1, &none, NULL, alpha, alpha, NULL);
-    s_top_margin = 0; s_wrap_w = 0; s_left_x = 0;
+    /* Bottom centre, just above the power-up gauge (kura). The caption layer
+     * does not reach the black strip under the gauge: it is drawn into the
+     * picture's own 192-line area. */
+    s_bottom_margin = 14;
+    Draw(e->en, 0, &none, NULL, alpha, alpha, NULL);
+    s_bottom_margin = 0;
     s_nobox = 0;
     s_font = keep;
     return 1;
