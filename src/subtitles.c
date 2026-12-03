@@ -975,7 +975,7 @@ static int VoiceCaption(void)
     s_nobox = 1;
     /* Top right, beside the score: about 77 px of text, left-aligned, two rows
      * for most lines (a long one takes a third rather than being cut). */
-    s_top_margin = 14; s_wrap_w = 77; s_left_x = 176;
+    s_top_margin = 3; s_wrap_w = 77; s_left_x = 176;
     Draw(e->en, 1, &none, NULL, alpha, alpha, NULL);
     s_top_margin = 0; s_wrap_w = 0; s_left_x = 0;
     s_nobox = 0;
