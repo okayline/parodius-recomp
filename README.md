@@ -19,7 +19,7 @@ commentary, ported to run natively, with English subtitles.
 
 ## Status
 
-**Playable from start to the ending** (v1.5.0, Dec 1, 2026): all eight
+**Playable from start to the ending** (v1.6.0, Dec 3, 2026): all eight
 stages, every boss, all 16 characters' endings, the credits and the second
 loop, with no crashes or freezes in testing, and the Windows build has been
 played with accurate sound and no slowdown. Two-player mode and continues
@@ -27,8 +27,9 @@ work.
 
 **English subtitles** (launcher → Mods → Translation) cover the opening
 story, the title screen, all menus, the continue screen, high-score name
-entry and every ending. Still to come: subtitles for the announcer's voice
-lines. The Mods page also has cheats (stage select, infinite lives).
+entry, every ending and the announcer's voice lines (the ones translated so
+far, in the bottom centre of the screen, more as they are done). The Mods
+page also has cheats (stage select, infinite lives).
 
 ## Download
 
