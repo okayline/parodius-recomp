@@ -276,6 +276,9 @@ static int WordWidth(const char *p, const char **end)
 }
 
 /* Break text into rows of at most MAX_TEXT_W pixels: row starts/ends. */
+/* The announcer's line wraps narrower and sits left-aligned in the top right
+ * corner, beside the score (see VoiceCaption). */
+static int s_wrap_w, s_left_x;
 static int Layout(const char *text, const char *starts[], const char *ends[], int widths[])
 {
     const Glyph *sp = FindGlyph(' ');
@@ -289,7 +292,7 @@ static int Layout(const char *text, const char *starts[], const char *ends[], in
             const char *we;
             int ww = WordWidth(p, &we);
             int add = (w ? space_w : 0) + ww;
-            if (w && w + add > MAX_TEXT_W) break;
+            if (w && w + add > (s_wrap_w ? s_wrap_w : MAX_TEXT_W)) break;
             w += add;
             row_end = we;
             p = we;
@@ -411,7 +414,7 @@ static void Draw(const char *text, int top, const Scribble *sc, const char *spli
      * of it when the sentence has one part). */
     int y_split = split ? h : 0;
     int y_pend = h;    /* and from here down to the part still to come */
-    const int bx = (FIELD_W - w) / 2,
+    const int bx = s_left_x ? s_left_x : (FIELD_W - w) / 2,
               by = top ? (s_top_margin ? s_top_margin : TOP_MARGIN) : FIELD_H - (s_bottom_margin ? s_bottom_margin : BOTTOM_MARGIN) - h;
     s_box_x = bx; s_box_y = by; s_box_w = w; s_box_h = h;
     const uint32_t box = s_nobox ? 0u : (uint32_t)(150u * k / 255u) << 24;
@@ -420,7 +423,7 @@ static void Draw(const char *text, int top, const Scribble *sc, const char *spli
         for (int x = 0; x < w; x++)
             s_img[y * w + x] = UnderBlack(bx + x, by + y) ? 0u : box;
     for (int r = 0; r < rows; r++) {
-        const int x0 = PAD + (maxw - widths[r]) / 2, y0 = PAD + extra + r * LINE_H;
+        const int x0 = PAD + (s_left_x ? 0 : (maxw - widths[r]) / 2), y0 = PAD + extra + r * LINE_H;
         if (split && starts[r] >= split && y_split == h) y_split = y0 - 1;
         if (pending && starts[r] >= pending && y_pend == h) y_pend = y0 - 1;
         DrawRun(w, x0, y0, starts[r], ends[r], white, shadow);
@@ -945,7 +948,7 @@ static int TitleLogo(uint64_t fp)
 }
 
 
-/* The announcer's line (kura: top centre under the score, white, 10 px). Shown while his
+/* The announcer's line (kura: top right beside the score, left-aligned, white, 10 px). Shown while his
  * clip plays and a moment after, fading out, only when nothing else is on
  * screen. Rows without an English line show nothing, so the sheet decides. */
 static int s_voice_shown, s_voice_alpha = -1;
@@ -970,9 +973,11 @@ static int VoiceCaption(void)
     Font *keep = s_font;
     s_font = &s_fonts[2];
     s_nobox = 1;
-    s_top_margin = 33;
+    /* Top right, beside the score: about 77 px of text, left-aligned, two rows
+     * for most lines (a long one takes a third rather than being cut). */
+    s_top_margin = 14; s_wrap_w = 77; s_left_x = 176;
     Draw(e->en, 1, &none, NULL, alpha, alpha, NULL);
-    s_top_margin = 0;
+    s_top_margin = 0; s_wrap_w = 0; s_left_x = 0;
     s_nobox = 0;
     s_font = keep;
     return 1;
