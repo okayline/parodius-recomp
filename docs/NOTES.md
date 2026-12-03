@@ -724,3 +724,49 @@ front of the ship. Not translated yet. What is known:
   window start and the `$A0-$BF` pair order against the real decompressor).
 - Plan: redraw the word sprites in English in the same tile space (the
   hit box is separate from the picture, so gameplay does not change).
+
+## Slowdown: it's the main CPU, not the SA-1 (Dec 3)
+
+On the Super Famicom this game slows down when the screen gets busy, most
+of all on stage 7. Slowdown here means *late frames*: the vblank handler
+finds the previous frame's work unfinished (`$3A` still set, see "Does our
+port lag?") and skips a frame of game logic. A test switch,
+`PARODIUS_TEST_LATE=1`, counts them and prints the count every 1200 frames.
+
+**First guess: the SA-1.** The game puts its heavy work on the SA-1, so
+the first test ran the SA-1 faster (test switch `PARODIUS_SA1_SPEED`, 100
+to 400%: each SA-1 instruction costs fewer master clocks). Stage 7 barely
+changed: about 110-226 late frames per 1200 at every speed from 100% to
+400%. Stage 5 got somewhat better but still lagged. So the SA-1 has time to
+spare; something else runs out.
+
+**The main CPU.** The same idea applied to the 65816 in the console itself
+(3.58 MHz): every instruction's cost in master clocks is scaled down, in
+both the translated code (`cpu_add_aot_master_cycles`) and the interpreter
+(per-opcode charge in `interp_bridge.c`), with the remainder carried over
+so small 6- and 8-clock charges still add up exactly. The beam (picture
+timing), the sound chip and the SA-1 keep real time, so the game does not
+run faster: frames simply finish in time. Late frames per 1200 in gameplay:
+
+| Stage | 100% | 150% | 200% |
+|---|---|---|---|
+| 7 | 112-226 | 77 | **0** |
+| 5 | up to 252 | | **0** |
+| 8 | up to 33 | | **0** |
+| 2, 3, 4, 6 | a few | | **0** |
+
+kura played stage 7 and the slow part of stage 1 at 200%: no slowdown at
+all, sound fine.
+
+**In the port.** 200% is the default. The launcher's Mods page has a
+**CPU speed** package (`parodius.speed`) with one switch, **Original
+slowdown**, which puts the main CPU back at 100% (stage 7 then lags exactly
+as before: 134 and 202 late frames in the same test windows). The test
+switch `PARODIUS_CPU_SPEED=<100..400>` overrides both.
+
+Cost on the PC: a headless run on Rumi goes from about 212 fps to about
+139 fps at 200%, still more than twice real time.
+
+**Testing faster.** Test runs had been paced to 60 fps, so a run to frame
+24000 took almost 7 minutes. A `--script` file with the line `turbo on`
+next to the `--input-script` lets them run flat out (~210 fps).

@@ -1,0 +1,24 @@
+format_version = 1
+id = "parodius.speed"
+version = "1.0.0"
+name = "CPU speed"
+author = "parodius-recomp"
+description = "This port runs the console's main processor at twice its real speed, so the game no longer slows down when the screen gets busy. Switch on Original slowdown to play at the real console's speed, slowdown and all."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "jikkyouoshaberiparodius-jpn"
+rom_sha256 = "6a2f280ed1ef5166d95e3b0eb1a6665564f7ddcfd3feaf53344a1268b54b85c6"
+
+[[feature]]
+id = "original_slowdown"
+name = "Original slowdown"
+description = "Run the main processor at the real console's speed. Busy scenes slow down as they did on the Super Famicom (most of all stage 7)."
+group = "CPU speed"
+default_enabled = false
+
+[[plugin]]
+feature = "original_slowdown"
+id = "parodius.original_slowdown"

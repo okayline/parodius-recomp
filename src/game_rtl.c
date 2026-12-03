@@ -36,6 +36,7 @@
 
 #include "beam_frame_driver.h"
 #include "common_rtl.h"
+#include "cpu_state.h"
 #include "debug_cmds.h"
 #include "intro_text.h"
 #include "subtitles.h"
@@ -75,6 +76,8 @@ static int s_xlate_on;
 static void GameInitialize(void)
 {
     RtlApuUseMasterClock(true, 0);
+    /* Test switch: PARODIUS_SA1_SPEED=<percent of the real SA-1, 100..400>. */
+    { const char *sp = getenv("PARODIUS_SA1_SPEED"); if (sp && sp[0]) sa1_set_overclock_percent((unsigned)atoi(sp)); }
     ParodiusDebugCommandsInit();
     /* Test switch: the game's hidden stage select (The Cutting Room Floor:
      * Pro Action Replay 80CDC940, then on character select Select, Select,
@@ -177,6 +180,36 @@ SNES_MOD_CONSTRUCTOR(register_parodius_cheats)
     snes_mod_register_activation_plugin("parodius.infinite_lives", CheatLivesOn);
 }
 
+/* Slowdown. The game's heavy frames run out of MAIN CPU time (the 3.58 MHz
+ * 65816), not SA-1 time: running the SA-1 up to 4x faster changed nothing on
+ * stage 7. So by default the main CPU runs at 200%: each instruction costs
+ * half the master clocks, the beam, sound chip and SA-1 keep real time, and
+ * the game finishes every frame (no late frames on stages 2-8 in our tests;
+ * stage 7 had 110-226 per 1200). "Original slowdown" on the Mods page
+ * (package parodius.speed, "CPU speed") puts it back to 100%. Test switch:
+ * PARODIUS_CPU_SPEED=<100..400> overrides both. */
+enum { kCpuSpeedDefault = 200 };
+static int s_original_slowdown;
+static void OriginalSlowdownOn(void) { s_original_slowdown = 1; }
+static void SpeedReset(void) { s_original_slowdown = 0; }
+SNES_MOD_CONSTRUCTOR(register_parodius_speed)
+{
+    snes_mod_register_reset_callback(SpeedReset);
+    snes_mod_register_activation_plugin("parodius.original_slowdown", OriginalSlowdownOn);
+}
+
+static void ApplyCpuSpeed(void)
+{
+    static int env = -1;
+    if (env < 0) {
+        const char *e = getenv("PARODIUS_CPU_SPEED");
+        env = (e && e[0]) ? atoi(e) : 0;
+    }
+    unsigned want = env ? (unsigned)env
+                        : (s_original_slowdown ? 100u : (unsigned)kCpuSpeedDefault);
+    if (cpu_main_overclock_percent() != want) cpu_set_main_overclock_percent(want);
+}
+
 static void TestCheats(void)
 {
     /* Hidden stage select (TCRF code 80CDC940): the character select screen
@@ -212,9 +245,26 @@ static void TestCheats(void)
 
 void GameRunOneFrame(void)
 {
+    ApplyCpuSpeed();
     TestCheats();
     if (s_xlate_on) snes_text_xlate_on_frame_c();
     snes_beam_frame_driver_run_frame();
+    /* Test switch: PARODIUS_TEST_LATE=1 counts the frames that end with the
+     * game's logic for the frame still unfinished ($3A set; its vblank
+     * handler then skips a logic frame = slowdown) and prints the count
+     * every 1200 frames. */
+    {
+        static int on = -1; static unsigned late, total;
+        if (on < 0) on = getenv("PARODIUS_TEST_LATE") != NULL;
+        if (on) {
+            total++; if (g_ram[0x3A]) late++;
+            if (total % 1200 == 0) {
+                extern int snes_frame_counter;
+                fprintf(stderr, "[late] f=%d late=%u of %u\n", snes_frame_counter, late, total);
+                late = total = 0;
+            }
+        }
+    }
     IntroTextAfterFrame();
     SubtitlesAfterFrame();
     VoicesAfterFrame();
