@@ -16,7 +16,13 @@ Launcher, Settings, Shader: Crisp (sharp bilinear, the default: every pixel
 the same size), None (plain sharp pixels), Sharpen (adaptive),
 Gentle (OmniScale) or Smooth (xBR).
 
+No slowdown: the original slows down when the screen gets busy (most of all
+on stage 7). This port runs the console's main processor at twice its real
+speed, so the game never slows down. For the original slowdown, switch on
+Mods, CPU speed, Original slowdown.
+
 Mods page in the launcher (all off unless you switch them on):
+  CPU speed: Original slowdown (the real console's speed).
   Cheats: Stage select, Infinite lives.
     Stage select: on the character select screen press Select, Select, Up,
     Up, Select, Select, R, L, R, L, then start the game.
